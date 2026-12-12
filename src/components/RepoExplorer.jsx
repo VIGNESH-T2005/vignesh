@@ -9,7 +9,6 @@ const SORTS = {
   recent: ["Latest commit", (a, b) => (b.last ?? "").localeCompare(a.last ?? "")],
   commits: ["Most commits", (a, b) => b.commits - a.commits],
   name: ["Name", (a, b) => a.name.localeCompare(b.name)],
-  loc: ["Lines of code", (a, b) => b.loc - a.loc],
 };
 const DOT = { "C#": "#e879a6", Java: "#ff9f5a", JavaScript: "#f1e05a" };
 

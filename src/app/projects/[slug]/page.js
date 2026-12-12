@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8"><ParallaxFrame><ProjectHolo p={summary} sizes="(max-width: 1280px) 100vw, 1216px" contain /></ParallaxFrame></div>
 
       <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-5 py-16 sm:px-8 lg:grid-cols-4">
-        {[["Commits", st.commits, st.repos.length > 1 ? `across ${st.repos.length} repositories` : "in the repository"], ["Build window", days ? `${days} days` : "n/a", st.first ? `${fmtDate(st.first)} to ${fmtDate(st.last)}` : ""], ["Lines of code", st.loc.toLocaleString("en-IN"), "hand-written source"], ["Technologies", p.stack.length, "in the stack"]].map(([k, v, note]) => (
+        {[["Commits", st.commits, st.repos.length > 1 ? `across ${st.repos.length} repositories` : "in the repository"], ["Build window", days ? `${days} days` : "n/a", st.first ? `${fmtDate(st.first)} to ${fmtDate(st.last)}` : ""], ["Technologies", p.stack.length, "in the stack"]].map(([k, v, note]) => (
           <Reveal key={k} className="border-l border-line-2 pl-5"><dt className="eyebrow text-muted">{k}</dt><dd className="display gradient-text mt-3 text-[clamp(2.2rem,4.5vw,3.8rem)]">{v}</dd><p className="mt-1 text-sm text-muted">{note}</p></Reveal>
         ))}
       </dl>

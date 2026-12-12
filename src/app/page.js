@@ -27,7 +27,6 @@ export default function Home() {
     ["Repositories", TOTALS.repos, "applications and practice"],
     ["Commits", TOTALS.commits, `since ${fmtMonth(TOTALS.since)}`],
     ["Active days", TOTALS.activeDays, "of shipping code"],
-    ["Lines of code", TOTALS.loc, "across all projects"],
   ];
   const graph = Object.entries(GRAPH_NODES).map(([id, n]) => {
     const skill = ALL_SKILLS.find((x) => x.name === n.skill);

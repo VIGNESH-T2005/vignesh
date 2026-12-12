@@ -1,9 +1,8 @@
 import { gh, repoStats } from "./repos";
-import activity from "./activity.json";
 
-// One entry per real project or learning repository. Strongest first (rank 1 = strongest).
+// One entry per real project or learning repository. Display order comes from weight, not this array.
 // Every claim here was checked against the repository code, README or commit history.
-export const PROJECTS = [
+const RAW_PROJECTS = [
   {
     slug: "hrc-tech",
     rank: 1,
@@ -91,10 +90,11 @@ export const PROJECTS = [
     ],
   },
   {
-    slug: "shop-zone",
+    slug: "shop-zone-legacy",
     rank: 2,
+    retired: true,
     type: "project",
-    title: "Shop-Zone",
+    title: "Shop-Zone (earlier iteration)",
     category: "Full-Stack",
     status: "Deployed",
     tagline: "MERN e-commerce storefront with a JWT-secured REST API",
@@ -161,10 +161,10 @@ export const PROJECTS = [
     type: "project",
     title: "Developer Portfolio",
     category: "Full-Stack",
-    status: "Deployed",
-    tagline: "Next.js portfolio with live code statistics, case studies and an AI assistant",
+    status: "Live · current site",
+    tagline: "The current live portfolio: case studies, live code statistics and an AI assistant",
     summary:
-      "A multi-page Next.js portfolio with case studies for every project, live GitHub and LeetCode statistics, a command palette, a repository explorer and an AI assistant that answers questions about my work.",
+      "The live portfolio at vignesh-me.vercel.app. A multi-page Next.js site with case studies for every project, live GitHub and LeetCode statistics, a command palette, a repository explorer and an AI assistant that answers questions about my work. The Descent replaces it at launch.",
     role: "Solo developer",
     repos: [{ name: "vignesh", label: "Portfolio repository" }],
     live: "https://vignesh-me.vercel.app",
@@ -433,20 +433,218 @@ export const PROJECTS = [
     problem: "Build a solid JavaScript foundation before React.",
     milestones: [{ date: "2026-06-01", title: "Practice block", detail: "17 commits between 1 and 6 Jun 2026." }],
   },
+  {
+    slug: "retailflow",
+    rank: 15,
+    type: "flagship",
+    title: "RetailFlow",
+    category: "Full-Stack",
+    status: "In progress",
+    tagline: "Multi-tenant retail operations: POS, inventory, purchasing and reporting",
+    summary:
+      "A multi-tenant retail platform for point of sale, branch inventory, purchasing, customers, staff and reporting. The workspace, API, shared contracts and database are implemented through Phase 15, with an append-only stock ledger and money trail behind every sale, return and transfer.",
+    role: "Solo developer: architecture, API, web client, database and tests",
+    repos: [{ name: "retailflow", label: "npm workspace: web, API, contracts" }],
+    live: null,
+    image: null,
+    stack: ["TypeScript", "React 19", "Vite", "Tailwind CSS 4", "shadcn/ui", "Express 5", "Prisma 7", "PostgreSQL", "Argon2id", "npm workspaces"],
+    features: [
+      "Multi-tenant organizations, branches, fixed system roles, permission checks and an append-only audit log",
+      "Product catalog with normalized SKUs and barcodes, branch inventory, transfers, stock counts and a stock ledger",
+      "Customer records, GST settings and Indian retail defaults (INR, en-IN, Asia/Kolkata)",
+      "Barcode-first POS with absolute line discounts, split cash/UPI/card/store-credit payments and thermal receipts",
+      "Suppliers, purchase orders, goods receipts, purchase returns, sale returns, refunds, credit notes and exchanges",
+      "Overview dashboard, day report, tender and GST reconciliation, append-only day closes and CSV exports",
+    ],
+    problem:
+      "Retail software has to keep stock, tax and money in agreement across branches. The goal is a tenant-isolated system where every sale, return, transfer and count leaves a trace instead of overwriting history.",
+    architecture: {
+      layers: [
+        { label: "Client", nodes: [{ id: "web", title: "React 19 workspace", sub: "Vite, Tailwind, shadcn/ui" }, { id: "pos", title: "POS screen", sub: "Barcode search, split payments" }] },
+        {
+          label: "Express API",
+          nodes: [
+            { id: "auth", title: "Auth & RBAC", sub: "Argon2id, sessions, audit" },
+            { id: "stock", title: "Catalog & stock", sub: "Ledger, transfers, counts" },
+            { id: "sales", title: "Sales & purchasing", sub: "Invoices, returns, credit" },
+            { id: "reports", title: "Reporting", sub: "Day close, GST, CSV" },
+          ],
+        },
+        { label: "Data", nodes: [{ id: "prisma", title: "Prisma 7", sub: "Reviewed migrations" }, { id: "pg", title: "PostgreSQL 16", sub: "Tenant data, row locks" }] },
+      ],
+      links: [["web", "auth"], ["pos", "sales"], ["web", "stock"], ["web", "reports"], ["auth", "prisma"], ["stock", "prisma"], ["sales", "prisma"], ["reports", "prisma"], ["prisma", "pg"]],
+      caption: "The web client talks to four API areas. Prisma owns the schema and PostgreSQL enforces the tenant data, while stock and money documents stay append-only.",
+    },
+    decisions: [
+      ["Tenant isolation first", "Every record belongs to an organization; branch records, fixed roles and permission checks sit in the API, not only in the UI."],
+      ["Append-only stock and money", "Sales, payments, invoices, refunds, credit notes, transfers and counts are never edited in place. Reversals and exchanges form linked trails."],
+      ["Transactional stock", "Stock adjustments lock rows and write ledger movements inside the same transaction as the sale or transfer."],
+      ["Server-owned pricing", "Monetary values and tax rates are snapshotted on the document and validated again at commit."],
+      ["Audit by default", "Membership, branch, catalog and stock changes write to an append-only audit log with request context."],
+    ],
+    limitations: [
+      "The project is still in progress and is not deployed.",
+      "No invitations, email verification, password reset, MFA or SSO yet; adding a member needs an existing account.",
+      "No custom roles, branch-scoped membership, product variants, offline checkout or payment-gateway/UPI integration yet.",
+    ],
+    milestones: [
+      { date: "2026-12-01", title: "Workspace and API foundation", detail: "npm workspaces, React client, Express API, shared contracts, Prisma and PostgreSQL." },
+      { date: "2026-12-05", title: "Catalog and inventory", detail: "Organizations, branches, RBAC, audit log, products, branch inventory, stock ledger and transfers." },
+      { date: "2026-12-11", title: "POS, purchasing and reporting", detail: "Checkout, split payments, invoices, thermal receipts, suppliers, purchase orders, returns, credit notes, day report and CSV exports." },
+    ],
+  },
+  {
+    slug: "careerlens",
+    rank: 16,
+    type: "project",
+    title: "CareerLens",
+    category: "AI / ML",
+    status: "Complete locally",
+    tagline: "Semantic job matching with local embeddings and explainable ranking",
+    summary:
+      "A Python/Streamlit job recommender that ranks sample listings by meaning, skills and work preferences, then explains each match. Everything runs locally with a pre-trained embedding model: no paid API, no API key and no database.",
+    role: "Solo developer",
+    repos: [{ name: "Careerlens", label: "Python + Streamlit app" }],
+    live: null,
+    image: null,
+    stack: ["Python 3.11+", "Streamlit", "sentence-transformers", "all-MiniLM-L6-v2", "Pandas", "NumPy", "scikit-learn", "pytest"],
+    features: [
+      "Candidate profile with skills, role, experience, location and work preference",
+      "Free-text semantic search using sentence embeddings and cosine similarity",
+      "Hybrid ranking: 70% semantic similarity, 20% skills overlap, 10% experience and work-mode fit",
+      "Explainable results with matching skills, missing skills and a plain-English reason",
+      "Filters for location, experience, work mode and role, plus a score breakdown",
+      "Precision@5 evaluation comparing hybrid ranking with semantic similarity alone",
+    ],
+    problem:
+      "Keyword job search misses listings that mean the same thing in different words. CareerLens searches by meaning and shows why a job fits, instead of returning an unexplained list.",
+    architecture: {
+      layers: [
+        { label: "Interface", nodes: [{ id: "streamlit", title: "Streamlit app", sub: "Profile form, results, evaluation" }] },
+        { label: "Matching", nodes: [{ id: "embed", title: "Embeddings", sub: "all-MiniLM-L6-v2, CPU" }, { id: "rank", title: "Hybrid ranker", sub: "Semantic + skills + fit" }, { id: "explain", title: "Explanations", sub: "Rule-based, no LLM" }] },
+        { label: "Data", nodes: [{ id: "jobs", title: "jobs.csv", sub: "Demo listings" }, { id: "eval", title: "eval_queries.json", sub: "Hand-labelled Precision@5" }] },
+      ],
+      links: [["streamlit", "embed"], ["embed", "rank"], ["rank", "explain"], ["explain", "streamlit"], ["jobs", "embed"], ["eval", "rank"]],
+      caption: "The app embeds every demo job once, embeds the candidate query, ranks with three signals and turns the result into a readable explanation.",
+    },
+    decisions: [
+      ["Local model, no paid API", "The embedding model is pre-trained and runs on the CPU, so the demo works offline and costs nothing to run."],
+      ["Weights in one place", "The 70/20/10 hybrid weights live in one config file so the ranking can be changed and re-evaluated."],
+      ["Rule-based explanations", "Match reasons are generated from the real profile and job data, not by another model that could invent a reason."],
+      ["Evaluate the ranking", "Precision@5 on a hand-labelled demo set is part of the app, not an afterthought."],
+    ],
+    limitations: [
+      "Every job listing and company is invented demo data; none is a real opening or verified employer.",
+      "The app runs locally and has no public deployment yet.",
+      "The evaluation set is small and hand-labelled by one reviewer.",
+    ],
+    milestones: [
+      { date: "2026-12-09", title: "Repository created", detail: "Profile form, demo jobs, embeddings and the first ranking pass." },
+      { date: "2026-12-10", title: "Evaluation and explanation", detail: "Hybrid ranking, explanations, filters, score breakdown and Precision@5 evaluation." },
+    ],
+  },
+  {
+    slug: "shop-zone",
+    rank: 17,
+    type: "flagship",
+    title: "Shop-Zone",
+    category: "Full-Stack",
+    status: "Deployed",
+    tagline: "Current MERN storefront with server-priced checkout and verified Stripe webhooks",
+    summary:
+      "The current Shop-Zone: a React/Vite/TypeScript storefront and an Express/TypeScript API with a server-priced cart, Stripe Checkout in test mode, signed idempotent webhooks, orders, Google sign-in and an admin dashboard. This replaces the earlier React/Express build.",
+    role: "Solo developer: frontend, API, payments and deployment",
+    repos: [{ name: "shop", label: "Current monorepo: frontend + backend", hideCommitCount: true }],
+    live: "https://shop-dun-pi-57.vercel.app",
+    image: null,
+    stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "React Router", "TanStack Query", "Zustand", "React Hook Form", "Zod", "Node.js", "Express", "MongoDB", "Mongoose", "Stripe", "Google Sign-In"],
+    features: [
+      "Catalog, product pages, category filters and a server-priced cart",
+      "Stripe Checkout in test mode; the server creates a pending order and prices every line",
+      "Signed, idempotent webhook that marks the order paid, decrements stock and refunds a lost race",
+      "Email/password and Google sign-in with rotating refresh sessions and reuse detection",
+      "Orders, coupons, admin product and order dashboard",
+      "Optional email and Cloudinary integrations that degrade with a clear setup message",
+    ],
+    problem:
+      "A storefront cannot trust prices or stock sent by the browser. The goal was a checkout where the server owns pricing, payment confirmation arrives through a verified webhook, and abandoned or racing checkouts do not corrupt inventory.",
+    architecture: {
+      layers: [
+        { label: "Client", nodes: [{ id: "store", title: "React storefront", sub: "Vite, Router, TanStack Query" }, { id: "admin", title: "Admin dashboard", sub: "Products, orders, coupons" }] },
+        {
+          label: "Express API",
+          nodes: [
+            { id: "session", title: "Sessions", sub: "JWT cookies, refresh rotation" },
+            { id: "catalog", title: "Catalog & cart", sub: "Server pricing" },
+            { id: "checkout", title: "Checkout", sub: "Stripe session, orders" },
+            { id: "hook", title: "Webhook", sub: "Verify, idempotent update" },
+          ],
+        },
+        { label: "Data & services", nodes: [{ id: "mongo", title: "MongoDB Atlas", sub: "Users, products, orders" }, { id: "stripe", title: "Stripe", sub: "Test mode" }] },
+      ],
+      links: [["store", "session"], ["store", "catalog"], ["store", "checkout"], ["admin", "catalog"], ["admin", "checkout"], ["checkout", "stripe"], ["stripe", "hook"], ["hook", "mongo"], ["session", "mongo"], ["catalog", "mongo"]],
+      caption: "The browser sends product ids and quantities, never prices. The API creates a pending order, Stripe confirms payment through a signed webhook, and only then does stock move.",
+    },
+    decisions: [
+      ["Server-owned money", "Prices, discounts, tax and shipping are calculated on the server; the client cannot submit a price."],
+      ["Stock moves at payment", "Checkout creation rejects out-of-stock carts but does not hold inventory. Stock is decremented at webhook confirmation inside a transaction."],
+      ["Idempotent webhook", "A conditional update gates the paid transition, so retries and duplicate events do not double-decrement stock."],
+      ["Short access, rotating refresh", "A 15-minute access cookie and a 7-day refresh cookie stored hashed-by-jti, with reuse detection and single-flight refresh in the client."],
+      ["Optional integrations", "Stripe, Google, Cloudinary and email are optional; the app starts without them and each feature explains what is missing."],
+    ],
+    limitations: [
+      "Payments run in Stripe test mode.",
+      "Tax is a flat 8% and shipping is fixed; both are configuration, not a tax engine.",
+      "The current repository is a compact rewrite; the earlier React/Express iteration remains public as shop_zone and shop_zone-backend.",
+    ],
+    milestones: [
+      { date: "2026-06-07", title: "Earlier iteration", detail: "React storefront and Express API with product endpoints, JWT auth and orders." },
+      { date: "2026-10-28", title: "Current build", detail: "TypeScript monorepo with server-priced checkout, Stripe webhooks, Google sign-in and an admin dashboard." },
+    ],
+  },
 ];
 
-export const CATEGORIES = ["Full-Stack", "Frontend", "Java", "Data Analytics", "Learning"];
+const PROJECT_META = {
+  "hrc-tech": { weight: 100, tier: "Flagship", fullPage: true },
+  "shop-zone": { weight: 95, tier: "Flagship", fullPage: true },
+  retailflow: { weight: 90, tier: "Flagship", fullPage: true },
+  careerlens: { weight: 84, tier: "Major", fullPage: true },
+  portfolio: { weight: 82, tier: "Major", fullPage: true },
+  lms: { weight: 74, tier: "Major", fullPage: true },
+  "powerbi-analytics": { weight: 70, tier: "Major", fullPage: true },
+  "tic-tac-toe": { weight: 50, tier: "Small builds", fullPage: false },
+  stopwatch: { weight: 47, tier: "Small builds", fullPage: false },
+  "java-mvc": { weight: 42, tier: "Small builds", fullPage: false },
+  "java-awt": { weight: 38, tier: "Small builds", fullPage: false },
+  "java-problems": { weight: 32, tier: "Practice", fullPage: false },
+  "ps-java": { weight: 30, tier: "Practice", fullPage: false },
+  "java-oops": { weight: 28, tier: "Practice", fullPage: false },
+  "js-basics": { weight: 26, tier: "Practice", fullPage: false },
+  "dsa-java": { weight: 18, tier: "Practice", fullPage: false },
+};
 
-export const getProject = (slug) => PROJECTS.find((p) => p.slug === slug);
+export const PROJECTS = RAW_PROJECTS.filter((project) => !project.retired && PROJECT_META[project.slug]).map(
+  (project) => ({ ...project, ...PROJECT_META[project.slug] }),
+);
 
-export function projectStats(p) {
-  const rs = p.repos.map((r) => ({ ...r, ...repoStats(r.name), url: gh(r.name) }));
-  const loc = p.repos.reduce((sum, r) => sum + Object.values(activity.locByRepo[r.name] ?? {}).reduce((a, b) => a + b, 0), 0);
-  const dates = rs.flatMap((r) => [r.first, r.last]).filter(Boolean).sort();
+export const PROJECTS_BY_WEIGHT = [...PROJECTS].sort(
+  (a, b) => b.weight - a.weight || a.title.localeCompare(b.title),
+);
+
+export const FULL_PROJECTS = PROJECTS_BY_WEIGHT.filter((project) => project.fullPage);
+export const COMPACT_PROJECTS = PROJECTS_BY_WEIGHT.filter((project) => !project.fullPage);
+
+export const CATEGORIES = ["Full-Stack", "Frontend", "Java", "Data Analytics", "Learning", "AI / ML"];
+
+export const getProject = (slug) => FULL_PROJECTS.find((project) => project.slug === slug);
+export const topProjects = (count = 3) => PROJECTS_BY_WEIGHT.slice(0, count);
+
+export function projectStats(project) {
+  const repos = project.repos.map((repo) => ({ ...repo, ...repoStats(repo.name), url: gh(repo.name) }));
+  const dates = repos.flatMap((repo) => [repo.first, repo.last]).filter(Boolean).sort();
   return {
-    repos: rs,
-    commits: rs.reduce((a, r) => a + r.commits, 0),
-    loc,
+    repos,
+    commits: repos.reduce((sum, repo) => sum + (repo.hideCommitCount ? 0 : repo.commits), 0),
     first: dates[0] ?? null,
     last: dates[dates.length - 1] ?? null,
   };
