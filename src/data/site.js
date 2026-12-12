@@ -22,7 +22,16 @@ export const SITE = {
   formspreeId: "xvzpylkw",
 };
 
-// Primary nav shows `main`; grouped pages live in dropdown menus.
+// The new spine. Brief sits apart from these, in the header and footer.
+export const SPINE = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/activity", label: "Activity" },
+  { href: "/notes", label: "Notes" },
+  { href: "/contact", label: "Contact" },
+];
+
+// Legacy nav, removed with the old pages.
 export const NAV = {
   main: [
     { href: "/", label: "Home" },

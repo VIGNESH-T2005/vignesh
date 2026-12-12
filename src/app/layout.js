@@ -1,35 +1,58 @@
-import { Sora, Instrument_Serif, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, Azeret_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import CommandPalette from "@/components/CommandPalette";
-import AiChatbotSection from "@/components/AiChatbotSection";
-import { PointerFX, CursorGlow } from "@/components/FX";
-import RouteCurtain from "@/components/RouteCurtain";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
-const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
 
-const title = `${SITE.name} | ${SITE.role}`;
+const azeret = Azeret_Mono({
+  subsets: ["latin"],
+  variable: "--font-azeret",
+  display: "swap",
+});
+
+const title = `${SITE.name} — Full-stack developer`;
 const description =
-  "Portfolio of Vignesh T, a full-stack developer: HRC TECH (ASP.NET Core, React, PostgreSQL, Stripe), Shop-Zone (MERN), Java practice and Power BI work, with case studies, GitHub activity and engineering notes.";
+  "Vignesh T builds full-stack applications with React, ASP.NET Core, Node.js and PostgreSQL. Case studies of HRC TECH, Shop-Zone, RetailFlow and CareerLens, plus GitHub activity and engineering notes.";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: title, template: `%s | ${SITE.name}` },
+  title: { default: title, template: `%s — ${SITE.name}` },
   description,
-  keywords: ["Vignesh T", "Full Stack Developer", "React", "ASP.NET Core", "Java", "Next.js", "portfolio", "fresher"],
+  keywords: [
+    "Vignesh T",
+    "full-stack developer",
+    "React",
+    "ASP.NET Core",
+    "Node.js",
+    "PostgreSQL",
+    "Java",
+    "portfolio",
+  ],
   authors: [{ name: SITE.name, url: SITE.url }],
-  alternates: { canonical: "/" },
-  openGraph: { type: "website", url: SITE.url, siteName: `${SITE.name} Portfolio`, title, description },
+  creator: SITE.name,
+  openGraph: {
+    type: "website",
+    url: SITE.url,
+    siteName: SITE.name,
+    title,
+    description,
+    locale: "en_IN",
+  },
   twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
 };
 
-export const viewport = { themeColor: "#0b0908", colorScheme: "dark" };
+export const viewport = {
+  themeColor: "#101211",
+  colorScheme: "dark",
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,7 +61,12 @@ const jsonLd = {
   jobTitle: SITE.role,
   url: SITE.url,
   email: `mailto:${SITE.email}`,
-  address: { "@type": "PostalAddress", addressLocality: "Perambalur", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Perambalur",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
   alumniOf: "Dhanalakshmi Srinivasan Engineering College",
   sameAs: [SITE.socials.github.href, SITE.socials.linkedin.href, SITE.socials.leetcode.href],
 };
@@ -47,21 +75,21 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
-      <body className={`${sora.variable} ${instrument.variable} ${geist.variable} ${geistMono.variable}`}>
-        <div className="stage" aria-hidden="true" />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">Skip to content</a>
-        <PointerFX />
-        <CursorGlow />
-        <RouteCurtain />
-        <Navbar />
-        <div className="lg:pl-24">
-          <main id="main">{children}</main>
-          <Footer />
-        </div>
-        <CommandPalette />
-        <AiChatbotSection />
+      <body className={`${archivo.variable} ${azeret.variable} bg-shaft text-concrete antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-signal focus:bg-signal focus:px-4 focus:py-2 focus:text-shaft"
+        >
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
