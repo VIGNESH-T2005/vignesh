@@ -1,0 +1,114 @@
+.figure {
+  margin-top: 20px;
+  border: 1px solid var(--line-strong);
+}
+
+.layer {
+  border-top: 1px solid var(--line-strong);
+}
+
+.layer:first-child {
+  border-top: 0;
+}
+
+.layerLabel {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--concrete) 3%, transparent);
+}
+
+.layerNum {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 8.5px;
+  line-height: 13px;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+}
+
+.layerTitle {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--concrete) 65%, transparent);
+}
+
+.layerCount {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 8.5px;
+  line-height: 13px;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--concrete) 28%, transparent);
+}
+
+.nodes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  background: var(--line);
+}
+
+.node {
+  background: var(--shaft);
+  padding: 13px 14px;
+}
+
+.nodeTitle {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.nodeSub {
+  margin-top: 2px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 14px;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--concrete) 40%, transparent);
+}
+
+.caption {
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--line-strong);
+  font-size: 12px;
+  line-height: 19px;
+  color: color-mix(in srgb, var(--concrete) 45%, transparent);
+}
+
+@media (min-width: 720px) {
+  .layer {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+  }
+
+  .layerLabel {
+    flex-direction: column;
+    gap: 3px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    padding: 14px 16px;
+  }
+
+  .layerCount {
+    display: none;
+  }
+
+  .nodes {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .node {
+    padding: 14px 16px;
+  }
+
+  .caption {
+    padding: 13px 16px 15px;
+  }
+}
