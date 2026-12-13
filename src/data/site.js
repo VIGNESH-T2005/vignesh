@@ -69,10 +69,11 @@ export const FOOTER_LINKS = [
 ];
 
 export const ABOUT = {
+  headline: "The edge cases are the work.",
   paragraphs: [
     "I'm an Electronics & Communication Engineering student who moved into software because I like building things people can actually use. I work across the stack: React on the front, ASP.NET Core or Node/Express on the back, and PostgreSQL, MySQL or MongoDB underneath.",
     "My flagship project, HRC TECH, is a full e-learning platform with role-based access, Stripe payments and watermarked course content. I care about the unglamorous parts too: authentication, validation, error handling and deployment.",
-    "I learn by shipping. My GitHub holds 18 repositories of real work, from first HTML, CSS and JavaScript apps in 2025 to Java problem-solving practice and a .NET platform with payments.",
+    "I learn by shipping. The work on GitHub runs from first HTML, CSS and JavaScript apps in 2025 to Java problem-solving practice and a .NET platform with payments.",
   ],
   interests: [
     "Secure, full-stack web applications",
@@ -82,9 +83,9 @@ export const ABOUT = {
     "Data analytics with Power BI",
   ],
   principles: [
-    ["Security by default", "Hashed tokens, httpOnly cookies, rate limits and server-side authorization."],
-    ["Ship it", "Live demos on Vercel, Render and Netlify, not just local projects."],
-    ["Readable architecture", "Layered backends and small, well-named components that are easy to extend."],
+    ["Security by default", "Hashed tokens, httpOnly cookies, rate limits and server-side authorization. HRC TECH enforces all four in its API."],
+    ["Ship it", "Live demos on Vercel, Render and Netlify, not just local projects. Shop-Zone's checkout runs Stripe test mode against a deployed frontend and API."],
+    ["Readable architecture", "Layered backends and small, well-named components that are easy to extend. HRC TECH is split into Domain, Application, Infrastructure and API projects."],
   ],
   focus: [
     ["Now", "Full-stack projects with .NET and React; Java DSA practice"],

@@ -58,14 +58,14 @@ export const CERTIFICATIONS = [
 
 export const ACHIEVEMENTS = [
   { year: "2024", title: "Shield Award: 3rd rank in academics", org: "Hertz 24 Symposium, DSEC", kind: "Academic" },
-  { year: "Ongoing", title: "Solved 75+ LeetCode problems", org: "LeetCode", kind: "Problem solving", note: "Practised mainly in Java, focusing on core data structures." },
+  { year: "Ongoing", title: "92 LeetCode problems solved", org: "LeetCode", kind: "Problem solving", note: "Verified from the live profile on 13 Dec 2026 (67 easy, 24 medium, 1 hard); practised mainly in Java." },
 ];
 
 // Engineering milestones computed from real git history.
 export const MILESTONES = [
   { title: "First public repository", date: repoStats("Sw_wd").first, detail: "Interactive stopwatch in HTML, CSS and JavaScript." },
   { title: "First full-stack project deployed", date: repoStats("shop_zone-backend").last, detail: "Shop-Zone frontend on Vercel and API on Render." },
-  { title: "Flagship platform built in 18 days", date: repoStats("hrc-tech").last, detail: `HRC TECH: ${repoStats("hrc-tech").commits} commits from ${repoStats("hrc-tech").first} to ${repoStats("hrc-tech").last}.` },
+  { title: `Flagship platform built across ${repoStats("hrc-tech").activeDays} active days`, date: repoStats("hrc-tech").last, detail: `HRC TECH: ${repoStats("hrc-tech").commits} commits from ${repoStats("hrc-tech").first} to ${repoStats("hrc-tech").last}.` },
 ];
 
 // Learning timeline built from first/last commit dates of each repository.
@@ -80,6 +80,6 @@ export const LEARNING = [
   { date: "2026-06-23", title: "Java GUI and MVC web apps", detail: "AWT/Swing forms, then a Servlet + JSP + JDBC registration app.", repo: "java-awt", topic: "Java" },
   { date: "2026-07-19", title: "Problem-solving practice", detail: "30 Java programs across strings, arrays and number problems.", repo: "ps_java", topic: "DSA" },
   { date: "2026-09-03", title: "Daily Java problems", detail: "28 commits of numbered problems and LeetCode solutions.", repo: "Java_Problems", topic: "DSA" },
-  { date: "2026-09-19", title: "HRC TECH on .NET 8", detail: "Clean architecture, Stripe, watermarking, quizzes and a React frontend in 18 days.", repo: "hrc-tech", topic: "Full-stack" },
+  { date: "2026-09-19", title: "HRC TECH on .NET 8", detail: `Clean architecture, Stripe, watermarking, quizzes and a React frontend across ${repoStats("hrc-tech").activeDays} active days.`, repo: "hrc-tech", topic: "Full-stack" },
   { date: "2026-10-07", title: "Power BI analytics", detail: "Five dashboards with DAX and data modelling.", repo: "PowerBI-DataAnalytics", topic: "Data" },
 ];
