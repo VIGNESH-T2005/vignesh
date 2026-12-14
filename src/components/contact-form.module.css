@@ -1,0 +1,199 @@
+.form {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.row {
+  display: grid;
+  gap: 20px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.fieldGap {
+  margin-top: 20px;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--concrete) 52%, transparent);
+}
+
+.req {
+  color: var(--signal);
+}
+
+.input,
+.select,
+.textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--font-archivo), Arial, sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--concrete);
+  transition: border-color var(--dur-ui) var(--ease);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: color-mix(in srgb, var(--concrete) 30%, transparent);
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--line-strong);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--signal);
+  outline: none;
+}
+
+.input[aria-invalid="true"],
+.textarea[aria-invalid="true"] {
+  border-color: var(--signal);
+}
+
+.textarea {
+  min-height: 168px;
+  resize: vertical;
+}
+
+.selectWrap {
+  position: relative;
+  margin-top: 8px;
+}
+
+.select {
+  margin-top: 0;
+  padding-right: 38px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.selectArrow {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  color: var(--signal);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.error {
+  max-width: 52ch;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--signal);
+}
+
+.errorLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 18px;
+  border: 1px solid var(--signal);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal);
+  cursor: pointer;
+  transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease);
+}
+
+.submit:hover,
+.submit:focus-visible {
+  background: var(--signal);
+  color: var(--shaft);
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+.hint {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--concrete) 30%, transparent);
+}
+
+.status {
+  min-height: 20px;
+  margin-top: 14px;
+}
+
+.success {
+  max-width: 52ch;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--signal);
+}
+
+.gotcha {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .form {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+
+  .fieldGap {
+    margin-top: 24px;
+  }
+
+  .submitRow {
+    margin-top: 28px;
+  }
+}

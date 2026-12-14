@@ -1,0 +1,62 @@
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 32px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.email {
+  min-width: 0;
+  font-size: clamp(19px, 2.4vw, 32px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-ui) var(--ease);
+}
+
+.email:hover {
+  color: var(--signal);
+}
+
+.copy {
+  min-width: 66px;
+  padding: 7px 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--concrete) 62%, transparent);
+  cursor: pointer;
+  transition: border-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease),
+    background-color var(--dur-ui) var(--ease);
+}
+
+.copy:hover,
+.copy:focus-visible {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--shaft);
+}
+
+@media (min-width: 720px) {
+  .wrap {
+    margin-top: 40px;
+    padding: 22px 0;
+  }
+
+  .copy {
+    margin-left: auto;
+    font-size: 9.5px;
+    padding: 8px 14px;
+  }
+}

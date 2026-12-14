@@ -1,0 +1,195 @@
+.hero {
+  padding-top: 28px;
+}
+
+.topline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.heroGrid {
+  padding-top: 40px;
+}
+
+.lead {
+  max-width: 54ch;
+  margin-top: 24px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: color-mix(in srgb, var(--concrete) 62%, transparent);
+}
+
+.facts {
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.factLabel {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 8.5px;
+  line-height: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--concrete) 34%, transparent);
+}
+
+.factValue {
+  margin-top: 3px;
+  font-size: 13.5px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--concrete) 72%, transparent);
+}
+
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  margin-top: 7px;
+  background: var(--signal);
+}
+
+.channels {
+  margin-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.channel {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 14px;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.channelLabel {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--concrete) 36%, transparent);
+}
+
+.channelValue {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--concrete) 80%, transparent);
+  transition: color var(--dur-ui) var(--ease);
+}
+
+.channelArrow {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  color: color-mix(in srgb, var(--concrete) 36%, transparent);
+  transition: color var(--dur-ui) var(--ease);
+}
+
+.channel:hover .channelValue,
+.channel:hover .channelArrow,
+.channel:focus-visible .channelValue,
+.channel:focus-visible .channelArrow {
+  color: var(--signal);
+}
+
+.channelNote {
+  max-width: 40ch;
+  margin-top: 20px;
+  font-size: 12.5px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--concrete) 40%, transparent);
+}
+
+.channelNote a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+  transition: color var(--dur-ui) var(--ease);
+}
+
+.channelNote a:hover {
+  color: var(--signal);
+}
+
+.briefRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.briefText {
+  max-width: 44ch;
+  font-size: 14px;
+  line-height: 22px;
+  color: color-mix(in srgb, var(--concrete) 52%, transparent);
+}
+
+.briefLink {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+  white-space: nowrap;
+}
+
+.briefLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 720px) {
+  .hero {
+    padding-top: 40px;
+  }
+
+  .topline {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .heroGrid {
+    padding-top: 64px;
+  }
+
+  .briefRow {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .channel {
+    grid-template-columns: 82px minmax(0, 1fr) 14px;
+  }
+
+  .channelValue {
+    font-size: 15px;
+  }
+}
