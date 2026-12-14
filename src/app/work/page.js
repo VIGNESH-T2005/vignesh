@@ -108,7 +108,9 @@ export default function WorkPage() {
                       <span className={s.tier}>{project.tier}</span>
                     </div>
                     <p className={s.tagline}>{project.tagline}</p>
-                    <p className={s.stack}>{project.stack.slice(0, 4).join(" / ")}</p>
+                    <p className={s.stack}>
+                      {project.stack.slice(0, 4).join(" / ")}
+                    </p>
                   </div>
                   <div className={s.rowMeta}>
                     <p className={s.status}>{project.status}</p>

@@ -101,7 +101,7 @@ export default function AboutPage() {
         </div>
       </header>
 
-      <section className="shell py-16 md:py-24">
+      <section id="background" className="shell scroll-mt-28 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
             <p className="label text-concrete/50">01 / Background</p>
@@ -118,7 +118,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section id="method" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
             <p className="label text-concrete/50">02 / Method</p>
@@ -143,7 +143,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section id="experience" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
             <p className="label text-concrete/50">03 / Experience</p>
@@ -175,7 +175,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section id="education" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
             <p className="label text-concrete/50">04 / Foundation</p>
@@ -200,7 +200,7 @@ export default function AboutPage() {
               ))}
             </ul>
 
-            <h3 className={`${s.subhead} ${s.subheadSpaced}`}>Certifications</h3>
+            <h3 id="certifications" className={`${s.subhead} ${s.subheadSpaced} scroll-mt-28`}>Certifications</h3>
             <ul className={s.certGrid}>
               {CERTIFICATIONS.map((item) => (
                 <li key={item.title} className={s.cert}>
@@ -217,7 +217,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section id="stack" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-6">
             <p className="label text-concrete/50">05 / Stack</p>
@@ -267,7 +267,7 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section id="direction" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
             <p className="label text-concrete/50">06 / Direction</p>

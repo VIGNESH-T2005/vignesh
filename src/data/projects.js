@@ -169,7 +169,7 @@ const RAW_PROJECTS = [
     repos: [{ name: "vignesh", label: "Portfolio repository" }],
     live: "https://vignesh-me.vercel.app",
     image: null,
-    stack: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Groq API", "Vercel"],
+    stack: ["Next.js", "React", "Tailwind CSS", "Groq API", "Vercel"],
     features: [
       "Case studies with architecture diagrams for every project",
       "Command palette and site-wide search across projects, repositories, skills and notes",

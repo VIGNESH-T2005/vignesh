@@ -264,30 +264,12 @@ button, input, textarea, select {
   border-top: 1px solid var(--line);
 }
 
-.site-header {
-  position: relative;
-}
-
 .site-header::after {
   content: "";
   position: absolute;
   bottom: -1px;
   left: 0;
   width: 56px;
-  height: 1px;
-  background: var(--oxide);
-}
-
-.site-footer {
-  position: relative;
-}
-
-.site-footer::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  right: 0;
-  width: 64px;
   height: 1px;
   background: var(--oxide);
 }

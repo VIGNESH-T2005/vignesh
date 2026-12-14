@@ -1,5 +1,4 @@
 import snapshot from "./github.generated.json";
-import activity from "./activity.json";
 import { DEFAULT_REPO_META, GITHUB_CONFIG } from "./github.config";
 
 export const gh = (name) => `https://github.com/${GITHUB_CONFIG.username}/${name}`;
@@ -44,8 +43,4 @@ export const TOTALS = {
   asOf: snapshot.asOf,
 };
 
-// Legacy shape for the old pages until they are removed.
-export const ACTIVITY = activity;
-
-export const GITHUB_REPOS = snapshot.repos;
 export { snapshot as GITHUB_SNAPSHOT };
