@@ -1,0 +1,337 @@
+.hero {
+  padding-top: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topline {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.heroGrid {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.kicker {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal);
+}
+
+.title {
+  max-width: 24ch;
+  margin-top: 14px;
+  font-size: clamp(32px, 4.6vw, 58px);
+  line-height: 1.04;
+  font-weight: 600;
+  font-stretch: 104%;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+
+.summary {
+  max-width: 60ch;
+  margin-top: 20px;
+  font-size: clamp(17px, 1.35vw, 19px);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--concrete) 62%, transparent);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line);
+}
+
+.metaCell {
+  min-width: 0;
+}
+
+.metaLabel {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 8.5px;
+  line-height: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--concrete) 34%, transparent);
+}
+
+.metaValue {
+  margin-top: 3px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 15px;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--concrete) 68%, transparent);
+}
+
+.metaLink {
+  color: var(--signal);
+}
+
+.metaLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.metaCellEnd {
+  display: none;
+}
+
+.layout {
+  padding-top: 40px;
+  padding-bottom: 48px;
+}
+
+.rail {
+  display: none;
+}
+
+.body {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.bodyHead {
+  margin-top: 40px;
+  margin-bottom: 12px;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: color-mix(in srgb, var(--concrete) 92%, transparent);
+}
+
+.bodyHead:first-child {
+  margin-top: 0;
+}
+
+.bodyText {
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 27px;
+  color: color-mix(in srgb, var(--concrete) 78%, transparent);
+}
+
+.bodyText + .bodyText {
+  margin-top: 16px;
+}
+
+.code {
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--concrete) 4%, transparent);
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--concrete) 82%, transparent);
+  white-space: pre;
+}
+
+.bodyList {
+  max-width: 68ch;
+  margin: 18px 0;
+}
+
+.bodyItem {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 16px;
+  line-height: 27px;
+  color: color-mix(in srgb, var(--concrete) 78%, transparent);
+}
+
+.bodyMark {
+  color: color-mix(in srgb, var(--concrete) 30%, transparent);
+}
+
+.source {
+  max-width: 68ch;
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--concrete) 34%, transparent);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  padding-top: 24px;
+  padding-bottom: 64px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.footBack {
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--concrete) 55%, transparent);
+  transition: color var(--dur-ui) var(--ease);
+}
+
+.footBack:hover {
+  color: var(--signal);
+}
+
+.next {
+  display: block;
+  max-width: 60ch;
+}
+
+.nextTitle {
+  display: block;
+  margin-top: 7px;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  transition: color var(--dur-ui) var(--ease);
+}
+
+.next:hover .nextTitle {
+  color: var(--signal);
+}
+
+@media (min-width: 720px) {
+  .hero {
+    padding-top: 40px;
+  }
+
+  .topline {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .heroGrid {
+    padding-top: 56px;
+    padding-bottom: 44px;
+  }
+
+  .meta {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding: 14px 0 18px;
+  }
+
+  .metaCellEnd {
+    display: block;
+  }
+
+  .layout {
+    padding-top: 56px;
+    padding-bottom: 64px;
+  }
+
+  .foot {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .next {
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroGrid {
+    padding-top: 64px;
+    padding-bottom: 48px;
+  }
+
+  .rail {
+    display: block;
+    grid-column: 1 / span 3;
+  }
+
+  .body {
+    grid-column: 5 / span 7;
+  }
+
+  .layout {
+    padding-top: 72px;
+    padding-bottom: 80px;
+  }
+
+  .railLabel {
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+    font-size: 9px;
+    line-height: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--concrete) 36%, transparent);
+  }
+
+  .railList {
+    margin-top: 2px;
+  }
+
+  .railItem {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+    font-size: 10.5px;
+    line-height: 16px;
+    color: color-mix(in srgb, var(--concrete) 55%, transparent);
+  }
+
+  .railNote {
+    margin-top: 18px;
+    font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+    font-size: 9px;
+    line-height: 15px;
+    letter-spacing: 0.02em;
+    color: color-mix(in srgb, var(--concrete) 30%, transparent);
+  }
+
+  .bodyText,
+  .bodyItem {
+    font-size: 17px;
+    line-height: 28px;
+  }
+
+  .bodyHead {
+    margin-top: 48px;
+    margin-bottom: 14px;
+  }
+
+  .code {
+    font-size: 12.5px;
+    line-height: 21px;
+    padding: 16px 18px;
+  }
+
+  .source {
+    margin-top: 48px;
+  }
+}
