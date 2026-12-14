@@ -115,7 +115,7 @@
 }
 
 .barPeak {
-  background: var(--signal);
+  background: var(--oxide);
 }
 
 .tick {
@@ -131,7 +131,7 @@
 }
 
 .tickPeak {
-  color: var(--signal);
+  color: var(--oxide);
 }
 
 .tickYear {

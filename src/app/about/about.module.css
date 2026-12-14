@@ -116,6 +116,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+.recordCell[data-tone="signal"] .recordValue {
+  color: var(--signal);
+}
+
+.recordCell[data-tone="oxide"] .recordValue {
+  color: var(--oxide);
+}
+
 .recordLabel {
   margin-top: 6px;
   font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;

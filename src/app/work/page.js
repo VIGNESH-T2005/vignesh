@@ -61,7 +61,7 @@ function CompactGroup({ title, items, start }) {
 
 export default function WorkPage() {
   return (
-    <main>
+    <div>
       <header className={s.hero}>
         <div className="shell">
           <div className="flex flex-col gap-2 border-b border-concrete/15 pb-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -191,6 +191,6 @@ export default function WorkPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

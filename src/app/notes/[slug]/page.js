@@ -63,7 +63,7 @@ export default async function NotePage({ params }) {
   const next = POSTS[(index + 1) % POSTS.length];
 
   return (
-    <main>
+    <div>
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
@@ -159,6 +159,6 @@ export default async function NotePage({ params }) {
           <span className={s.nextTitle}>{next.title}</span>
         </Link>
       </nav>
-    </main>
+    </div>
   );
 }

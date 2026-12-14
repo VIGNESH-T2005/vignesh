@@ -15,7 +15,7 @@ const NOTES = POSTS;
 
 export default function NotesPage() {
   return (
-    <main>
+    <div>
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
@@ -88,6 +88,6 @@ export default function NotesPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

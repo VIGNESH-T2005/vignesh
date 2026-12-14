@@ -19,7 +19,7 @@ const education = EDUCATION[0];
 
 export default function AboutPage() {
   return (
-    <main>
+    <div>
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
@@ -88,11 +88,11 @@ export default function AboutPage() {
               <p className={s.recordValue}>{TOTALS.publicRepos}</p>
               <p className={s.recordLabel}>Public repositories</p>
             </div>
-            <div className={s.recordCell}>
+            <div className={s.recordCell} data-tone="signal">
               <p className={s.recordValue}>{TOTALS.commits}</p>
               <p className={s.recordLabel}>Commits</p>
             </div>
-            <div className={s.recordCell}>
+            <div className={s.recordCell} data-tone="oxide">
               <p className={s.recordValue}>{TOTALS.activeDays}</p>
               <p className={s.recordLabel}>Active days</p>
             </div>
@@ -302,6 +302,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

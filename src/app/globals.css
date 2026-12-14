@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   The Descent. Three colours, two typefaces, one grid.
+   The Descent. Four colours, two typefaces, one grid.
+   Shaft and concrete carry the page, signal marks action, and oxide is the
+   small fourth accent.
    Legacy colour names at the end of @theme are temporary: they keep the
    old pages legible until those routes are redirected and deleted.
 ------------------------------------------------------------------- */
@@ -9,6 +11,7 @@
   --shaft: #101211;
   --concrete: #d6d0c2;
   --signal: #e3b505;
+  --oxide: #c4513a;
 
   --line: color-mix(in srgb, var(--concrete) 16%, transparent);
   --line-strong: color-mix(in srgb, var(--concrete) 32%, transparent);
@@ -25,6 +28,7 @@
   --color-shaft: var(--shaft);
   --color-concrete: var(--concrete);
   --color-signal: var(--signal);
+  --color-oxide: var(--oxide);
 
   --font-sans: var(--font-archivo), Arial, sans-serif;
   --font-display: var(--font-archivo), Arial, sans-serif;
@@ -258,6 +262,34 @@ button, input, textarea, select {
 
 .rule {
   border-top: 1px solid var(--line);
+}
+
+.site-header {
+  position: relative;
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 56px;
+  height: 1px;
+  background: var(--oxide);
+}
+
+.site-footer {
+  position: relative;
+}
+
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  width: 64px;
+  height: 1px;
+  background: var(--oxide);
 }
 
 /* ---------------- Temporary legacy aliases ---------------- */

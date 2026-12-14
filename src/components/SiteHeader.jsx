@@ -19,7 +19,10 @@ export default function SiteHeader() {
       <div className="shell">
         <div className="flex h-14 items-center justify-between gap-6 md:grid md:h-[72px] md:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name}, home`}>
-            <span className="block h-[7px] w-[7px] bg-signal" aria-hidden="true" />
+            <span className="flex items-center gap-[3px]" aria-hidden="true">
+              <span className="block h-[7px] w-[7px] bg-signal" />
+              <span className="block h-[7px] w-[3px] bg-oxide" />
+            </span>
             <span className="text-[15px] font-semibold tracking-[-0.01em]">{SITE.name}</span>
             <span className="mono hidden text-[10px] uppercase tracking-[0.14em] text-concrete/40 sm:block">
               {SITE.role}

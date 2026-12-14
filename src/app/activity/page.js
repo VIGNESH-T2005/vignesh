@@ -76,7 +76,7 @@ const READOUT = [
 
 export default function ActivityPage() {
   return (
-    <main>
+    <div>
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
@@ -329,6 +329,6 @@ export default function ActivityPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

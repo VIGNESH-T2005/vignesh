@@ -25,7 +25,7 @@ const CHANNELS = [
 
 export default function ContactPage() {
   return (
-    <main>
+    <div>
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
@@ -120,6 +120,6 @@ export default function ContactPage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

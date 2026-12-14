@@ -26,7 +26,7 @@ const coreStack = SKILL_GROUPS.flatMap((group) =>
 
 export default function BriefPage() {
   return (
-    <main className={s.page}>
+    <div className={s.page}>
       <div className="shell">
         <article className={s.sheet} aria-labelledby="brief-name">
           <div className={s.topline}>
@@ -192,6 +192,6 @@ export default function BriefPage() {
           </div>
         </article>
       </div>
-    </main>
+    </div>
   );
 }

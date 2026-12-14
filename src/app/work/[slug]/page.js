@@ -41,7 +41,7 @@ export default async function CaseStudyPage({ params }) {
   const next = FULL_PROJECTS[(index + 1) % FULL_PROJECTS.length];
 
   return (
-    <main>
+    <div>
       <header className="border-b border-concrete/15">
         <div className="shell">
           <div className="flex items-center justify-between gap-4 border-b border-concrete/10 py-4">
@@ -243,6 +243,6 @@ export default async function CaseStudyPage({ params }) {
           <p className={c.nextTagline}>{next.tagline}</p>
         </Link>
       </section>
-    </main>
+    </div>
   );
 }
