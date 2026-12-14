@@ -162,6 +162,7 @@ for (const y of contributionYears) {
 }
 
 const repos = [];
+const dailyCommits = {};
 for (const node of user.repositories.nodes) {
   const commits = await fetchCommits(node.name);
   const dates = commits
@@ -169,6 +170,8 @@ for (const node of user.repositories.nodes) {
     .filter(Boolean)
     .map((d) => d.slice(0, 10))
     .sort();
+
+  for (const date of dates) dailyCommits[date] = (dailyCommits[date] ?? 0) + 1;
 
   const activeDays = [...new Set(dates)];
   let summary = (node.description || "").trim();
@@ -208,11 +211,16 @@ const totals = {
   stars: repos.reduce((sum, r) => sum + r.stars, 0),
 };
 
+const daily = Object.fromEntries(
+  Object.entries(dailyCommits).sort(([a], [b]) => a.localeCompare(b)),
+);
+
 const snapshot = {
   asOf: new Date().toISOString().slice(0, 10),
   username: LOGIN,
   followers: user.followers.totalCount,
   totals,
+  daily,
   repos: repos.sort((a, b) => b.pushedAt.localeCompare(a.pushedAt) || a.name.localeCompare(b.name)),
 };
 

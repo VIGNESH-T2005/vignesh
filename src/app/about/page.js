@@ -4,6 +4,7 @@ import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/data/journey";
 import { SKILL_GROUPS, tierOf } from "@/data/skills";
 import { FULL_PROJECTS } from "@/data/projects";
 import { GITHUB_AS_OF, TOTALS } from "@/data/repos";
+import { fmtDate } from "@/lib/cache";
 import s from "./about.module.css";
 
 export const metadata = {
@@ -95,7 +96,7 @@ export default function AboutPage() {
               <p className={s.recordValue}>{TOTALS.activeDays}</p>
               <p className={s.recordLabel}>Active days</p>
             </div>
-            <p className={s.recordAsOf}>GitHub data as of {GITHUB_AS_OF}</p>
+            <p className={s.recordAsOf}>GitHub data as of {fmtDate(GITHUB_AS_OF)}</p>
           </div>
         </div>
       </header>

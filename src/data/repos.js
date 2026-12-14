@@ -29,6 +29,9 @@ export const ALL_REPOS = REPOS.map(repoWithStats);
 
 export const GITHUB_AS_OF = snapshot.asOf;
 
+// Commits per day across all public repositories, from the same snapshot.
+export const DAILY = snapshot.daily ?? {};
+
 export const TOTALS = {
   repos: ALL_REPOS.length,
   commits: snapshot.totals.commits,

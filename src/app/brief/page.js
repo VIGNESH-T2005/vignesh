@@ -4,6 +4,7 @@ import { PROJECTS_BY_WEIGHT } from "@/data/projects";
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/data/journey";
 import { SKILL_GROUPS, tierOf } from "@/data/skills";
 import { GITHUB_AS_OF, TOTALS } from "@/data/repos";
+import { fmtDate } from "@/lib/cache";
 import BriefActions from "@/components/BriefActions";
 import s from "./brief.module.css";
 
@@ -31,7 +32,7 @@ export default function BriefPage() {
           <div className={s.topline}>
             <p className="label text-concrete/55">Brief / 01</p>
             <p className="mono text-[9.5px] uppercase tracking-[0.12em] text-concrete/40">
-              Updated {GITHUB_AS_OF}
+              Updated {fmtDate(GITHUB_AS_OF)}
             </p>
           </div>
 
@@ -83,7 +84,7 @@ export default function BriefPage() {
             <span>
               <strong>{TOTALS.activeDays}</strong> active days
             </span>
-            <span>GitHub data as of {GITHUB_AS_OF}</span>
+            <span>GitHub data as of {fmtDate(GITHUB_AS_OF)}</span>
           </p>
 
           <div className={s.body}>

@@ -110,7 +110,7 @@ export default async function CaseStudyPage({ params }) {
           </dl>
 
           <p className={c.stack}>{project.stack.join(" / ")}</p>
-          <p className={c.asOf}>GitHub data as of {GITHUB_AS_OF}</p>
+          <p className={c.asOf}>GitHub data as of {fmtDate(GITHUB_AS_OF)}</p>
         </div>
       </header>
 

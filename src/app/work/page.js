@@ -175,7 +175,7 @@ export default function WorkPage() {
                 </li>
               ))}
             </ul>
-            <p className={s.asOf}>GitHub data as of {GITHUB_AS_OF}</p>
+            <p className={s.asOf}>GitHub data as of {fmtDate(GITHUB_AS_OF)}</p>
           </div>
         </section>
       ) : null}

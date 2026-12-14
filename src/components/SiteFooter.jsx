@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SITE, SPINE } from "@/data/site";
 import { GITHUB_AS_OF } from "@/data/repos";
+import { fmtDate } from "@/lib/cache";
 
 const indexLinks = [...SPINE, { href: "/brief", label: "Brief" }];
 
@@ -80,7 +81,7 @@ export default function SiteFooter() {
             © {new Date().getFullYear()} {SITE.name}
           </p>
           <p className="mono text-[10px] uppercase leading-4 tracking-[0.12em] text-concrete/40">
-            GitHub data as of {GITHUB_AS_OF}
+            GitHub data as of {fmtDate(GITHUB_AS_OF)}
           </p>
         </div>
       </div>
