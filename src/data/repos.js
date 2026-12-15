@@ -42,5 +42,3 @@ export const TOTALS = {
   publicRepos: snapshot.totals.publicRepos,
   asOf: snapshot.asOf,
 };
-
-export { snapshot as GITHUB_SNAPSHOT };
