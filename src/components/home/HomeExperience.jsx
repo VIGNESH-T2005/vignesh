@@ -11,6 +11,66 @@ import ContributionGrid from "./ContributionGrid";
 import { CareerLensMark, RetailFlowMark } from "./BrandMarks";
 import s from "@/app/home.module.css";
 
+// Four walls of the hero tunnel, boxed around the viewport axis and facing
+// inward. Each wall spans one tile length; scroll travel stays well inside
+// that length so the corridor keeps framing the copy. Words are drawn from
+// Vignesh's role and stack in src/data.
+const WALLS = [
+  { key: "left", className: s.wallLeft },
+  { key: "right", className: s.wallRight },
+  { key: "top", className: s.wallTop },
+  { key: "bottom", className: s.wallBottom },
+];
+
+const TUNNEL_ROWS = {
+  left: [
+    ["REACT", "NODE.JS", "POSTGRESQL"],
+    ["ASP.NET CORE", "JAVA", "DSA"],
+    ["TYPESCRIPT", "EXPRESS", "PRISMA"],
+    ["FULL-STACK", "DEVELOPER", "SQL"],
+  ],
+  right: [
+    ["POSTGRESQL", "REACT", "NODE.JS"],
+    ["DSA", "ASP.NET CORE", "JAVA"],
+    ["PRISMA", "TYPESCRIPT", "EXPRESS"],
+    ["NEXT.JS", "MONGODB", "TAILWIND CSS"],
+  ],
+  top: [
+    ["REACT", "NODE.JS"],
+    ["ASP.NET CORE", "JAVA"],
+    ["FULL-STACK", "DEVELOPER"],
+    ["POSTGRESQL", "SQL"],
+    ["TYPESCRIPT", "DSA"],
+    ["EXPRESS", "PRISMA"],
+    ["JAVASCRIPT", "REACT"],
+  ],
+  bottom: [
+    ["FULL-STACK DEVELOPER"],
+    ["REACT", "POSTGRESQL"],
+    ["ASP.NET CORE", "NODE.JS"],
+    ["JAVA", "DSA", "TYPESCRIPT"],
+    ["EXPRESS", "PRISMA", "SQL"],
+    ["MONGODB", "JAVASCRIPT"],
+    ["TAILWIND CSS", "NEXT.JS"],
+  ],
+};
+
+const SIDE_TONES = ["yellow", "outline", "red", "outlineYellow", "white", "outlineRed"];
+const CROSS_TONES = ["outline", "yellow", "outlineRed", "outlineYellow", "red", "outline"];
+
+function tunnelTone(wall, rowIndex, wordIndex) {
+  const side = wall === "left" || wall === "right";
+  const tones = side ? SIDE_TONES : CROSS_TONES;
+  const offset = wall === "left" ? 0 : wall === "right" ? 2 : wall === "top" ? 1 : 3;
+  return tones[(rowIndex * 2 + wordIndex + offset) % tones.length];
+}
+
+// Forward travel through the single tunnel tile. Must stay shorter than
+// --tunnel-len (166vmax in home.module.css) so the walls keep framing the view.
+function tunnelTravel() {
+  return Math.max(window.innerWidth, window.innerHeight) * 0.72;
+}
+
 const LEVELS = [
   { level: 0, color: "rgba(255,255,255,0.07)" },
   { level: 1, color: "rgba(227,181,5,0.32)" },
@@ -30,6 +90,13 @@ function Arrow() {
 export default function HomeExperience({ featured, identityImages, identityNotes, github }) {
   const rootRef = useRef(null);
   const heroRef = useRef(null);
+  const pinRef = useRef(null);
+  const tunnelRigRef = useRef(null);
+  const tunnelRef = useRef(null);
+  const copyInnerRef = useRef(null);
+  const veilRef = useRef(null);
+  const finaleRef = useRef(null);
+  const fadeRef = useRef(null);
 
   useGSAP(
     () => {
@@ -41,18 +108,24 @@ export default function HomeExperience({ featured, identityImages, identityNotes
       const setupHeroIntro = () => {
         const hero = heroRef.current;
         if (!hero) return;
+        const veil = veilRef.current;
+        const tunnel = tunnelRef.current;
         const lines = gsap.utils.toArray("[data-hero-line]", hero);
         const kicker = hero.querySelector("[data-hero-kicker]");
         const desc = hero.querySelector("[data-hero-desc]");
         const actions = hero.querySelector("[data-hero-actions]");
         const foot = hero.querySelector("[data-hero-foot]");
 
+        gsap.set(veil, { autoAlpha: 1 });
+        gsap.set(tunnel, { autoAlpha: 0 });
         gsap.set(lines, { yPercent: 138 });
         gsap.set([kicker, desc, actions, foot], { autoAlpha: 0, y: 18 });
 
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro
-          .to(kicker, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.2)
+          .to(veil, { autoAlpha: 0, duration: 0.55, ease: "power2.inOut" }, 0.05)
+          .to(tunnel, { autoAlpha: 1, duration: 1.1, ease: "power2.out" }, 0.18)
+          .to(kicker, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.45)
           .to(
             lines,
             {
@@ -61,18 +134,87 @@ export default function HomeExperience({ featured, identityImages, identityNotes
               stagger: 0.11,
               ease: "expo.out",
             },
-            0.35,
+            0.6,
           )
-          .to(desc, { autoAlpha: 1, y: 0, duration: 0.55 }, 1.1)
-          .to(actions, { autoAlpha: 1, y: 0, duration: 0.55 }, 1.2)
-          .to(foot, { autoAlpha: 1, y: 0, duration: 0.5 }, 1.35);
+          .to(desc, { autoAlpha: 1, y: 0, duration: 0.55 }, 1.35)
+          .to(actions, { autoAlpha: 1, y: 0, duration: 0.55 }, 1.45)
+          .to(foot, { autoAlpha: 1, y: 0, duration: 0.5 }, 1.6);
 
         return intro;
       };
 
-      // Shared section reveals and the lightweight hero entrance.
+      // Desktop: the hero pins while scroll rolls and zooms the corridor.
+      // No pointer tracking: motion comes from scroll alone.
+      mm.add(
+        "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const hero = heroRef.current;
+          const pin = pinRef.current;
+          const rig = tunnelRigRef.current;
+          const tunnel = tunnelRef.current;
+          const copyInner = copyInnerRef.current;
+          const finale = finaleRef.current;
+          const fade = fadeRef.current;
+          if (!hero || !pin || !rig || !tunnel || !copyInner || !fade) return undefined;
+
+          setupHeroIntro();
+          if (finale) gsap.set(finale, { autoAlpha: 0, y: 36 });
+
+          const foot = hero.querySelector("[data-hero-foot]");
+
+          const scrollTl = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "+=200%",
+              pin,
+              scrub: 0.5,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          // Rotated zoom: the rig rolls and tilts while scaling into the
+          // vanishing point; the tile creeps forward only enough for depth.
+          // The copy clears before the tunnel fades and the finale lands.
+          scrollTl
+            .to(
+              rig,
+              {
+                scale: 1.48,
+                rotationZ: -12,
+                rotationX: 5,
+                rotationY: -7,
+                duration: 1,
+              },
+              0,
+            )
+            .to(tunnel, { z: () => tunnelTravel() * 0.22, duration: 1 }, 0)
+            .to(foot, { autoAlpha: 0, duration: 0.14 }, 0.08)
+            .to(
+              copyInner,
+              { yPercent: -12, autoAlpha: 0, duration: 0.24, ease: "power1.in" },
+              0.24,
+            )
+            // Cover with a flat layer before the finale lands: fading the
+            // tunnel group itself would flatten its preserve-3d context.
+            // The finale lands by 0.84 so it holds before the pin releases.
+            .to(fade, { opacity: 1, duration: 0.24, ease: "power1.in" }, 0.56)
+            .to(finale, { autoAlpha: 1, y: 0, duration: 0.14, ease: "power2.out" }, 0.7);
+        },
+      );
+
+      // Mobile: same entrance over a static tunnel, no pin and no scroll travel.
+      mm.add(
+        "(max-width: 899px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          setupHeroIntro();
+        },
+      );
+
+      // Shared section reveals (both desktop and mobile, motion allowed).
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        setupHeroIntro();
         const isDesktop = window.matchMedia("(min-width: 900px)").matches;
 
         // Split text reveals (words or characters slide up from their mask).
@@ -211,66 +353,113 @@ export default function HomeExperience({ featured, identityImages, identityNotes
       <main id="main-home">
         {/* Introduction */}
         <section ref={heroRef} id="top" className={s.hero} aria-label="Introduction">
-          <div className={s.heroStage}>
-            <div className={s.heroGrid} aria-hidden="true" />
+          <div ref={pinRef} className={s.heroPin}>
+            <div className={s.heroStage}>
+              <div className={s.heroGrid} aria-hidden="true" />
 
-            <div className={s.heroCopy}>
-              <div className={s.heroCopyInner}>
-                <p className={s.heroKicker} data-hero-kicker>
-                  <span>Full Stack Developer</span>
-                  <span className={s.kickerMark} aria-hidden="true">
-                    /
-                  </span>
-                  <span>Portfolio 2026</span>
-                </p>
-
-                <h1 className={s.heroTitle}>
-                  <span className={s.heroLine}>
-                    <span className={s.heroHello} data-hero-line>
-                      HELLO, I&apos;M
-                    </span>
-                  </span>
-                  <span className={s.heroLine}>
-                    <span className={s.heroName} data-hero-line>
-                      VIGNESH
-                    </span>
-                  </span>
-                </h1>
-
-                <div className={s.heroLine}>
-                  <p className={s.heroStatement} data-hero-line>
-                    I BUILD <span className={s.accentText}>DIGITAL</span> EXPERIENCES.
-                  </p>
-                </div>
-
-                <p className={s.heroDesc} data-hero-desc>
-                  Full Stack Developer crafting practical digital products through code,
-                  creativity and engineering.
-                </p>
-
-                <div className={s.heroActions} data-hero-actions>
-                  <a href="#work" className={s.btnPrimary}>
-                    Explore My Work
-                    <span aria-hidden="true">↓</span>
-                  </a>
-                  <a
-                    href={SITE.socials.github.href}
-                    className={s.btnGhost}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    View GitHub
-                    <Arrow />
-                  </a>
+              <div ref={tunnelRigRef} className={s.tunnelRig} aria-hidden="true">
+                <div ref={tunnelRef} className={s.tunnel}>
+                  <div className={s.tunnelSegment}>
+                    {WALLS.map(({ key, className }) => (
+                      <div
+                        key={key}
+                        className={`${s.wall} ${className}`}
+                      >
+                        {TUNNEL_ROWS[key].map((row, rowIndex) => (
+                          <div key={rowIndex} className={s.tunnelRow}>
+                            {row.map((word, wordIndex) => (
+                              <span
+                                key={`${word}-${wordIndex}`}
+                                className={s.tunnelWord}
+                                data-tone={tunnelTone(key, rowIndex, wordIndex)}
+                              >
+                                {word}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
+
+              <div className={s.heroShade} aria-hidden="true" />
+              <div ref={fadeRef} className={s.heroFade} aria-hidden="true" />
+
+              <div className={s.heroCopy}>
+                <div ref={copyInnerRef} className={s.heroCopyInner}>
+                  <p className={s.heroKicker} data-hero-kicker>
+                    <span>Full Stack Developer</span>
+                    <span className={s.kickerMark} aria-hidden="true">
+                      /
+                    </span>
+                    <span>Portfolio 2026</span>
+                  </p>
+
+                  <h1 className={s.heroTitle}>
+                    <span className={s.heroLine}>
+                      <span className={s.heroHello} data-hero-line>
+                        HELLO, I&apos;M
+                      </span>
+                    </span>
+                    <span className={s.heroLine}>
+                      <span className={s.heroName} data-hero-line>
+                        VIGNESH
+                      </span>
+                    </span>
+                  </h1>
+
+                  <div className={s.heroLine}>
+                    <p className={s.heroStatement} data-hero-line>
+                      I BUILD <span className={s.accentText}>DIGITAL</span> EXPERIENCES.
+                    </p>
+                  </div>
+
+                  <p className={s.heroDesc} data-hero-desc>
+                    Full Stack Developer crafting practical digital products through code,
+                    creativity and engineering.
+                  </p>
+
+                  <div className={s.heroActions} data-hero-actions>
+                    <a href="#work" className={s.btnPrimary}>
+                      Explore My Work
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                    <a
+                      href={SITE.socials.github.href}
+                      className={s.btnGhost}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View GitHub
+                      <Arrow />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className={s.heroFoot} data-hero-foot aria-hidden="true">
+                <span>Introduction</span>
+                <span className={s.heroScroll}>
+                  Scroll to explore <span>↓</span>
+                </span>
+              </div>
+
+              <div ref={veilRef} className={s.heroVeil} aria-hidden="true" />
             </div>
 
-            <div className={s.heroFoot} data-hero-foot aria-hidden="true">
-              <span>Introduction</span>
-              <span className={s.heroScroll}>
-                Scroll to explore <span>↓</span>
-              </span>
+            <div ref={finaleRef} className={s.heroFinale}>
+              <p className={s.finaleMeta}>
+                <span>01 → 02</span> / My Identity
+              </p>
+              <p className={s.finaleTitle}>
+                <span className={s.finaleLine}>YOUR DIGITAL</span>
+                <span className={`${s.finaleLine} ${s.finaleLineAccent}`}>WORLD.</span>
+              </p>
+              <p className={s.finaleCue}>
+                Keep scrolling <span>↓</span>
+              </p>
             </div>
           </div>
         </section>
