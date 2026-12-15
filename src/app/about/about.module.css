@@ -7,7 +7,6 @@
   flex-direction: column;
   gap: 8px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
 }
 
 .heroGrid {
@@ -24,12 +23,12 @@
 }
 
 .facts {
-  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
 }
 
 .fact {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0;
 }
 
 .factLabel {
@@ -90,22 +89,16 @@
 .record {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   margin-top: 40px;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line-strong);
 }
 
 .recordCell {
-  padding: 12px 10px 12px 0;
-  border-left: 1px solid var(--line);
-}
-
-.recordCell:first-child {
-  border-left: 0;
+  padding: 0;
 }
 
 .recordCell:not(:first-child) {
-  padding-left: 14px;
+  padding-left: 0;
 }
 
 .recordValue {
@@ -136,8 +129,7 @@
 
 .recordAsOf {
   grid-column: 1 / -1;
-  padding: 8px 0 9px;
-  border-top: 1px solid var(--line);
+  padding: 0;
   font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
   font-size: 8.5px;
   line-height: 13px;
@@ -176,23 +168,9 @@
 
 .principle {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   padding: 16px 0;
-  border-top: 1px solid var(--line);
-}
-
-.principle:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.principleNum {
-  padding-top: 4px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
-  line-height: 14px;
-  letter-spacing: 0.06em;
-  color: var(--signal);
 }
 
 .principleTitle {
@@ -214,11 +192,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
   padding: 18px 0;
-  border-top: 1px solid var(--line);
-}
-
-.job:last-child {
-  border-bottom: 1px solid var(--line);
 }
 
 .jobMeta {
@@ -300,8 +273,7 @@
 }
 
 .subhead {
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 0;
   font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
   font-size: 9.5px;
   line-height: 14px;
@@ -320,11 +292,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 13px 0;
-  border-top: 1px solid var(--line);
-}
-
-.eduRow:last-child {
-  border-bottom: 1px solid var(--line);
 }
 
 .eduMeta {
@@ -375,12 +342,12 @@
 }
 
 .certGrid {
-  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
 }
 
 .cert {
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
+  padding: 0;
 }
 
 .certMeta {
@@ -429,8 +396,7 @@
 .skillGroup {
   break-inside: avoid;
   margin-bottom: 28px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line-strong);
+  padding-top: 0;
 }
 
 .skillGroupHead {
@@ -439,7 +405,6 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 7px;
-  border-bottom: 1px solid var(--line);
 }
 
 .skillGroupTitle {
@@ -466,7 +431,6 @@
   justify-content: space-between;
   gap: 12px;
   padding: 7px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .skillName {
@@ -512,11 +476,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 3px;
   padding: 14px 0;
-  border-top: 1px solid var(--line);
-}
-
-.focusRow:last-child {
-  border-bottom: 1px solid var(--line);
 }
 
 .focusTerm {
@@ -539,7 +498,6 @@
   flex-direction: column;
   gap: 20px;
   padding-top: 28px;
-  border-top: 1px solid var(--line-strong);
 }
 
 .ctaTitle {
@@ -583,8 +541,8 @@
   }
 
   .principle {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     padding: 18px 0;
   }
 
@@ -612,18 +570,11 @@
   .certGrid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--line);
+    gap: 24px;
   }
 
   .cert {
-    padding: 12px 0 14px 16px;
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
-
-  .cert:first-child {
-    padding-left: 0;
-    border-left: 0;
+    padding: 0;
   }
 
   .skillGrid {
@@ -650,7 +601,7 @@
   }
 
   .recordCell {
-    padding: 16px 18px;
+    padding: 0;
   }
 
   .recordCell:first-child {

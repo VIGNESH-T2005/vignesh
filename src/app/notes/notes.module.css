@@ -7,7 +7,6 @@
   flex-direction: column;
   gap: 8px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
 }
 
 .heroGrid {
@@ -26,8 +25,7 @@
 .note {
   max-width: 44ch;
   margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  padding-top: 0;
   font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
   font-size: 10px;
   line-height: 17px;
@@ -41,25 +39,19 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--line-strong);
 }
 
 .list {
-  border-bottom: 1px solid var(--line);
+  margin-top: 4px;
 }
 
 .row {
-  border-top: 1px solid var(--line);
-}
-
-.row:first-child {
-  border-top: 0;
+  padding: 0;
 }
 
 .rowLink {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  column-gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 12px;
   padding: 20px 0;
   transition: background-color var(--dur-ui) var(--ease);
@@ -68,20 +60,6 @@
 .rowLink:hover,
 .rowLink:focus-visible {
   background: color-mix(in srgb, var(--concrete) 3%, transparent);
-}
-
-.rowNum {
-  padding-top: 3px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
-  line-height: 14px;
-  letter-spacing: 0.06em;
-  color: color-mix(in srgb, var(--concrete) 28%, transparent);
-  transition: color var(--dur-ui) var(--ease);
-}
-
-.rowLink:hover .rowNum {
-  color: var(--signal);
 }
 
 .rowMain {
@@ -121,7 +99,6 @@
 }
 
 .rowSide {
-  grid-column: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -191,18 +168,14 @@
   }
 
   .rowLink {
-    grid-template-columns: 40px minmax(0, 1fr) 190px;
+    grid-template-columns: minmax(0, 1fr) 190px;
     column-gap: 24px;
     row-gap: 0;
     padding: 24px 0;
   }
 
-  .rowNum {
-    padding-top: 4px;
-  }
-
   .rowSide {
-    grid-column: 3;
+    grid-column: 2;
     flex-direction: column;
     align-items: flex-end;
     gap: 3px;
@@ -231,7 +204,7 @@
 
 @media (min-width: 1024px) {
   .rowLink {
-    grid-template-columns: 56px minmax(0, 1fr) 240px;
+    grid-template-columns: minmax(0, 1fr) 240px;
     padding: 28px 0;
   }
 

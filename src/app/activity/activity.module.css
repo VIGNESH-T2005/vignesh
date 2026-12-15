@@ -7,7 +7,6 @@
   flex-direction: column;
   gap: 8px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
 }
 
 .heroGrid {
@@ -39,8 +38,6 @@
   gap: 14px 36px;
   margin-top: 40px;
   padding: 14px 0;
-  border-top: 1px solid var(--line-strong);
-  border-bottom: 1px solid var(--line);
 }
 
 .readoutItem {
@@ -162,7 +159,6 @@
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 8px 14px;
   padding: 14px 0;
-  border-top: 1px solid var(--line);
 }
 
 .repo {
@@ -312,7 +308,7 @@
 }
 
 .method {
-  border-top: 1px solid var(--line);
+  padding-top: 0;
 }
 
 .methodRow {
@@ -320,7 +316,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .methodTerm {

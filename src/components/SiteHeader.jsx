@@ -15,7 +15,7 @@ const navLinks = (extra = "") =>
 
 export default function SiteHeader() {
   return (
-    <header className="site-header sticky top-0 z-50 border-b border-concrete/15 bg-shaft">
+    <header className="site-header sticky top-0 z-50 bg-shaft">
       <div className="shell">
         <div className="flex h-14 items-center justify-between gap-6 md:grid md:h-[72px] md:grid-cols-[1fr_auto_1fr]">
           <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name}, home`}>
@@ -38,7 +38,7 @@ export default function SiteHeader() {
           </Link>
         </div>
 
-        <nav className="border-t border-concrete/10 md:hidden" aria-label="Primary mobile">
+        <nav className="md:hidden" aria-label="Primary mobile">
           <ul className="flex items-center justify-between gap-4 py-2.5">{navLinks()}</ul>
         </nav>
       </div>

@@ -260,60 +260,6 @@ button, input, textarea, select {
   text-decoration-color: var(--signal);
 }
 
-.rule {
-  border-top: 1px solid var(--line);
-}
-
-.site-header::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 56px;
-  height: 1px;
-  background: var(--oxide);
-}
-
-/* ---------------- Temporary legacy aliases ---------------- */
-.display {
-  font-family: var(--font-archivo), Arial, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-}
-
-.serif-i {
-  font-family: var(--font-archivo), Arial, sans-serif;
-  font-style: italic;
-}
-
-.eyebrow {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 11px;
-  line-height: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--signal);
-}
-
-.glass {
-  background: color-mix(in srgb, var(--concrete) 4%, var(--shaft));
-  border: 1px solid var(--line);
-}
-
-.u-link {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  text-decoration-color: var(--line-strong);
-}
-
-.u-link:hover,
-.u-link:focus-visible {
-  color: var(--signal);
-  text-decoration-color: var(--signal);
-}
-
 /* ---------------- Motion & print ---------------- */
 @media (prefers-reduced-motion: reduce) {
   html {

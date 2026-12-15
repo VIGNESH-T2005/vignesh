@@ -29,8 +29,8 @@ export default function ContactPage() {
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
-            <p className="label text-concrete/55">Contact / 05</p>
-            <p className="label text-concrete/35">Open to work / Full-stack</p>
+            <p className="label text-concrete/55">Contact</p>
+            <p className="label text-concrete/35">Open to work</p>
           </div>
 
           <div className={`${s.heroGrid} grid12`}>
@@ -74,7 +74,7 @@ export default function ContactPage() {
       <section className="shell py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 lg:col-span-4">
-            <p className="label text-concrete/50">01 / Direct</p>
+            <p className="label text-concrete/50">Direct</p>
             <h2 className="type-h3 mt-4">Other channels.</h2>
 
             <ul className={s.channels}>
@@ -105,7 +105,7 @@ export default function ContactPage() {
           </div>
 
           <div className="col-span-12 mt-14 lg:col-span-7 lg:col-start-6 lg:mt-0">
-            <p className="label text-concrete/50">02 / Form</p>
+            <p className="label text-concrete/50">Form</p>
             <h2 className="type-h3 mt-4">Or leave a message.</h2>
             <ContactForm />
           </div>

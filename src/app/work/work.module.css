@@ -4,11 +4,6 @@
 
 .row {
   scroll-margin-top: 104px;
-  border-top: 1px solid var(--line);
-}
-
-.row:last-child {
-  border-bottom: 1px solid var(--line);
 }
 
 .rowLink {
@@ -24,24 +19,9 @@
 
 .rowGrid {
   display: grid;
-  grid-template-columns: 26px minmax(0, 1fr);
-  column-gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 14px;
   align-items: start;
-}
-
-.num {
-  padding-top: 4px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 10px;
-  line-height: 16px;
-  letter-spacing: 0.08em;
-  color: color-mix(in srgb, var(--concrete) 30%, transparent);
-  transition: color var(--dur-ui) var(--ease);
-}
-
-.rowLink:hover .num {
-  color: var(--signal);
 }
 
 .titleRow {
@@ -91,7 +71,6 @@
 }
 
 .rowMeta {
-  grid-column: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -142,26 +121,14 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 7px;
-  border-bottom: 1px solid var(--line);
 }
 
 .compactRow {
   scroll-margin-top: 104px;
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  column-gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
   row-gap: 2px;
   padding: 11px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.compactNum {
-  padding-top: 3px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
-  line-height: 14px;
-  letter-spacing: 0.06em;
-  color: color-mix(in srgb, var(--concrete) 28%, transparent);
 }
 
 .compactTitle {
@@ -192,7 +159,6 @@
 }
 
 .compactMeta {
-  grid-column: 2;
   margin-top: 3px;
   font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
   font-size: 8.5px;
@@ -207,7 +173,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 14px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .autoName {
@@ -259,13 +224,13 @@
   }
 
   .rowGrid {
-    grid-template-columns: 40px minmax(0, 1fr) 190px;
+    grid-template-columns: minmax(0, 1fr) 190px;
     column-gap: 24px;
     row-gap: 0;
   }
 
   .rowMeta {
-    grid-column: 3;
+    grid-column: 2;
     flex-direction: column;
     align-items: flex-end;
     justify-content: flex-start;
@@ -279,14 +244,14 @@
   }
 
   .compactRow {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
     column-gap: 14px;
     padding: 10px 0;
   }
 
   .compactMeta {
-    grid-column: 3;
+    grid-column: 2;
     margin-top: 0;
     text-align: right;
     white-space: nowrap;
@@ -299,7 +264,7 @@
   }
 
   .rowGrid {
-    grid-template-columns: 56px minmax(0, 1fr) 240px;
+    grid-template-columns: minmax(0, 1fr) 240px;
   }
 
   .tagline {

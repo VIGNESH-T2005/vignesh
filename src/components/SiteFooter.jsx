@@ -7,7 +7,7 @@ const indexLinks = [...SPINE, { href: "/brief", label: "Brief" }];
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer border-t border-concrete/15">
+    <footer className="site-footer">
       <div className="shell py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-5">
@@ -76,7 +76,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-concrete/10 pt-5 sm:flex-row sm:items-baseline sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
           <p className="mono text-[10px] uppercase leading-4 tracking-[0.12em] text-concrete/40">
             © {new Date().getFullYear()} {SITE.name}
           </p>

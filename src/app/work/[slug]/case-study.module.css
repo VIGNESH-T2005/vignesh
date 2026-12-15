@@ -69,18 +69,12 @@
 .meta {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
   margin-top: 32px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .metaCell {
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
-}
-
-.metaCell:first-child {
-  border-top: 0;
+  padding: 0;
 }
 
 .metaLabel {
@@ -138,7 +132,6 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 7px;
-  border-bottom: 1px solid var(--line);
 }
 
 .sectionTitle {
@@ -148,29 +141,11 @@
   letter-spacing: -0.015em;
 }
 
-.sectionNum {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 8.5px;
-  line-height: 13px;
-  letter-spacing: 0.08em;
-  color: color-mix(in srgb, var(--concrete) 26%, transparent);
-}
-
 .feature {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   padding: 11px 0;
-  border-top: 1px solid var(--line);
-}
-
-.featureNum {
-  padding-top: 2px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 8.5px;
-  line-height: 13px;
-  letter-spacing: 0.06em;
-  color: var(--signal);
 }
 
 .featureText {
@@ -184,30 +159,18 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 13px 0;
-  border-top: 1px solid var(--line);
 }
 
 .decisionTerm {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  gap: 8px;
+  display: block;
   font-size: 15px;
   line-height: 22px;
   font-weight: 600;
   letter-spacing: -0.005em;
 }
 
-.decisionNum {
-  padding-top: 3px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 8.5px;
-  line-height: 13px;
-  font-weight: 400;
-  color: var(--signal);
-}
-
 .decisionDetail {
-  padding-left: 26px;
+  padding-left: 0;
   font-size: 13.5px;
   line-height: 22px;
   color: color-mix(in srgb, var(--concrete) 55%, transparent);
@@ -215,8 +178,6 @@
 
 .limits {
   max-width: 840px;
-  padding-left: 20px;
-  border-left: 1px solid var(--signal);
 }
 
 .limitItem {
@@ -238,7 +199,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 3px;
   padding: 12px 0;
-  border-top: 1px solid var(--line);
 }
 
 .milestoneDate {
@@ -306,17 +266,11 @@
 @media (min-width: 720px) {
   .meta {
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 24px;
   }
 
   .metaCell {
-    padding: 14px 18px;
-    border-top: 0;
-    border-left: 1px solid var(--line);
-  }
-
-  .metaCell:first-child {
-    padding-left: 0;
-    border-left: 0;
+    padding: 0;
   }
 
   .decision {

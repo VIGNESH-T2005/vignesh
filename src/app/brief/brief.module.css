@@ -3,7 +3,6 @@
 }
 
 .sheet {
-  border: 1px solid var(--line-strong);
   padding: 20px 18px 18px;
 }
 
@@ -13,7 +12,6 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
 }
 
 .name {
@@ -73,7 +71,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-top: 20px;
-  border-top: 1px solid var(--line);
 }
 
 .main {
@@ -83,7 +80,6 @@
 .side {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid var(--line);
 }
 
 .section + .section {
@@ -96,7 +92,6 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
   font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
   font-size: 9.5px;
   line-height: 14px;
@@ -104,10 +99,6 @@
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: color-mix(in srgb, var(--concrete) 52%, transparent);
-}
-
-.heading span:last-child {
-  color: color-mix(in srgb, var(--concrete) 28%, transparent);
 }
 
 .profile {
@@ -124,20 +115,10 @@
 
 .workRow {
   display: grid;
-  grid-template-columns: 22px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px;
   align-items: start;
   padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.workIndex {
-  padding-top: 2px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
-  line-height: 16px;
-  letter-spacing: 0.08em;
-  color: color-mix(in srgb, var(--concrete) 32%, transparent);
 }
 
 .workTitle {
@@ -217,7 +198,6 @@
   gap: 12px;
   margin-top: 20px;
   padding-top: 14px;
-  border-top: 1px solid var(--line);
 }
 
 .availability {
@@ -273,8 +253,6 @@
   .side {
     margin-top: 0;
     padding: 14px 0 0 28px;
-    border-top: 0;
-    border-left: 1px solid var(--line);
   }
 
   .section + .section {
@@ -308,7 +286,6 @@
 
   .topline {
     padding-bottom: 8pt !important;
-    border-color: #999 !important;
   }
 
   .topline p {
@@ -362,8 +339,6 @@
   .side {
     margin-top: 0 !important;
     padding: 14pt 0 0 16pt !important;
-    border-top: 0 !important;
-    border-left: 1px solid #999 !important;
   }
 
   .section + .section {
@@ -375,11 +350,6 @@
     font-size: 8pt !important;
     line-height: 11pt !important;
     color: #333 !important;
-    border-color: #999 !important;
-  }
-
-  .heading span:last-child {
-    color: #666 !important;
   }
 
   .profile {
@@ -391,14 +361,6 @@
 
   .workRow {
     padding: 8pt 0 !important;
-    border-color: #ccc !important;
-  }
-
-  .workIndex {
-    padding-top: 1pt !important;
-    font-size: 7pt !important;
-    line-height: 12pt !important;
-    color: #555 !important;
   }
 
   .workTitle {
@@ -452,7 +414,6 @@
   .foot {
     margin-top: 18pt !important;
     padding-top: 10pt !important;
-    border-color: #999 !important;
   }
 
   .availability {

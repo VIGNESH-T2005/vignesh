@@ -7,7 +7,6 @@
   flex-direction: column;
   gap: 8px;
   padding-bottom: 16px;
-  border-bottom: 1px solid var(--line);
 }
 
 .heroGrid {
@@ -24,12 +23,12 @@
 }
 
 .facts {
-  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
 }
 
 .fact {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0;
 }
 
 .factLabel {
@@ -65,7 +64,6 @@
 
 .channels {
   margin-top: 24px;
-  border-top: 1px solid var(--line-strong);
 }
 
 .channel {
@@ -74,7 +72,6 @@
   align-items: baseline;
   gap: 0 12px;
   padding: 13px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 .channelLabel {
@@ -135,7 +132,6 @@
   align-items: flex-start;
   gap: 10px;
   padding-top: 20px;
-  border-top: 1px solid var(--line-strong);
 }
 
 .briefText {

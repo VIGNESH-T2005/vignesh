@@ -19,8 +19,8 @@ export default function NotesPage() {
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
-            <p className="label text-concrete/55">Notes / 04</p>
-            <p className="label text-concrete/35">Engineering notes / {NOTES.length}</p>
+            <p className="label text-concrete/55">Notes</p>
+            <p className="label text-concrete/35">Engineering notes</p>
           </div>
 
           <div className={`${s.heroGrid} grid12`}>
@@ -46,20 +46,16 @@ export default function NotesPage() {
 
       <section className="shell pb-16 md:pb-24">
         <div className={s.listHead}>
-          <p className="label text-concrete/50">01 / Index</p>
+          <p className="label text-concrete/50">Index</p>
           <p className="label text-concrete/30">Newest first</p>
         </div>
 
         <ol className={s.list}>
-          {NOTES.map((post, index) => {
+          {NOTES.map((post) => {
             const project = getProject(post.project);
             return (
               <li key={post.slug} className={s.row}>
                 <Link href={`/notes/${post.slug}`} className={s.rowLink}>
-                  <span className={s.rowNum} aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   <div className={s.rowMain}>
                     <p className={s.rowMeta}>
                       {fmtDate(post.date)} · {readingMinutes(post)} min read

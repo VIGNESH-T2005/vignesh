@@ -23,8 +23,8 @@ export default function AboutPage() {
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
-            <p className="label text-concrete/55">About / 02</p>
-            <p className="label text-concrete/35">Profile / {SITE.role}</p>
+            <p className="label text-concrete/55">About</p>
+            <p className="label text-concrete/35">{SITE.role}</p>
           </div>
 
           <div className={`${s.heroGrid} grid12`}>
@@ -104,7 +104,7 @@ export default function AboutPage() {
       <section id="background" className="shell scroll-mt-28 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
-            <p className="label text-concrete/50">01 / Background</p>
+            <p className="label text-concrete/50">Background</p>
             <h2 className="type-h2 mt-4">From circuits to shipped software.</h2>
           </div>
           <div className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
@@ -118,21 +118,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="method" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
+      <section id="method" className="shell scroll-mt-28 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
-            <p className="label text-concrete/50">02 / Method</p>
+            <p className="label text-concrete/50">Method</p>
             <h2 className="type-h2 mt-4">How I work.</h2>
             <p className={s.sectionNote}>
               These are the checks I apply before calling a project finished.
             </p>
           </div>
           <ol className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
-            {ABOUT.principles.map(([term, detail], index) => (
+            {ABOUT.principles.map(([term, detail]) => (
               <li key={term} className={s.principle}>
-                <span className={s.principleNum} aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
                 <div>
                   <h3 className={s.principleTitle}>{term}</h3>
                   <p className={s.principleDetail}>{detail}</p>
@@ -143,10 +140,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="experience" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
+      <section id="experience" className="shell scroll-mt-28 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
-            <p className="label text-concrete/50">03 / Experience</p>
+            <p className="label text-concrete/50">Experience</p>
             <h2 className="type-h2 mt-4">Where the work has happened.</h2>
           </div>
           <ol className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
@@ -175,10 +172,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="education" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
+      <section id="education" className="shell scroll-mt-28 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
-            <p className="label text-concrete/50">04 / Foundation</p>
+            <p className="label text-concrete/50">Foundation</p>
             <h2 className="type-h2 mt-4">The formal record.</h2>
           </div>
 
@@ -217,10 +214,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section id="stack" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
+      <section id="stack" className="shell scroll-mt-28 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-6">
-            <p className="label text-concrete/50">05 / Stack</p>
+            <p className="label text-concrete/50">Stack</p>
             <h2 className="type-h2 mt-4">Stack, checked against the work.</h2>
           </div>
           <div className="col-span-12 mt-6 md:col-span-5 md:col-start-8 md:mt-0">
@@ -239,9 +236,7 @@ export default function AboutPage() {
                 <h3 id={`skill-${group.id}`} className={s.skillGroupTitle}>
                   {group.title}
                 </h3>
-                <span className={s.skillGroupCount}>
-                  {String(group.items.length).padStart(2, "0")}
-                </span>
+                <span className={s.skillGroupCount}>{group.items.length} skills</span>
               </div>
               <ul>
                 {group.items.map((skill) => {
@@ -267,10 +262,10 @@ export default function AboutPage() {
         </p>
       </section>
 
-      <section id="direction" className="shell scroll-mt-28 border-t border-concrete/15 py-16 md:py-24">
+      <section id="direction" className="shell scroll-mt-28 py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
-            <p className="label text-concrete/50">06 / Direction</p>
+            <p className="label text-concrete/50">Direction</p>
             <h2 className="type-h2 mt-4">Now and next.</h2>
           </div>
           <dl className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">

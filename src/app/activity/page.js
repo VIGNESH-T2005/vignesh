@@ -80,8 +80,8 @@ export default function ActivityPage() {
       <header className={s.hero}>
         <div className="shell">
           <div className={s.topline}>
-            <p className="label text-concrete/55">Activity / 03</p>
-            <p className="label text-concrete/35">Public record / GitHub</p>
+            <p className="label text-concrete/55">Activity</p>
+            <p className="label text-concrete/35">Public record</p>
           </div>
 
           <div className={`${s.heroGrid} grid12`}>
@@ -121,10 +121,10 @@ export default function ActivityPage() {
         </div>
       </header>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section className="shell py-16 md:py-24">
         <div className="grid12 items-end">
           <div className="col-span-12 md:col-span-6">
-            <p className="label text-concrete/50">01 / Rhythm</p>
+            <p className="label text-concrete/50">Rhythm</p>
             <h2 className="type-h2 mt-4">Commits by month.</h2>
           </div>
           <div className="col-span-12 mt-6 md:col-span-5 md:col-start-8 md:mt-0">
@@ -175,10 +175,10 @@ export default function ActivityPage() {
         </p>
       </section>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section className="shell py-16 md:py-24">
         <div className="grid12 items-end">
           <div className="col-span-12 md:col-span-6">
-            <p className="label text-concrete/50">02 / Inventory</p>
+            <p className="label text-concrete/50">Inventory</p>
             <h2 className="type-h2 mt-4">Repository spans.</h2>
           </div>
           <div className="col-span-12 mt-6 md:col-span-5 md:col-start-8 md:mt-0">
@@ -278,10 +278,10 @@ export default function ActivityPage() {
         </p>
       </section>
 
-      <section className="shell border-t border-concrete/15 py-16 md:py-24">
+      <section className="shell py-16 md:py-24">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
-            <p className="label text-concrete/50">03 / Method</p>
+            <p className="label text-concrete/50">Method</p>
             <h2 className="type-h2 mt-4">Read from the source.</h2>
           </div>
 
@@ -297,8 +297,8 @@ export default function ActivityPage() {
               <div className={s.methodRow}>
                 <dt className={s.methodTerm}>Refresh</dt>
                 <dd className={s.methodDetail}>
-                  A daily Action refreshes the committed snapshot. If the live read fails, the last
-                  snapshot renders with its date.
+                  A daily Action refreshes the committed snapshot. The site renders that snapshot
+                  with its date, so the figures stay repeatable between runs.
                 </dd>
               </div>
               <div className={s.methodRow}>

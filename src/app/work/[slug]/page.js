@@ -42,9 +42,9 @@ export default async function CaseStudyPage({ params }) {
 
   return (
     <div>
-      <header className="border-b border-concrete/15">
+      <header>
         <div className="shell">
-          <div className="flex items-center justify-between gap-4 border-b border-concrete/10 py-4">
+          <div className="flex items-center justify-between gap-4 py-4">
             <Link href="/work" className="label text-concrete/55 transition-colors hover:text-signal">
               ← Work
             </Link>
@@ -128,28 +128,24 @@ export default async function CaseStudyPage({ params }) {
       </section>
 
       {project.architecture ? (
-        <section className="shell border-t border-concrete/15 py-14 md:py-20">
+        <section className="shell py-14 md:py-20">
           <div className={c.sectionHead}>
             <h2 className={c.sectionTitle}>The stack, in section.</h2>
-            <span className={c.sectionNum}>01</span>
           </div>
           <ArchitectureCutaway architecture={project.architecture} />
         </section>
       ) : null}
 
       {project.features?.length ? (
-        <section className="shell border-t border-concrete/15 py-14 md:py-20">
+        <section className="shell py-14 md:py-20">
           <div className="grid12">
             <div className="col-span-12 md:col-span-3">
               <h2 className={c.sectionTitle}>What it does.</h2>
             </div>
             <div className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
               <ul className="grid gap-x-10 sm:grid-cols-2">
-                {project.features.map((feature, i) => (
+                {project.features.map((feature) => (
                   <li key={feature} className={c.feature}>
-                    <span className={c.featureNum} aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
                     <p className={c.featureText}>{feature}</p>
                   </li>
                 ))}
@@ -160,19 +156,16 @@ export default async function CaseStudyPage({ params }) {
       ) : null}
 
       {project.decisions?.length ? (
-        <section className="shell border-t border-concrete/15 py-14 md:py-20">
+        <section className="shell py-14 md:py-20">
           <div className="grid12">
             <div className="col-span-12 md:col-span-3">
               <h2 className={c.sectionTitle}>What I chose, and why.</h2>
             </div>
             <div className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
               <dl>
-                {project.decisions.map(([term, detail], i) => (
+                {project.decisions.map(([term, detail]) => (
                   <div key={term} className={c.decision}>
                     <dt className={c.decisionTerm}>
-                      <span className={c.decisionNum} aria-hidden="true">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
                       <span>{term}</span>
                     </dt>
                     <dd className={c.decisionDetail}>{detail}</dd>
@@ -185,7 +178,7 @@ export default async function CaseStudyPage({ params }) {
       ) : null}
 
       {project.limitations?.length ? (
-        <section className="shell border-t border-concrete/15 py-14 md:py-20">
+        <section className="shell py-14 md:py-20">
           <div className="grid12">
             <div className="col-span-12 md:col-span-3">
               <h2 className={c.sectionTitle}>What it does not do.</h2>
@@ -209,7 +202,7 @@ export default async function CaseStudyPage({ params }) {
       ) : null}
 
       {project.milestones?.length ? (
-        <section className="shell border-t border-concrete/15 py-14 md:py-20">
+        <section className="shell py-14 md:py-20">
           <div className="grid12">
             <div className="col-span-12 md:col-span-3">
               <h2 className={c.sectionTitle}>Build log.</h2>
@@ -229,11 +222,9 @@ export default async function CaseStudyPage({ params }) {
         </section>
       ) : null}
 
-      <section className="shell border-t border-concrete/15 py-14 md:py-20">
+      <section className="shell py-14 md:py-20">
         <Link href={`/work/${next.slug}`} className={c.next}>
-          <p className="label text-concrete/45">
-            Next case study / {String(((index + 1) % FULL_PROJECTS.length) + 1).padStart(2, "0")}
-          </p>
+          <p className="label text-concrete/45">Next case study</p>
           <div className={c.nextRow}>
             <h2 className={c.nextTitle}>{next.title}</h2>
             <span className={c.nextArrow} aria-hidden="true">

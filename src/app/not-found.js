@@ -5,9 +5,9 @@ export const metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <div className="shell py-20 md:py-28">
-      <div className="flex items-baseline justify-between gap-4 border-b border-concrete/15 pb-4">
-        <p className="label text-concrete/55">Error 404 / No route</p>
-        <p className="label text-concrete/35">Surface</p>
+      <div className="flex items-baseline justify-between gap-4 pb-4">
+        <p className="label text-concrete/55">Error 404</p>
+        <p className="label text-concrete/35">No route</p>
       </div>
 
       <p className="mono mt-14 text-[10px] uppercase tracking-[0.12em] text-oxide">
@@ -28,7 +28,7 @@ export default function NotFound() {
         </Link>
       </div>
 
-      <div className="mt-16 flex flex-wrap gap-6 border-t border-concrete/15 pt-5">
+      <div className="mt-16 flex flex-wrap gap-6 pt-5">
         <Link href="/" className="link-underline">
           Home
         </Link>

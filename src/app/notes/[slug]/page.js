@@ -71,7 +71,7 @@ export default async function NotePage({ params }) {
               ← Notes
             </Link>
             <p className="label text-concrete/35">
-              Note {String(index + 1).padStart(2, "0")} / {String(POSTS.length).padStart(2, "0")}
+              Engineering note
             </p>
           </div>
 

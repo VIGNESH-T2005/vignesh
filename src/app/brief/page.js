@@ -30,7 +30,7 @@ export default function BriefPage() {
       <div className="shell">
         <article className={s.sheet} aria-labelledby="brief-name">
           <div className={s.topline}>
-            <p className="label text-concrete/55">Brief / 01</p>
+            <p className="label text-concrete/55">Brief</p>
             <p className="mono text-[9.5px] uppercase tracking-[0.12em] text-concrete/40">
               Updated {fmtDate(GITHUB_AS_OF)}
             </p>
@@ -92,7 +92,6 @@ export default function BriefPage() {
               <section className={s.section}>
                 <h2 className={s.heading}>
                   <span>Profile</span>
-                  <span>01</span>
                 </h2>
                 <p className={s.profile}>{SITE.intro}</p>
               </section>
@@ -100,14 +99,10 @@ export default function BriefPage() {
               <section className={s.section}>
                 <h2 className={s.heading}>
                   <span>Selected work</span>
-                  <span>02</span>
                 </h2>
                 <ol className={s.workList}>
-                  {selectedWork.map((project, index) => (
+                  {selectedWork.map((project) => (
                     <li key={project.slug} className={s.workRow}>
-                      <span className={s.workIndex} aria-hidden="true">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
                       <div>
                         <h3>
                           <Link href={`/work/${project.slug}`} className={s.workTitle}>
@@ -130,7 +125,6 @@ export default function BriefPage() {
               <section className={s.section}>
                 <h2 className={s.heading}>
                   <span>Experience &amp; training</span>
-                  <span>03</span>
                 </h2>
                 <ul className={s.entries}>
                   {EXPERIENCE.map((item) => (
@@ -147,7 +141,6 @@ export default function BriefPage() {
               <section className={s.section}>
                 <h2 className={s.heading}>
                   <span>Education</span>
-                  <span>04</span>
                 </h2>
                 <p className={s.entryTitle}>{EDUCATION[0].title}</p>
                 <p className={s.entryMeta}>{EDUCATION[0].place}</p>
@@ -159,7 +152,6 @@ export default function BriefPage() {
               <section className={s.section}>
                 <h2 className={s.heading}>
                   <span>Core stack</span>
-                  <span>05</span>
                 </h2>
                 <p className={s.stack}>{coreStack.join(" · ")}</p>
               </section>
@@ -167,7 +159,6 @@ export default function BriefPage() {
               <section className={s.section}>
                 <h2 className={s.heading}>
                   <span>Certifications</span>
-                  <span>06</span>
                 </h2>
                 <ul className={s.entries}>
                   {CERTIFICATIONS.slice(0, 2).map((item) => (
