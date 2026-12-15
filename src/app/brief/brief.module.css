@@ -1,0 +1,444 @@
+.page {
+  padding: clamp(24px, 3vw, 40px) 0 clamp(56px, 7vw, 96px);
+}
+
+.sheet {
+  padding: clamp(22px, 3.2vw, 44px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.topline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  margin-top: 18px;
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  font-size: clamp(48px, 7.6vw, 96px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.lead {
+  margin-top: 12px;
+  max-width: 54ch;
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: color-mix(in srgb, var(--concrete) 86%, transparent);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 14px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+}
+
+.contact li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 7px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--concrete) 42%, transparent);
+}
+
+.proof strong {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--concrete) 68%, transparent);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.main {
+  padding-top: 16px;
+}
+
+.side {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.section + .section {
+  margin-top: 18px;
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: color-mix(in srgb, var(--concrete) 52%, transparent);
+}
+
+.profile {
+  margin-top: 9px;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 22px;
+  color: color-mix(in srgb, var(--concrete) 78%, transparent);
+}
+
+.workList {
+  margin-top: 2px;
+}
+
+.workRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.workTitle {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color var(--dur-ui) var(--ease);
+}
+
+.workRow:hover .workTitle,
+.workTitle:focus-visible {
+  color: var(--signal);
+}
+
+.workTagline {
+  margin-top: 1px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: color-mix(in srgb, var(--concrete) 55%, transparent);
+}
+
+.workStatus {
+  padding-top: 3px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--concrete) 38%, transparent);
+}
+
+.allLink {
+  display: inline-block;
+  margin-top: 9px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--signal);
+}
+
+.entries {
+  display: grid;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.entryTitle {
+  font-size: 13.5px;
+  line-height: 19px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.entryMeta {
+  font-size: 11px;
+  line-height: 17px;
+  color: color-mix(in srgb, var(--concrete) 50%, transparent);
+}
+
+.stack {
+  margin-top: 9px;
+  font-size: 12.5px;
+  line-height: 19px;
+  color: color-mix(in srgb, var(--concrete) 68%, transparent);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--concrete) 58%, transparent);
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--signal);
+}
+
+@media (min-width: 900px) {
+  .sheet {
+    padding: clamp(28px, 3vw, 44px);
+  }
+
+  .topline {
+    padding-bottom: 9px;
+  }
+
+  .name {
+    margin-top: 16px;
+  }
+
+  .proof {
+    margin-top: 6px;
+  }
+
+  .body {
+    grid-template-columns: 1.68fr minmax(0, 1fr);
+    margin-top: 16px;
+  }
+
+  .main {
+    padding: 14px 32px 0 0;
+  }
+
+  .side {
+    margin-top: 0;
+    padding: 14px 0 0 28px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .section + .section {
+    margin-top: 16px;
+  }
+
+  .profile {
+    font-size: 14.5px;
+    line-height: 23px;
+  }
+
+  .workRow {
+    padding: 7px 0;
+  }
+
+  .foot {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+}
+
+@media print {
+  .page {
+    padding: 0 !important;
+  }
+
+  .sheet {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  .topline {
+    padding-bottom: 8pt !important;
+    border-color: #999 !important;
+  }
+
+  .topline p {
+    color: #333 !important;
+  }
+
+  .name {
+    margin-top: 13pt !important;
+    font-size: 46pt !important;
+    line-height: 0.94 !important;
+    color: #101211 !important;
+  }
+
+  .lead {
+    margin-top: 10pt !important;
+    font-size: 13pt !important;
+    line-height: 1.4 !important;
+    color: #101211 !important;
+  }
+
+  .contact {
+    margin-top: 11pt !important;
+    gap: 3px 16px !important;
+    font-size: 9pt !important;
+    line-height: 13pt !important;
+  }
+
+  .contact li {
+    color: #333 !important;
+  }
+
+  .proof {
+    margin-top: 6pt !important;
+    font-size: 8pt !important;
+    line-height: 12pt !important;
+    color: #444 !important;
+  }
+
+  .proof strong {
+    color: #101211 !important;
+  }
+
+  .body {
+    margin-top: 18pt !important;
+    grid-template-columns: 1.62fr minmax(0, 1fr) !important;
+    border-color: #999 !important;
+  }
+
+  .main {
+    padding: 14pt 18pt 0 0 !important;
+  }
+
+  .side {
+    margin-top: 0 !important;
+    padding: 14pt 0 0 16pt !important;
+    border-top: 0 !important;
+    border-left: 1px solid #999 !important;
+  }
+
+  .section + .section {
+    margin-top: 16pt !important;
+  }
+
+  .heading {
+    padding-bottom: 4pt !important;
+    font-size: 8pt !important;
+    line-height: 11pt !important;
+    color: #333 !important;
+    border-color: #999 !important;
+  }
+
+  .profile {
+    margin-top: 8pt !important;
+    font-size: 11pt !important;
+    line-height: 16pt !important;
+    color: #101211 !important;
+  }
+
+  .workRow {
+    padding: 8pt 0 !important;
+    border-color: #ccc !important;
+  }
+
+  .workTitle {
+    font-size: 12pt !important;
+    line-height: 15pt !important;
+  }
+
+  .workTagline {
+    font-size: 9pt !important;
+    line-height: 12pt !important;
+    color: #333 !important;
+  }
+
+  .workStatus {
+    padding-top: 2pt !important;
+    font-size: 7.5pt !important;
+    color: #555 !important;
+  }
+
+  .allLink {
+    margin-top: 8pt !important;
+    font-size: 7.5pt !important;
+    color: #101211 !important;
+  }
+
+  .entryTitle {
+    font-size: 10.5pt !important;
+    line-height: 14pt !important;
+  }
+
+  .entryMeta,
+  .stack {
+    font-size: 8.5pt !important;
+    line-height: 12pt !important;
+    color: #333 !important;
+  }
+
+  .entries .entryMeta span {
+    color: #333 !important;
+  }
+
+  .entries {
+    gap: 6pt !important;
+    margin-top: 7pt !important;
+  }
+
+  .stack {
+    margin-top: 7pt !important;
+  }
+
+  .foot {
+    margin-top: 18pt !important;
+    padding-top: 10pt !important;
+    border-color: #999 !important;
+  }
+
+  .availability {
+    font-size: 8pt !important;
+    line-height: 11pt !important;
+    color: #333 !important;
+  }
+
+  .dot {
+    background: #101211 !important;
+  }
+}

@@ -1,64 +1,299 @@
-import Image from "next/image";
-import { PageHeader, Section, ButtonLink, Tag } from "@/components/ui";
-import Reveal from "@/components/Reveal";
+import Link from "next/link";
 import { ABOUT, SITE } from "@/data/site";
-import { TOTALS } from "@/data/repos";
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/data/journey";
+import { SKILL_GROUPS, tierOf } from "@/data/skills";
+import { FULL_PROJECTS } from "@/data/projects";
+import { GITHUB_AS_OF, TOTALS } from "@/data/repos";
+import { fmtDate } from "@/lib/cache";
+import s from "./about.module.css";
 
-export const metadata = { title: "About", description: "About Vignesh T: an ECE student building full-stack web applications with React, ASP.NET Core and Node.js." };
+export const metadata = {
+  title: "About",
+  description:
+    "About Vignesh T: ECE student and full-stack developer working with React, ASP.NET Core, Node.js and PostgreSQL.",
+  alternates: { canonical: "/about" },
+};
 
-export default function About() {
+const experience = [...EXPERIENCE].reverse();
+const education = EDUCATION[0];
+
+export default function AboutPage() {
   return (
-    <>
-      <PageHeader index="04" eyebrow="About" title="Engineer by training, *builder* by habit" crumbs={[["/", "Home"], [null, "About"]]}>{SITE.intro}</PageHeader>
+    <div>
+      <header className={`page-hero ${s.hero}`}>
+        <div className="shell">
+          <div className="page-meta"><span>About</span><span>{SITE.role}</span></div>
 
-      <Section className="pt-0">
-        <div className="grid items-start gap-12 lg:grid-cols-12">
-          <Reveal from="left" className="relative mx-auto w-64 sm:w-80 lg:col-span-5 lg:w-full lg:max-w-md">
-            <div className="absolute -inset-3 -rotate-3 rounded-[2.2rem] border border-accent/30" aria-hidden="true" />
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[2rem] border border-line-2">
-              <Image src="/dp.png" alt="Portrait of Vignesh T" fill sizes="(max-width: 1024px) 320px, 440px" className="object-cover object-top" />
+          <div className={`${s.heroGrid} grid12`}>
+            <div className="col-span-12 lg:col-span-8">
+              <h1 className={s.heroTitle}>{ABOUT.headline}</h1>
+              <p className={s.lead}>{SITE.headline}</p>
             </div>
-            <div className="glass float absolute -bottom-5 -right-3 rounded-2xl px-4 py-3 text-xs sm:-right-8">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-accent">Based in</p><p className="mt-1 font-display text-base font-bold">{SITE.location}</p>
+
+            <div className="col-span-12 mt-9 lg:col-span-4 lg:col-start-9 lg:mt-1">
+              <dl className={s.facts}>
+                <div className={s.fact}>
+                  <dt className={s.factLabel}>Based</dt>
+                  <dd className={s.factValue}>{SITE.location}</dd>
+                </div>
+                <div className={s.fact}>
+                  <dt className={s.factLabel}>Studying</dt>
+                  <dd className={s.factValue}>
+                    {education.title}
+                    <span className={s.factSub}>{education.period}</span>
+                  </dd>
+                </div>
+                <div className={s.fact}>
+                  <dt className={s.factLabel}>Focus</dt>
+                  <dd className={s.factValue}>{SITE.roles[1]}</dd>
+                </div>
+                <div className={s.fact}>
+                  <dt className={s.factLabel}>Status</dt>
+                  <dd className={`${s.factValue} ${s.status}`}>
+                    <span className={s.dot} aria-hidden="true" />
+                    <span>{SITE.availability}</span>
+                  </dd>
+                </div>
+              </dl>
+
+              <div className={s.links}>
+                <a href={`mailto:${SITE.email}`} className="link-underline">
+                  Email
+                </a>
+                <a
+                  href={SITE.socials.github.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={SITE.socials.linkedin.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
             </div>
-          </Reveal>
-          <div className="lg:col-span-7">
-            <Reveal><p className="serif-i text-2xl leading-snug sm:text-4xl">{ABOUT.paragraphs[0]}</p></Reveal>
-            <Reveal delay={0.1} className="mt-8 space-y-5 text-lg leading-relaxed text-muted">{ABOUT.paragraphs.slice(1).map((p) => <p key={p}>{p}</p>)}</Reveal>
-            <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-2">{ABOUT.interests.map((i) => <Tag key={i}>{i}</Tag>)}</Reveal>
+          </div>
+
+          <div className={s.record}>
+            <div className={s.recordCell}>
+              <p className={s.recordValue}>{TOTALS.publicRepos}</p>
+              <p className={s.recordLabel}>Public repositories</p>
+            </div>
+            <div className={s.recordCell} data-tone="signal">
+              <p className={s.recordValue}>{TOTALS.commits}</p>
+              <p className={s.recordLabel}>Commits</p>
+            </div>
+            <div className={s.recordCell} data-tone="oxide">
+              <p className={s.recordValue}>{TOTALS.activeDays}</p>
+              <p className={s.recordLabel}>Active days</p>
+            </div>
+            <p className={s.recordAsOf}>GitHub data as of {fmtDate(GITHUB_AS_OF)}</p>
           </div>
         </div>
-      </Section>
+      </header>
 
-      <Section num="01" eyebrow="Right now" title="Where I am *headed*">
-        <div className="grid gap-4 md:grid-cols-3">
-          {ABOUT.focus.map(([k, v], i) => (
-            <Reveal key={k} delay={i * 0.08}>
-              <div data-spot className="spot h-full rounded-3xl border border-line bg-surface/70 p-7">
-                <p className="eyebrow">{k}</p><p className="display mt-4 text-2xl leading-tight">{v}</p>
+      <section id="background" className="shell page-section scroll-mt-28">
+        <div className="grid12">
+          <div className="col-span-12 md:col-span-3">
+            <p className="label text-concrete/50">Background</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>From circuits to shipped software.</h2>
+          </div>
+          <div className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
+            <p className={s.leadBody}>{ABOUT.paragraphs[0]}</p>
+            <div className={s.prose}>
+              {ABOUT.paragraphs.slice(1).map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="method" className="shell page-section scroll-mt-28">
+        <div className="grid12">
+          <div className="col-span-12 md:col-span-3">
+            <p className="label text-concrete/50">Method</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>How I work.</h2>
+            <p className={s.sectionNote}>
+              These are the checks I apply before calling a project finished.
+            </p>
+          </div>
+          <ol className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
+            {ABOUT.principles.map(([term, detail]) => (
+              <li key={term} className={s.principle}>
+                <div>
+                  <h3 className={s.principleTitle}>{term}</h3>
+                  <p className={s.principleDetail}>{detail}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="experience" className="shell page-section scroll-mt-28">
+        <div className="grid12">
+          <div className="col-span-12 md:col-span-3">
+            <p className="label text-concrete/50">Experience</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Where the work has happened.</h2>
+          </div>
+          <ol className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
+            {experience.map((item) => (
+              <li key={item.id} className={s.job}>
+                <div className={s.jobMeta}>
+                  <p className={s.jobPeriod}>{item.period}</p>
+                  <p className={s.jobMode}>{item.mode}</p>
+                </div>
+                <div>
+                  <h3 className={s.jobRole}>{item.role}</h3>
+                  <p className={s.jobOrg}>{item.org}</p>
+                  <p className={s.jobSummary}>{item.summary}</p>
+                  <ul className={s.jobPoints}>
+                    {item.points.map((point) => (
+                      <li key={point} className={s.jobPoint}>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={s.jobTech}>{item.tech.join(" / ")}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="education" className="shell page-section scroll-mt-28">
+        <div className="grid12">
+          <div className="col-span-12 md:col-span-3">
+            <p className="label text-concrete/50">Foundation</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>The formal record.</h2>
+          </div>
+
+          <div className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
+            <h3 className={s.subhead}>Education</h3>
+            <ul>
+              {EDUCATION.map((item) => (
+                <li key={item.title} className={s.eduRow}>
+                  <div className={s.eduMeta}>
+                    <p className={s.eduPeriod}>{item.period}</p>
+                    {item.current ? <p className={s.eduCurrent}>Current</p> : null}
+                  </div>
+                  <div>
+                    <h4 className={s.eduTitle}>{item.title}</h4>
+                    <p className={s.eduPlace}>{item.place}</p>
+                    <p className={s.eduDetail}>{item.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <h3 id="certifications" className={`${s.subhead} ${s.subheadSpaced} scroll-mt-28`}>Certifications</h3>
+            <ul className={s.certGrid}>
+              {CERTIFICATIONS.map((item) => (
+                <li key={item.title} className={s.cert}>
+                  <p className={s.certMeta}>
+                    {item.year} / {item.kind}
+                  </p>
+                  <h4 className={s.certTitle}>{item.title}</h4>
+                  <p className={s.certIssuer}>{item.issuer}</p>
+                  <p className={s.certRelevance}>{item.relevance}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="stack" className="shell page-section scroll-mt-28">
+        <div className="grid12">
+          <div className="col-span-12 md:col-span-6">
+            <p className="label text-concrete/50">Stack</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Stack, checked against the work.</h2>
+          </div>
+          <div className="col-span-12 mt-6 md:col-span-5 md:col-start-8 md:mt-0">
+            <p className={s.stackIntro}>
+              Every entry below appears in at least one project or repository. Core means a
+              deployed full-stack project or four or more repositories. Working means at least one
+              real project. Learning means practice or an AI-assisted prototype.
+            </p>
+          </div>
+        </div>
+
+        <div className={s.skillGrid}>
+          {SKILL_GROUPS.map((group) => (
+            <section key={group.id} className={s.skillGroup} aria-labelledby={`skill-${group.id}`}>
+              <div className={s.skillGroupHead}>
+                <h3 id={`skill-${group.id}`} className={s.skillGroupTitle}>
+                  {group.title}
+                </h3>
+                <span className={s.skillGroupCount}>{group.items.length} skills</span>
               </div>
-            </Reveal>
+              <ul>
+                {group.items.map((skill) => {
+                  const tier = tierOf(skill);
+                  return (
+                    <li key={skill.name} className={s.skillRow} title={skill.note}>
+                      <span className={s.skillName}>
+                        {skill.name}
+                        <span className="sr-only"> — {skill.note}</span>
+                      </span>
+                      <span className={`${s.tier} ${s[`tier${tier}`]}`}>{tier}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
           ))}
         </div>
-      </Section>
 
-      <Section num="02" eyebrow="Principles" title="How I *work*">
-        <ul className="border-t border-line">
-          {ABOUT.principles.map(([t, d], i) => (
-            <Reveal as="li" key={t} delay={i * 0.06} className="grid items-baseline gap-3 border-b border-line py-8 md:grid-cols-[6rem_1fr_1.4fr]">
-              <span className="display outline-text text-6xl">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="display text-3xl">{t}</h3><p className="text-lg text-muted">{d}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </Section>
+        <p className={s.stackFoot}>
+          Tiers are computed from where each skill appears in the project data; they are not
+          self-assessments.
+        </p>
+      </section>
 
-      <Section>
-        <Reveal className="glass flex flex-wrap items-center justify-between gap-6 rounded-[2rem] p-8 sm:p-10">
-          <p className="display max-w-xl text-3xl sm:text-4xl">{TOTALS.repos} repositories, {TOTALS.commits} commits and counting.</p>
-          <div className="flex flex-wrap gap-3"><ButtonLink href="/projects">See the work</ButtonLink><ButtonLink href="/experience" variant="ghost">Experience</ButtonLink></div>
-        </Reveal>
-      </Section>
-    </>
+      <section id="direction" className="shell page-section scroll-mt-28">
+        <div className="grid12">
+          <div className="col-span-12 md:col-span-3">
+            <p className="label text-concrete/50">Direction</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Now and next.</h2>
+          </div>
+          <dl className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
+            {ABOUT.focus.map(([term, detail]) => (
+              <div key={term} className={s.focusRow}>
+                <dt className={s.focusTerm}>{term}</dt>
+                <dd className={s.focusDetail}>{detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="shell pb-16 md:pb-24">
+        <div className={s.cta}>
+          <div>
+            <p className="label text-concrete/50">Short on time</p>
+            <p className={s.ctaTitle}>
+              The brief is the one-screen summary. The work is the detail.
+            </p>
+          </div>
+          <div className={s.ctaActions}>
+            <Link href="/brief" className="btn">
+              Read the brief
+            </Link>
+            <Link href="/work" className="btn btn-quiet">
+              {FULL_PROJECTS.length} case studies
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

@@ -1,46 +1,125 @@
-import { PageHeader, Section } from "@/components/ui";
+import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
-import CopyEmail from "@/components/CopyEmail";
-import Reveal from "@/components/Reveal";
-import { GithubIcon, LinkedinIcon, CodeIcon, DownloadIcon, ArrowUpRightIcon } from "@/components/Icons";
+import EmailCopy from "@/components/EmailCopy";
 import { SITE } from "@/data/site";
+import s from "./contact.module.css";
 
-export const metadata = { title: "Contact", description: "Contact Vignesh T about full-stack developer internships, jobs or projects." };
+export const metadata = {
+  title: "Contact",
+  description:
+    "Contact Vignesh T about full-stack developer internships, full-time roles or project work.",
+  alternates: { canonical: "/contact" },
+};
 
-export default function Contact() {
-  const links = [
-    { label: "GitHub", href: SITE.socials.github.href, Icon: GithubIcon, text: SITE.socials.github.user },
-    { label: "LinkedIn", href: SITE.socials.linkedin.href, Icon: LinkedinIcon, text: "vignesh-t-web-dev" },
-    { label: "LeetCode", href: SITE.socials.leetcode.href, Icon: CodeIcon, text: SITE.socials.leetcode.user },
-  ];
+const CHANNELS = [
+  { label: "GitHub", value: SITE.socials.github.user, href: SITE.socials.github.href, external: true },
+  {
+    label: "LinkedIn",
+    value: "vignesh-t-web-dev",
+    href: SITE.socials.linkedin.href,
+    external: true,
+  },
+  { label: "LeetCode", value: SITE.socials.leetcode.user, href: SITE.socials.leetcode.href, external: true },
+  { label: "Résumé", value: "Download PDF", href: SITE.resume, download: true },
+];
+
+export default function ContactPage() {
   return (
-    <>
-      <PageHeader index="15" eyebrow="Contact" title="Let's talk about *your next hire*" crumbs={[["/", "Home"], [null, "Contact"]]}>I&apos;m looking for a full-stack developer role. Send a message, or reach me directly.</PageHeader>
-      <Section className="pt-0">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr]">
-          <Reveal from="left">
-            <CopyEmail large />
-            <ul className="mt-8 border-t border-line">
-              {links.map(({ label, href, Icon, text }) => (
-                <li key={label} className="border-b border-line">
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-5 transition-all hover:pl-3">
-                    <span className="grid h-11 w-11 place-items-center rounded-full border border-line-2 text-accent"><Icon /></span>
-                    <span><span className="eyebrow block text-muted">{label}</span><span className="break-all font-medium">{text}</span></span>
-                    <ArrowUpRightIcon className="ml-auto text-muted transition group-hover:text-accent" /><span className="sr-only"> (opens in a new tab)</span>
+    <div>
+      <header className="page-hero">
+        <div className="shell">
+          <div className="page-meta">
+            <span>Contact</span>
+            <span>Open to work</span>
+          </div>
+
+          <div className={`${s.heroGrid} grid12`}>
+            <div className="col-span-12 lg:col-span-8">
+              <h1 className="page-title">
+                WHAT ARE YOU
+                <br />
+                <em>BUILDING?</em>
+              </h1>
+              <p className={s.lead}>
+                I&apos;m finishing an ECE degree and looking for a full-stack developer role or
+                internship. Email is the fastest route. The form below reaches the same inbox.
+              </p>
+            </div>
+
+            <div className="col-span-12 mt-9 lg:col-span-3 lg:col-start-10 lg:mt-1">
+              <dl className={s.facts}>
+                <div className={s.fact}>
+                  <dt className={s.factLabel}>Status</dt>
+                  <dd className={`${s.factValue} ${s.status}`}>
+                    <span className={s.dot} aria-hidden="true" />
+                    <span>{SITE.availability}</span>
+                  </dd>
+                </div>
+                <div className={s.fact}>
+                  <dt className={s.factLabel}>Based</dt>
+                  <dd className={s.factValue}>{SITE.location}</dd>
+                </div>
+                <div className={s.fact}>
+                  <dt className={s.factLabel}>Focus</dt>
+                  <dd className={s.factValue}>React + ASP.NET Core</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <EmailCopy />
+        </div>
+      </header>
+
+      <section className="shell page-section">
+        <div className="grid12">
+          <div className="col-span-12 lg:col-span-4">
+            <p className="label text-concrete/55">Direct</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Other channels.</h2>
+
+            <ul className={s.channels}>
+              {CHANNELS.map((channel) => (
+                <li key={channel.label}>
+                  <a
+                    href={channel.href}
+                    className={s.channel}
+                    {...(channel.external
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    {...(channel.download ? { download: "Vignesh-T-Resume.pdf" } : {})}
+                  >
+                    <span className={s.channelLabel}>{channel.label}</span>
+                    <span className={s.channelValue}>{channel.value}</span>
+                    <span className={s.channelArrow} aria-hidden="true">
+                      {channel.download ? "↓" : "↗"}
+                    </span>
                   </a>
                 </li>
               ))}
-              <li className="border-b border-line">
-                <a href={SITE.resume} download="Vignesh-T-Resume.pdf" className="group flex items-center gap-4 py-5 transition-all hover:pl-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-full border border-line-2 text-accent"><DownloadIcon /></span>
-                  <span><span className="eyebrow block text-muted">Résumé</span><span className="font-medium">Download PDF</span></span>
-                </a>
-              </li>
             </ul>
-          </Reveal>
-          <Reveal delay={0.1}><ContactForm /></Reveal>
+
+            <p className={s.channelNote}>
+              The résumé is the short version. <Link href="/brief">The brief</Link> is the one-screen
+              version for a first pass.
+            </p>
+          </div>
+
+          <div className="col-span-12 mt-14 lg:col-span-7 lg:col-start-6 lg:mt-0">
+            <p className="label text-concrete/55">Form</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Or leave a message.</h2>
+            <ContactForm />
+          </div>
         </div>
-      </Section>
-    </>
+      </section>
+
+      <section className={`shell ${s.briefWrap}`}>
+        <div className={s.briefRow}>
+          <p className={s.briefText}>Hiring and short on time? The whole profile fits on one page.</p>
+          <Link href="/brief" className="btn">
+            Open the brief ↗
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }

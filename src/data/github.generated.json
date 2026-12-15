@@ -1,0 +1,742 @@
+{
+  "asOf": "2026-12-13",
+  "username": "VIGNESH-T2005",
+  "followers": 2,
+  "totals": {
+    "publicRepos": 21,
+    "commits": 331,
+    "activeDays": 107,
+    "firstCommit": "2025-06-21",
+    "lastCommit": "2026-12-13",
+    "stars": 16
+  },
+  "daily": {
+    "2025-06-21": 2,
+    "2025-07-08": 4,
+    "2026-03-03": 4,
+    "2026-03-04": 5,
+    "2026-05-08": 6,
+    "2026-05-09": 3,
+    "2026-05-10": 6,
+    "2026-05-11": 2,
+    "2026-05-25": 1,
+    "2026-05-27": 1,
+    "2026-05-28": 1,
+    "2026-05-29": 5,
+    "2026-05-30": 14,
+    "2026-06-01": 3,
+    "2026-06-02": 3,
+    "2026-06-03": 3,
+    "2026-06-04": 23,
+    "2026-06-05": 14,
+    "2026-06-06": 1,
+    "2026-06-07": 10,
+    "2026-06-08": 5,
+    "2026-06-09": 2,
+    "2026-06-10": 2,
+    "2026-06-11": 5,
+    "2026-06-12": 8,
+    "2026-06-13": 3,
+    "2026-06-14": 13,
+    "2026-06-15": 4,
+    "2026-06-16": 3,
+    "2026-06-17": 1,
+    "2026-06-18": 1,
+    "2026-06-19": 1,
+    "2026-06-20": 11,
+    "2026-06-23": 4,
+    "2026-06-30": 1,
+    "2026-07-19": 3,
+    "2026-07-20": 6,
+    "2026-07-28": 1,
+    "2026-08-01": 1,
+    "2026-08-03": 1,
+    "2026-08-31": 5,
+    "2026-09-03": 7,
+    "2026-09-04": 6,
+    "2026-09-05": 2,
+    "2026-09-06": 3,
+    "2026-09-07": 2,
+    "2026-09-09": 1,
+    "2026-09-10": 1,
+    "2026-09-14": 1,
+    "2026-09-15": 1,
+    "2026-09-16": 1,
+    "2026-09-18": 1,
+    "2026-09-19": 1,
+    "2026-09-20": 8,
+    "2026-09-21": 1,
+    "2026-09-22": 5,
+    "2026-09-23": 5,
+    "2026-09-24": 2,
+    "2026-09-25": 12,
+    "2026-09-26": 4,
+    "2026-09-27": 2,
+    "2026-09-28": 2,
+    "2026-09-29": 1,
+    "2026-09-30": 4,
+    "2026-10-01": 3,
+    "2026-10-02": 2,
+    "2026-10-03": 2,
+    "2026-10-04": 3,
+    "2026-10-05": 1,
+    "2026-10-06": 4,
+    "2026-10-07": 3,
+    "2026-10-08": 1,
+    "2026-10-13": 4,
+    "2026-10-14": 1,
+    "2026-10-16": 1,
+    "2026-10-20": 1,
+    "2026-10-28": 2,
+    "2026-11-03": 1,
+    "2026-11-12": 1,
+    "2026-11-29": 1,
+    "2026-12-01": 3,
+    "2026-12-02": 2,
+    "2026-12-03": 1,
+    "2026-12-09": 5,
+    "2026-12-10": 12,
+    "2026-12-11": 10,
+    "2026-12-13": 2
+  },
+  "repos": [
+    {
+      "name": "retailflow",
+      "description": "Full-stack retail management and billing system featuring inventory tracking, product management, sales processing, and automated billing.",
+      "summary": "Full-stack retail management and billing system featuring inventory tracking, product management, sales processing, and automated billing.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/retailflow",
+      "language": "TypeScript",
+      "topics": [
+        "billing-system",
+        "full-stack",
+        "nodejs",
+        "point-of-sale",
+        "postgresql",
+        "prisma",
+        "rest-api",
+        "retail-management"
+      ],
+      "createdAt": "2026-12-01",
+      "pushedAt": "2026-12-13",
+      "stars": 1,
+      "commits": 29,
+      "firstCommit": "2026-12-01",
+      "lastCommit": "2026-12-13",
+      "activeDays": 7,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "bytes": 1781420
+        },
+        {
+          "name": "PLpgSQL",
+          "bytes": 142941
+        },
+        {
+          "name": "CSS",
+          "bytes": 9935
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 1928
+        },
+        {
+          "name": "HTML",
+          "bytes": 1192
+        }
+      ]
+    },
+    {
+      "name": "VIGNESH-T2005",
+      "description": "Welcome to my GitHub! I'm Vignesh T, an aspiring Java, MERN Stack, and AI-integrated applications. Here you'll find my projects, coding practice, and the technologies I'm exploring as I work toward becoming a professional full-stack developer.",
+      "summary": "Welcome to my GitHub! I'm Vignesh T, an aspiring Java, MERN Stack, and AI-integrated applications. Here you'll find my projects, coding practice, and the technologies I'm exploring as I work toward becoming a professional full-stack developer.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/VIGNESH-T2005",
+      "language": null,
+      "topics": [
+        "about-me",
+        "github-stats",
+        "profile-readme",
+        "readme"
+      ],
+      "createdAt": "2026-05-08",
+      "pushedAt": "2026-12-13",
+      "stars": 0,
+      "commits": 40,
+      "firstCommit": "2026-05-08",
+      "lastCommit": "2026-09-28",
+      "activeDays": 12,
+      "languages": []
+    },
+    {
+      "name": "Careerlens",
+      "description": "AI-powered job recommendation platform using semantic search, text embeddings, and hybrid ranking to deliver personalized job matches.",
+      "summary": "AI-powered job recommendation platform using semantic search, text embeddings, and hybrid ranking to deliver personalized job matches.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/Careerlens",
+      "language": "Python",
+      "topics": [
+        "ai",
+        "machine-learning",
+        "nlp",
+        "python",
+        "semantic-search",
+        "text-embeddings"
+      ],
+      "createdAt": "2026-12-09",
+      "pushedAt": "2026-12-10",
+      "stars": 1,
+      "commits": 6,
+      "firstCommit": "2026-12-09",
+      "lastCommit": "2026-12-10",
+      "activeDays": 2,
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 136549
+        }
+      ]
+    },
+    {
+      "name": "vignesh",
+      "description": "A sleek, interactive portfolio website that goes beyond static pages — featuring an AI-powered chatbot that understands my projects, skills, and experience to answer visitor questions in real time. Built with a modern full-stack setup using Next.js App Router, animated with Framer Motion, and styled with Tailwind CSS v4.",
+      "summary": "A sleek, interactive portfolio website that goes beyond static pages — featuring an AI-powered chatbot that understands my projects, skills, and experience to answer visitor questions in real time. Built with a modern full-stack setup using Next.js App Router, animated with Framer Motion, and styled with Tailwind CSS v4.",
+      "homepage": "https://vignesh-me.vercel.app",
+      "url": "https://github.com/VIGNESH-T2005/vignesh",
+      "language": "JavaScript",
+      "topics": [
+        "aichatbot",
+        "groq-integration",
+        "llma",
+        "nextjs",
+        "portfolio"
+      ],
+      "createdAt": "2026-05-13",
+      "pushedAt": "2026-11-29",
+      "stars": 2,
+      "commits": 24,
+      "firstCommit": "2026-06-04",
+      "lastCommit": "2026-11-29",
+      "activeDays": 6,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 251973
+        },
+        {
+          "name": "CSS",
+          "bytes": 5995
+        }
+      ]
+    },
+    {
+      "name": "hrc-tech",
+      "description": "HRC TECH is a secure e-learning platform that allows students to purchase and access online courses, while administrators manage courses, content, users, quizzes, and payments through a protected system",
+      "summary": "HRC TECH is a secure e-learning platform that allows students to purchase and access online courses, while administrators manage courses, content, users, quizzes, and payments through a protected system",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/hrc-tech",
+      "language": "C#",
+      "topics": [
+        "asp-net-core-web-api",
+        "csharp",
+        "dotnet",
+        "entity-framework-core",
+        "postgresql"
+      ],
+      "createdAt": "2026-09-19",
+      "pushedAt": "2026-11-03",
+      "stars": 2,
+      "commits": 60,
+      "firstCommit": "2026-09-19",
+      "lastCommit": "2026-11-03",
+      "activeDays": 19,
+      "languages": [
+        {
+          "name": "C#",
+          "bytes": 262267
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 112524
+        },
+        {
+          "name": "CSS",
+          "bytes": 3770
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 1736
+        },
+        {
+          "name": "HTML",
+          "bytes": 320
+        }
+      ]
+    },
+    {
+      "name": "shop",
+      "description": "",
+      "summary": "A production-style MERN e-commerce platform: catalog, server-priced cart, Stripe Checkout with a verified webhook, orders, Google sign-in, and an admin dashboard.",
+      "homepage": "https://shop-dun-pi-57.vercel.app",
+      "url": "https://github.com/VIGNESH-T2005/shop",
+      "language": "TypeScript",
+      "topics": [],
+      "createdAt": "2026-10-28",
+      "pushedAt": "2026-10-28",
+      "stars": 0,
+      "commits": 2,
+      "firstCommit": "2026-10-28",
+      "lastCommit": "2026-10-28",
+      "activeDays": 1,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "bytes": 270181
+        },
+        {
+          "name": "CSS",
+          "bytes": 2810
+        },
+        {
+          "name": "HTML",
+          "bytes": 1166
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 825
+        }
+      ]
+    },
+    {
+      "name": "PowerBI-DataAnalytics",
+      "description": "Created a basic Power BI dashboard using data cleaning, charts, visualizations and DAX measure to analyze data and present key insights.",
+      "summary": "Created a basic Power BI dashboard using data cleaning, charts, visualizations and DAX measure to analyze data and present key insights.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/PowerBI-DataAnalytics",
+      "language": null,
+      "topics": [
+        "data-analysis",
+        "data-cleaning",
+        "data-visualization",
+        "dax-measures",
+        "power-bi"
+      ],
+      "createdAt": "2026-10-07",
+      "pushedAt": "2026-10-20",
+      "stars": 0,
+      "commits": 10,
+      "firstCommit": "2026-10-07",
+      "lastCommit": "2026-10-20",
+      "activeDays": 5,
+      "languages": []
+    },
+    {
+      "name": "Java_Problems",
+      "description": "A collection of Java programming problems and solutions covering basic programming, arrays, strings, searching, sorting, recursion, OOP, collections, and common DSA concepts. Created for consistent practice and interview preparation.",
+      "summary": "A collection of Java programming problems and solutions covering basic programming, arrays, strings, searching, sorting, recursion, OOP, collections, and common DSA concepts. Created for consistent practice and interview preparation.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/Java_Problems",
+      "language": "Java",
+      "topics": [
+        "dsa",
+        "java",
+        "oops-in-java",
+        "problem-solving"
+      ],
+      "createdAt": "2026-09-03",
+      "pushedAt": "2026-10-01",
+      "stars": 0,
+      "commits": 28,
+      "firstCommit": "2026-09-03",
+      "lastCommit": "2026-10-01",
+      "activeDays": 12,
+      "languages": [
+        {
+          "name": "Java",
+          "bytes": 8646
+        }
+      ]
+    },
+    {
+      "name": "SkyWay",
+      "description": "",
+      "summary": "",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/SkyWay",
+      "language": null,
+      "topics": [],
+      "createdAt": "2026-09-08",
+      "pushedAt": "2026-09-08",
+      "stars": 0,
+      "commits": 0,
+      "firstCommit": null,
+      "lastCommit": null,
+      "activeDays": 0,
+      "languages": []
+    },
+    {
+      "name": "Java_lib",
+      "description": "",
+      "summary": "",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/Java_lib",
+      "language": null,
+      "topics": [],
+      "createdAt": "2026-08-03",
+      "pushedAt": "2026-08-03",
+      "stars": 0,
+      "commits": 1,
+      "firstCommit": "2026-08-03",
+      "lastCommit": "2026-08-03",
+      "activeDays": 1,
+      "languages": []
+    },
+    {
+      "name": "ps_java",
+      "description": "A collection of Java programming problems and solutions covering basic programming, arrays, strings, searching, sorting, recursion, OOP, collections, and common DSA concepts. Created for consistent practice and interview preparation.",
+      "summary": "A collection of Java programming problems and solutions covering basic programming, arrays, strings, searching, sorting, recursion, OOP, collections, and common DSA concepts. Created for consistent practice and interview preparation.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/ps_java",
+      "language": "Java",
+      "topics": [
+        "java",
+        "problem-solving",
+        "programming",
+        "training"
+      ],
+      "createdAt": "2026-07-19",
+      "pushedAt": "2026-08-01",
+      "stars": 0,
+      "commits": 11,
+      "firstCommit": "2026-07-19",
+      "lastCommit": "2026-08-01",
+      "activeDays": 4,
+      "languages": [
+        {
+          "name": "Java",
+          "bytes": 11400
+        }
+      ]
+    },
+    {
+      "name": "java-mvc",
+      "description": "A beginner-friendly Java MVC project demonstrating the fundamentals of Model-View-Controller architecture, including request handling, separation of concerns, and basic application flow.",
+      "summary": "A beginner-friendly Java MVC project demonstrating the fundamentals of Model-View-Controller architecture, including request handling, separation of concerns, and basic application flow.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/java-mvc",
+      "language": "Java",
+      "topics": [
+        "controller",
+        "java",
+        "model",
+        "mvc",
+        "servelet",
+        "view"
+      ],
+      "createdAt": "2026-06-30",
+      "pushedAt": "2026-06-30",
+      "stars": 0,
+      "commits": 1,
+      "firstCommit": "2026-06-30",
+      "lastCommit": "2026-06-30",
+      "activeDays": 1,
+      "languages": [
+        {
+          "name": "Java",
+          "bytes": 1083
+        }
+      ]
+    },
+    {
+      "name": "java-awt",
+      "description": "Java AWT practice programs demonstrating GUI development using Abstract Window Toolkit, including frames, buttons, labels, text fields, layouts, event handling, and basic desktop applications.",
+      "summary": "Java AWT practice programs demonstrating GUI development using Abstract Window Toolkit, including frames, buttons, labels, text fields, layouts, event handling, and basic desktop applications.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/java-awt",
+      "language": "Java",
+      "topics": [
+        "awt",
+        "awt-component",
+        "java",
+        "login-page"
+      ],
+      "createdAt": "2026-06-23",
+      "pushedAt": "2026-06-23",
+      "stars": 0,
+      "commits": 4,
+      "firstCommit": "2026-06-23",
+      "lastCommit": "2026-06-23",
+      "activeDays": 1,
+      "languages": [
+        {
+          "name": "Java",
+          "bytes": 9274
+        }
+      ]
+    },
+    {
+      "name": "shop_zone",
+      "description": "Learning React through building a modern e-commerce application with routing, reusable components, state management, and responsive UI.",
+      "summary": "Learning React through building a modern e-commerce application with routing, reusable components, state management, and responsive UI.",
+      "homepage": "https://shop-zone-ecomm.vercel.app",
+      "url": "https://github.com/VIGNESH-T2005/shop_zone",
+      "language": "JavaScript",
+      "topics": [
+        "components",
+        "context-api",
+        "ecommerce",
+        "react-router",
+        "reactjs",
+        "tailwindcss"
+      ],
+      "createdAt": "2026-06-06",
+      "pushedAt": "2026-06-20",
+      "stars": 2,
+      "commits": 26,
+      "firstCommit": "2026-06-07",
+      "lastCommit": "2026-06-20",
+      "activeDays": 7,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 20779
+        },
+        {
+          "name": "HTML",
+          "bytes": 365
+        },
+        {
+          "name": "CSS",
+          "bytes": 58
+        }
+      ]
+    },
+    {
+      "name": "shop_zone-backend",
+      "description": "Learning Node.js and Express by building the backend for an e-commerce application with REST APIs and MongoDB",
+      "summary": "Learning Node.js and Express by building the backend for an e-commerce application with REST APIs and MongoDB",
+      "homepage": "https://shop-zone-backend-2zbq.onrender.com/",
+      "url": "https://github.com/VIGNESH-T2005/shop_zone-backend",
+      "language": "JavaScript",
+      "topics": [
+        "expressjs",
+        "jwt-authentication",
+        "mongodb",
+        "mongoose",
+        "nodejs",
+        "rest-api"
+      ],
+      "createdAt": "2026-06-13",
+      "pushedAt": "2026-06-20",
+      "stars": 2,
+      "commits": 23,
+      "firstCommit": "2026-06-13",
+      "lastCommit": "2026-06-20",
+      "activeDays": 4,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 15461
+        }
+      ]
+    },
+    {
+      "name": "DSA",
+      "description": "learning java dsa from basics and learning through patterns to solve the problems ",
+      "summary": "learning java dsa from basics and learning through patterns to solve the problems",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/DSA",
+      "language": "Java",
+      "topics": [
+        "array",
+        "dsa",
+        "dsa-learning-series",
+        "hashing",
+        "java",
+        "string"
+      ],
+      "createdAt": "2026-06-09",
+      "pushedAt": "2026-06-11",
+      "stars": 1,
+      "commits": 7,
+      "firstCommit": "2026-06-09",
+      "lastCommit": "2026-06-11",
+      "activeDays": 3,
+      "languages": [
+        {
+          "name": "Java",
+          "bytes": 2579
+        }
+      ]
+    },
+    {
+      "name": "java_oops_dsa",
+      "description": "A collection of Java OOP programs and exercises I built while learning Object-Oriented Programming from scratch.",
+      "summary": "A collection of Java OOP programs and exercises I built while learning Object-Oriented Programming from scratch.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/java_oops_dsa",
+      "language": "Java",
+      "topics": [
+        "attributes",
+        "classandobject",
+        "constructors",
+        "methods",
+        "oops-in-java",
+        "pillars-of-oops"
+      ],
+      "createdAt": "2026-05-27",
+      "pushedAt": "2026-06-07",
+      "stars": 1,
+      "commits": 22,
+      "firstCommit": "2026-05-27",
+      "lastCommit": "2026-06-07",
+      "activeDays": 7,
+      "languages": [
+        {
+          "name": "Java",
+          "bytes": 8238
+        }
+      ]
+    },
+    {
+      "name": "js_basics",
+      "description": "Learning JavaScript by building and experimenting. This repository includes core concepts, ES6+ features, functions, arrays, objects, asynchronous JavaScript, and coding challenges completed throughout my journey.",
+      "summary": "Learning JavaScript by building and experimenting. This repository includes core concepts, ES6+ features, functions, arrays, objects, asynchronous JavaScript, and coding challenges completed throughout my journey.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/js_basics",
+      "language": "JavaScript",
+      "topics": [
+        "async",
+        "await",
+        "closures",
+        "functions",
+        "higher-order-functions",
+        "promise"
+      ],
+      "createdAt": "2026-06-01",
+      "pushedAt": "2026-06-06",
+      "stars": 1,
+      "commits": 17,
+      "firstCommit": "2026-06-01",
+      "lastCommit": "2026-06-06",
+      "activeDays": 4,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 11363
+        }
+      ]
+    },
+    {
+      "name": "Sw_wd",
+      "description": "This project was built as part of my web development learning journey to practice JavaScript DOM manipulation, event handling, and timer functions while creating a functional Stopwatch application.",
+      "summary": "This project was built as part of my web development learning journey to practice JavaScript DOM manipulation, event handling, and timer functions while creating a functional Stopwatch application.",
+      "homepage": "https://stop-watch-app-sw.netlify.app/",
+      "url": "https://github.com/VIGNESH-T2005/Sw_wd",
+      "language": "JavaScript",
+      "topics": [
+        "dom-manipulation",
+        "event-handling",
+        "javascript",
+        "responsive-design"
+      ],
+      "createdAt": "2025-06-21",
+      "pushedAt": "2026-06-05",
+      "stars": 1,
+      "commits": 6,
+      "firstCommit": "2025-06-21",
+      "lastCommit": "2026-06-05",
+      "activeDays": 3,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 2823
+        },
+        {
+          "name": "CSS",
+          "bytes": 2090
+        },
+        {
+          "name": "HTML",
+          "bytes": 784
+        }
+      ]
+    },
+    {
+      "name": "Tic-Tac-Toe",
+      "description": "Through building this Tic Tac Toe game, I gained hands-on experience with JavaScript fundamentals including functions, conditionals, arrays, event listeners, DOM manipulation, and interactive UI development.",
+      "summary": "Through building this Tic Tac Toe game, I gained hands-on experience with JavaScript fundamentals including functions, conditionals, arrays, event listeners, DOM manipulation, and interactive UI development.",
+      "homepage": "https://tic-tac-toe-in-site.netlify.app/",
+      "url": "https://github.com/VIGNESH-T2005/Tic-Tac-Toe",
+      "language": "JavaScript",
+      "topics": [
+        "dom-manipulation",
+        "event-handling",
+        "event-management",
+        "game-development",
+        "javascript",
+        "tic-tac-toe-game"
+      ],
+      "createdAt": "2025-06-22",
+      "pushedAt": "2026-06-05",
+      "stars": 1,
+      "commits": 5,
+      "firstCommit": "2025-07-08",
+      "lastCommit": "2026-06-05",
+      "activeDays": 2,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "bytes": 4010
+        },
+        {
+          "name": "CSS",
+          "bytes": 2840
+        },
+        {
+          "name": "HTML",
+          "bytes": 999
+        }
+      ]
+    },
+    {
+      "name": "lms",
+      "description": "",
+      "summary": "A centralized Learning Management System that unifies user logins, course enrollment, attendance tracking, assessments, and certifications in one seamless modern dashboard.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/lms",
+      "language": "Java",
+      "topics": [],
+      "createdAt": "2026-03-03",
+      "pushedAt": "2026-03-04",
+      "stars": 1,
+      "commits": 9,
+      "firstCommit": "2026-03-03",
+      "lastCommit": "2026-03-04",
+      "activeDays": 2,
+      "languages": [
+        {
+          "name": "Java",
+          "bytes": 44286
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 17122
+        },
+        {
+          "name": "CSS",
+          "bytes": 2664
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 506
+        },
+        {
+          "name": "HTML",
+          "bytes": 297
+        }
+      ]
+    }
+  ]
+}
