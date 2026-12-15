@@ -203,32 +203,18 @@
   color: var(--home-bg);
 }
 
-/* ---------------- 01 Hero ---------------- */
+/* Hero */
 .hero {
   position: relative;
   background: var(--home-bg);
 }
 
-.heroPin {
-  position: relative;
-  height: 100svh;
-  overflow: hidden;
-}
-
 .heroStage {
-  /* Tunnel cross-section and tile length, in viewport units so the corridor
-     mouth stays pinned to the frame edges. Travel (0.72vmax) stays inside
-     --tunnel-len; see tunnelTravel in HomeExperience.jsx. */
-  --tunnel-w: 165vmax;
-  --tunnel-h: 104vmax;
-  --tunnel-len: 166vmax;
-
   position: relative;
-  width: 100%;
-  height: 100%;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
   overflow: hidden;
-  perspective: 900px;
-  perspective-origin: 50% 50%;
   background: var(--home-bg);
 }
 
@@ -240,140 +226,6 @@
     linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
   background-size: 120px 120px;
-  pointer-events: none;
-}
-
-.tunnelRig,
-.tunnel,
-.tunnelSegment {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  pointer-events: none;
-}
-
-.tunnelRig {
-  z-index: 1;
-}
-
-.tunnel {
-  transform-origin: 50% 50%;
-}
-
-/* Four planes boxed around the viewport axis and facing inward. Their local
-   type is laid out along the depths so it converges on the vanishing point. */
-.wall {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: grid;
-  box-sizing: border-box;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  font-family: var(--home-display);
-  font-weight: 800;
-  line-height: 0.84;
-  letter-spacing: -0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
-  user-select: none;
-}
-
-.wallLeft,
-.wallRight {
-  grid-template-rows: repeat(4, minmax(0, 1fr));
-  align-items: center;
-  width: var(--tunnel-len);
-  height: var(--tunnel-h);
-  padding-inline: calc(var(--tunnel-len) * 0.024);
-  font-size: calc(var(--tunnel-len) * 0.055);
-}
-
-.wallLeft {
-  transform: translate(-50%, -50%)
-    translate3d(calc(var(--tunnel-w) * -0.5), 0, calc(var(--tunnel-len) * -0.5))
-    rotateY(90deg);
-}
-
-.wallRight {
-  transform: translate(-50%, -50%)
-    translate3d(calc(var(--tunnel-w) * 0.5), 0, calc(var(--tunnel-len) * -0.5))
-    rotateY(-90deg);
-}
-
-.wallTop,
-.wallBottom {
-  grid-template-rows: repeat(7, minmax(0, 1fr));
-  align-items: center;
-  width: var(--tunnel-w);
-  height: var(--tunnel-len);
-  padding-inline: calc(var(--tunnel-w) * 0.03);
-  font-size: calc(var(--tunnel-len) * 0.052);
-  opacity: 0.78;
-}
-
-.wallTop {
-  transform: translate(-50%, -50%)
-    translate3d(0, calc(var(--tunnel-h) * -0.5), calc(var(--tunnel-len) * -0.5))
-    rotateX(-90deg);
-}
-
-.wallBottom {
-  transform: translate(-50%, -50%)
-    translate3d(0, calc(var(--tunnel-h) * 0.5), calc(var(--tunnel-len) * -0.5))
-    rotateX(90deg);
-}
-
-.tunnelRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.wallTop .tunnelRow,
-.wallBottom .tunnelRow {
-  justify-content: center;
-  gap: 0.24em;
-}
-
-.tunnelWord {
-  display: block;
-}
-
-.tunnelWord[data-tone="yellow"] {
-  color: var(--home-yellow);
-}
-
-.tunnelWord[data-tone="red"] {
-  color: var(--home-red);
-}
-
-.tunnelWord[data-tone="white"] {
-  color: rgba(237, 237, 237, 0.86);
-}
-
-.tunnelWord[data-tone="outline"] {
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(237, 237, 237, 0.42);
-}
-
-.tunnelWord[data-tone="outlineYellow"] {
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(227, 181, 5, 0.74);
-}
-
-.tunnelWord[data-tone="outlineRed"] {
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(232, 64, 44, 0.74);
-}
-
-.heroShade {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: rgba(3, 3, 3, 0.3);
   pointer-events: none;
 }
 
@@ -542,85 +394,6 @@
 
 .heroScroll span {
   color: var(--home-red);
-}
-
-.heroFinale {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 96px var(--home-pad) 76px;
-  text-align: center;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.finaleMeta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: clamp(16px, 2.4vh, 28px);
-  font-family: var(--home-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(237, 237, 237, 0.68);
-}
-
-.finaleMeta span {
-  color: var(--home-yellow);
-}
-
-.finaleTitle {
-  margin: 0;
-  font-family: var(--home-display);
-  font-size: clamp(58px, 9.6vw, 144px);
-  font-weight: 800;
-  line-height: 0.82;
-  letter-spacing: -0.08em;
-  text-transform: uppercase;
-  color: var(--home-white);
-}
-
-.finaleLine {
-  display: block;
-  padding: 0.04em 0.06em 0.12em;
-  margin: -0.04em -0.06em -0.12em;
-}
-
-.finaleLineAccent {
-  color: var(--home-red);
-  padding-right: 0.1em;
-  margin-right: -0.1em;
-}
-
-.finaleCue {
-  margin-top: clamp(22px, 3.4vh, 36px);
-  font-family: var(--home-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(237, 237, 237, 0.52);
-}
-
-.finaleCue span {
-  margin-left: 8px;
-  color: var(--home-yellow);
-}
-
-.heroVeil {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  background: var(--home-bg);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 /* ---------------- Shared section chrome ---------------- */
@@ -1727,88 +1500,13 @@
   color: var(--home-muted);
 }
 
-.gridControls {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.gridHint {
-  font-family: var(--home-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--home-dim);
-}
-
-.resetBtn {
-  padding: 8px 14px;
-  background: transparent;
-  border: 1px solid var(--home-line-strong);
-  border-radius: 2px;
-  font-family: var(--home-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--home-text);
-  cursor: pointer;
-  transition:
-    color 180ms var(--home-ease),
-    border-color 180ms var(--home-ease),
-    background-color 180ms var(--home-ease);
-}
-
-.resetBtn:hover {
-  background: var(--home-yellow);
-  border-color: var(--home-yellow);
-  color: var(--home-bg);
-}
-
-.canvasWrap {
-  position: relative;
-  width: 100%;
-  height: clamp(340px, 42vw, 560px);
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.canvasWrap[data-dragging="true"] {
-  cursor: grabbing;
-}
-
-.canvasWrap canvas {
-  display: block;
-}
-
-.canvasLoading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: clamp(340px, 42vw, 560px);
-  font-family: var(--home-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--home-dim);
-}
-
-.gridFallback {
-  background: var(--home-bg);
-}
-
-.fallbackScroller {
+.contributionScroller {
   overflow-x: auto;
   padding: clamp(28px, 5vw, 56px) 24px;
   scrollbar-width: thin;
 }
 
-.fallbackGrid {
+.contributionGrid {
   display: grid;
   grid-auto-flow: column;
   grid-template-rows: repeat(7, 12px);
@@ -1816,36 +1514,27 @@
   width: max-content;
 }
 
-.fallbackGrid span {
+.contributionGrid span {
   display: block;
   width: 12px;
   height: 12px;
   background: rgba(255, 255, 255, 0.07);
 }
 
-.fallbackGrid span[data-level="1"] {
+.contributionGrid span[data-level="1"] {
   background: rgba(227, 181, 5, 0.32);
 }
 
-.fallbackGrid span[data-level="2"] {
+.contributionGrid span[data-level="2"] {
   background: rgba(227, 181, 5, 0.62);
 }
 
-.fallbackGrid span[data-level="3"] {
+.contributionGrid span[data-level="3"] {
   background: var(--home-yellow);
 }
 
-.fallbackGrid span[data-level="4"] {
+.contributionGrid span[data-level="4"] {
   background: var(--home-red);
-}
-
-.fallbackNote {
-  padding: 0 24px 18px;
-  font-family: var(--home-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--home-dim);
 }
 
 .legendRow {
@@ -2146,40 +1835,7 @@
   }
 
   .heroCopy {
-    padding-top: 112px;
-  }
-
-  .heroStage {
-    --tunnel-w: 158vw;
-    --tunnel-h: 132vh;
-    --tunnel-len: 1500px;
-    perspective: 720px;
-  }
-
-  /* No opacity on the rig itself: any group opacity flattens its 3D context
-     and the walls drop out of the perspective. Dim the far walls instead. */
-  .wallLeft,
-  .wallRight {
-    padding-inline: 20px;
-    font-size: calc(var(--tunnel-len) * 0.052);
-    opacity: 0.82;
-  }
-
-  .wallTop,
-  .wallBottom {
-    padding-inline: 24px;
-    font-size: calc(var(--tunnel-len) * 0.044);
-    opacity: 0.82;
-  }
-
-  .tunnelWord[data-tone="outline"],
-  .tunnelWord[data-tone="outlineYellow"],
-  .tunnelWord[data-tone="outlineRed"] {
-    -webkit-text-stroke-width: 1.5px;
-  }
-
-  .heroCopy {
-    padding: 92px var(--home-pad) 96px;
+    padding: 112px var(--home-pad) 96px;
   }
 
   .heroFoot {
@@ -2294,11 +1950,6 @@
 
   .statStamp {
     margin-top: 10px;
-  }
-
-  .canvasWrap,
-  .canvasLoading {
-    height: 360px;
   }
 
   .contactRow {
@@ -2434,17 +2085,8 @@
     font-size: 10px;
   }
 
-  .canvasWrap,
-  .canvasLoading {
-    height: 300px;
-  }
-
-  .fallbackScroller {
+  .contributionScroller {
     padding: 28px 16px;
-  }
-
-  .fallbackNote {
-    padding: 0 16px 16px;
   }
 
   .repoRow {
