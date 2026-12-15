@@ -273,6 +273,15 @@ button, input, textarea, select {
   }
 }
 
+html:has([data-home]) {
+  background: #030303;
+  scroll-behavior: auto;
+}
+
+body:has([data-home]) {
+  background: #030303;
+}
+
 @media print {
   @page {
     size: A4 portrait;

@@ -3,6 +3,7 @@ import "./globals.css";
 import { SITE } from "@/data/site";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import SiteChrome from "@/components/SiteChrome";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -81,15 +82,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className={`${archivo.variable} ${azeret.variable} bg-shaft text-concrete antialiased`}>
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:border focus:border-signal focus:bg-signal focus:px-4 focus:py-2 focus:text-shaft"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
+          {children}
+        </SiteChrome>
       </body>
     </html>
   );
