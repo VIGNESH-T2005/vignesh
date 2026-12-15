@@ -563,12 +563,50 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                         <span className={s.reelIndex} aria-hidden="true">
                           {String(index + 1).padStart(2, "0")}
                         </span>
+                        {item.caseStudy ? (
+                          <Link
+                            href={item.caseStudy}
+                            className={s.reelMediaLink}
+                            aria-label={`Open the ${item.title} case study`}
+                          />
+                        ) : null}
                       </div>
                       <figcaption className={s.reelCap}>
-                        <span className={s.reelTitle}>{item.title}</span>
-                        <span className={s.reelMeta}>
-                          {item.category} · {item.status}
-                        </span>
+                        <div className={s.reelCapHead}>
+                          <span className={s.reelTitle}>{item.title}</span>
+                          <span className={s.reelMeta}>
+                            {item.category} · {item.status}
+                          </span>
+                        </div>
+                        {item.caseStudy || item.repo || item.live ? (
+                          <div className={s.reelLinks}>
+                            {item.caseStudy ? (
+                              <Link href={item.caseStudy} className={s.reelLink}>
+                                Case study <Arrow />
+                              </Link>
+                            ) : null}
+                            {item.repo ? (
+                              <a
+                                href={item.repo.url}
+                                className={s.reelLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                GitHub <Arrow />
+                              </a>
+                            ) : null}
+                            {item.live ? (
+                              <a
+                                href={item.live}
+                                className={s.reelLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                Live site <Arrow />
+                              </a>
+                            ) : null}
+                          </div>
+                        ) : null}
                       </figcaption>
                     </figure>
                   ))}
