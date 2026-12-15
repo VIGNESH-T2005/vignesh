@@ -452,7 +452,8 @@ const RAW_PROJECTS = [
     role: "Solo developer: architecture, API, web client, database and tests",
     repos: [{ name: "retailflow", label: "npm workspace: web, API, contracts" }],
     live: null,
-    image: null,
+    image: "/retailflow.png",
+    imageAlt: "RetailFlow overview dashboard for Kaveri Fresh Market showing today's takings, bills, stock watch and open purchases",
     stack: ["TypeScript", "React 19", "Vite", "Tailwind CSS 4", "shadcn/ui", "Express 5", "Prisma 7", "PostgreSQL", "Argon2id", "npm workspaces"],
     features: [
       "Multi-tenant organizations, branches, fixed system roles, permission checks and an append-only audit log",
@@ -562,7 +563,8 @@ const RAW_PROJECTS = [
     role: "Solo developer: frontend, API, payments and deployment",
     repos: [{ name: "shop", label: "Current monorepo: frontend + backend", hideCommitCount: true }],
     live: "https://shop-dun-pi-57.vercel.app",
-    image: null,
+    image: "/shop_zone.png",
+    imageAlt: "Shop-Zone storefront showing the welcome banner and navigation",
     stack: ["React", "Vite", "TypeScript", "Tailwind CSS", "React Router", "TanStack Query", "Zustand", "React Hook Form", "Zod", "Node.js", "Express", "MongoDB", "Mongoose", "Stripe", "Google Sign-In"],
     features: [
       "Catalog, product pages, category filters and a server-priced cart",

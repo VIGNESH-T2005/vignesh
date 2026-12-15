@@ -8,6 +8,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { SITE, SPINE } from "@/data/site";
 import SplitText from "./SplitText";
 import ProjectPreview from "./ProjectPreview";
+import { CareerLensMark, RetailFlowMark } from "./BrandMarks";
 import s from "@/app/home.module.css";
 
 const GitHubGrid3D = dynamic(() => import("./GitHubGrid3D"), {
@@ -19,26 +20,72 @@ const GitHubGrid3D = dynamic(() => import("./GitHubGrid3D"), {
   ),
 });
 
-// Near-to-far planes in the hero tunnel. `left`/`top` are percentages of the
-// stage; `z` is the resting depth before the scroll drive moves planes forward.
-// Near-to-far planes in the hero tunnel. `left`/`top` are the resting frame
-// positions; `toLeft`/`toTop` are where each plane converges as it approaches
-// the camera, so the type sweeps through the viewport instead of off the edges.
-const HERO_PLANES = [
-  { word: "BUILD", left: "9%", top: "20%", z: -160, rot: -5, tone: "violet", toLeft: "34%", toTop: "30%" },
-  { word: "CREATE", left: "100%", top: "9%", z: -420, rot: 4, tone: "outlineViolet", toLeft: "68%", toTop: "28%" },
-  { word: "ENGINEER", left: "107%", top: "99%", z: -680, rot: -3, tone: "outlineWhite", toLeft: "64%", toTop: "68%" },
-  { word: "INNOVATE", left: "-19%", top: "106%", z: -940, rot: 4, tone: "violet", toLeft: "36%", toTop: "68%" },
-  { word: "YOUR IDEAS", left: "130%", top: "79%", z: -1200, rot: -4, tone: "outlineViolet", toLeft: "66%", toTop: "52%" },
-  { word: "YOUR DIGITAL WORLD", left: "-43%", top: "78%", z: -1460, rot: 3, tone: "outlineWhite", toLeft: "50%", toTop: "50%" },
+// Four walls of the hero tunnel, boxed around the viewport axis and facing
+// inward. Each wall spans one tile length; scroll travel stays well inside
+// that length so the corridor keeps framing the copy. Words are drawn from
+// Vignesh's role and stack in src/data.
+const WALLS = [
+  { key: "left", className: s.wallLeft },
+  { key: "right", className: s.wallRight },
+  { key: "top", className: s.wallTop },
+  { key: "bottom", className: s.wallBottom },
 ];
+
+const TUNNEL_ROWS = {
+  left: [
+    ["REACT", "NODE.JS", "POSTGRESQL"],
+    ["ASP.NET CORE", "JAVA", "DSA"],
+    ["TYPESCRIPT", "EXPRESS", "PRISMA"],
+    ["FULL-STACK", "DEVELOPER", "SQL"],
+  ],
+  right: [
+    ["POSTGRESQL", "REACT", "NODE.JS"],
+    ["DSA", "ASP.NET CORE", "JAVA"],
+    ["PRISMA", "TYPESCRIPT", "EXPRESS"],
+    ["NEXT.JS", "MONGODB", "TAILWIND CSS"],
+  ],
+  top: [
+    ["REACT", "NODE.JS"],
+    ["ASP.NET CORE", "JAVA"],
+    ["FULL-STACK", "DEVELOPER"],
+    ["POSTGRESQL", "SQL"],
+    ["TYPESCRIPT", "DSA"],
+    ["EXPRESS", "PRISMA"],
+    ["JAVASCRIPT", "REACT"],
+  ],
+  bottom: [
+    ["FULL-STACK DEVELOPER"],
+    ["REACT", "POSTGRESQL"],
+    ["ASP.NET CORE", "NODE.JS"],
+    ["JAVA", "DSA", "TYPESCRIPT"],
+    ["EXPRESS", "PRISMA", "SQL"],
+    ["MONGODB", "JAVASCRIPT"],
+    ["TAILWIND CSS", "NEXT.JS"],
+  ],
+};
+
+const SIDE_TONES = ["yellow", "outline", "red", "outlineYellow", "white", "outlineRed"];
+const CROSS_TONES = ["outline", "yellow", "outlineRed", "outlineYellow", "red", "outline"];
+
+function tunnelTone(wall, rowIndex, wordIndex) {
+  const side = wall === "left" || wall === "right";
+  const tones = side ? SIDE_TONES : CROSS_TONES;
+  const offset = wall === "left" ? 0 : wall === "right" ? 2 : wall === "top" ? 1 : 3;
+  return tones[(rowIndex * 2 + wordIndex + offset) % tones.length];
+}
+
+// Forward travel through the single tunnel tile. Must stay shorter than
+// --tunnel-len (166vmax in home.module.css) so the walls keep framing the view.
+function tunnelTravel() {
+  return Math.max(window.innerWidth, window.innerHeight) * 0.72;
+}
 
 const LEVELS = [
   { level: 0, color: "rgba(255,255,255,0.07)" },
-  { level: 1, color: "rgba(107,92,231,0.36)" },
-  { level: 2, color: "rgba(107,92,231,0.62)" },
-  { level: 3, color: "#6B5CE7" },
-  { level: 4, color: "#EDEDED" },
+  { level: 1, color: "rgba(227,181,5,0.32)" },
+  { level: 2, color: "rgba(227,181,5,0.62)" },
+  { level: 3, color: "#E3B505" },
+  { level: 4, color: "#E8402C" },
 ];
 
 function Arrow() {
@@ -75,7 +122,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
         const hero = heroRef.current;
         if (!hero) return;
         const veil = veilRef.current;
-        const planes = gsap.utils.toArray(`.${s.plane}`, hero);
+        const tunnel = tunnelRef.current;
         const lines = gsap.utils.toArray("[data-hero-line]", hero);
         const kicker = hero.querySelector("[data-hero-kicker]");
         const desc = hero.querySelector("[data-hero-desc]");
@@ -83,28 +130,14 @@ export default function HomeExperience({ featured, identityImages, identityNotes
         const foot = hero.querySelector("[data-hero-foot]");
 
         gsap.set(veil, { autoAlpha: 1 });
-        gsap.set(planes, {
-          xPercent: -50,
-          yPercent: -50,
-          z: (index) => HERO_PLANES[index].z,
-          rotation: (index) => HERO_PLANES[index].rot,
-          autoAlpha: 0,
-        });
+        gsap.set(tunnel, { autoAlpha: 0 });
         gsap.set(lines, { yPercent: 138 });
         gsap.set([kicker, desc, actions, foot], { autoAlpha: 0, y: 18 });
 
         const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
         intro
           .to(veil, { autoAlpha: 0, duration: 0.55, ease: "power2.inOut" }, 0.05)
-          .to(
-            planes,
-            {
-              autoAlpha: 1,
-              duration: 0.9,
-              stagger: 0.075,
-            },
-            0.18,
-          )
+          .to(tunnel, { autoAlpha: 1, duration: 1.1, ease: "power2.out" }, 0.18)
           .to(kicker, { autoAlpha: 1, y: 0, duration: 0.5 }, 0.45)
           .to(
             lines,
@@ -123,7 +156,8 @@ export default function HomeExperience({ featured, identityImages, identityNotes
         return intro;
       };
 
-      // Desktop: pinned hero with scroll-driven tunnel and pointer parallax.
+      // Desktop: pinned hero with a scroll-driven flight through the tunnel
+      // and pointer parallax on the rig.
       mm.add(
         "(min-width: 900px) and (prefers-reduced-motion: no-preference)",
         () => {
@@ -140,8 +174,6 @@ export default function HomeExperience({ featured, identityImages, identityNotes
           setupHeroIntro();
           if (finale) gsap.set(finale, { autoAlpha: 0, y: 36 });
 
-          const planes = gsap.utils.toArray(`.${s.plane}`, hero);
-          const edges = gsap.utils.toArray(`.${s.edgeWord}`, hero);
           const foot = hero.querySelector("[data-hero-foot]");
 
           const scrollTl = gsap.timeline({
@@ -149,7 +181,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
             scrollTrigger: {
               trigger: hero,
               start: "top top",
-              end: "+=180%",
+              end: "+=200%",
               pin,
               scrub: 0.5,
               anticipatePin: 1,
@@ -157,43 +189,37 @@ export default function HomeExperience({ featured, identityImages, identityNotes
             },
           });
 
-          // Every plane travels from the back of the tunnel through the camera.
-          // Staggered starts keep type crossing the frame for the whole pin.
-          planes.forEach((plane, index) => {
-            const start = 0.06 + index * 0.045;
-            scrollTl.to(
-              plane,
-              {
-                z: 760,
-                left: `${HERO_PLANES[index].toLeft}`,
-                top: `${HERO_PLANES[index].toTop}`,
-                rotation: (index % 2 === 0 ? 1 : -1) * 7,
-                duration: 0.42,
-                ease: "power1.in",
-              },
-              start,
-            );
-            scrollTl.to(
-              plane,
-              { autoAlpha: 0, duration: 0.15, ease: "power1.in" },
-              start + 0.27,
-            );
-          });
-
+          // Scroll flies the camera forward through the tile while the rig
+          // banks slightly; the tunnel fades before its far opening reaches
+          // the camera so the finale takes over cleanly.
           scrollTl
-            .to(tunnel, { rotationX: 5, rotationY: -4, duration: 1 }, 0)
+            .to(
+              tunnel,
+              {
+                z: tunnelTravel,
+                rotationX: 3.5,
+                rotationY: -4,
+                duration: 1,
+                ease: "none",
+              },
+              0,
+            )
+            .to(foot, { autoAlpha: 0, duration: 0.14 }, 0.08)
             .to(
               copyInner,
-              { yPercent: -12, autoAlpha: 0, duration: 0.22, ease: "power1.in" },
+              { yPercent: -12, autoAlpha: 0, duration: 0.24, ease: "power1.in" },
               0.24,
             )
-            .to(foot, { autoAlpha: 0, duration: 0.18 }, 0.12)
-            .to(finale, { autoAlpha: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.7)
-            .to(edges[0], { y: "-=130", rotate: "+=3", duration: 1 }, 0)
-            .to(edges[1], { y: "+=130", rotate: "-=3", duration: 1 }, 0);
+            .fromTo(
+              tunnel,
+              { autoAlpha: 1 },
+              { autoAlpha: 0, duration: 0.2, ease: "power1.in", immediateRender: false },
+              0.66,
+            )
+            .to(finale, { autoAlpha: 1, y: 0, duration: 0.22, ease: "power2.out" }, 0.7);
 
-          // Pointer parallax. Depth does the rest: planes closer to the camera
-          // shift further when the rig rotates.
+          // Pointer parallax. Depth does the rest: the corridor turns a few
+          // degrees with the cursor while the copy counter-shifts.
           const rotY = gsap.quickTo(rig, "rotationY", { duration: 0.6, ease: "power3.out" });
           const rotX = gsap.quickTo(rig, "rotationX", { duration: 0.6, ease: "power3.out" });
           const copyX = gsap.quickTo(copy, "x", { duration: 0.8, ease: "power3.out" });
@@ -224,21 +250,11 @@ export default function HomeExperience({ featured, identityImages, identityNotes
         },
       );
 
-      // Mobile: same entrance, shallower tunnel, no pin and no pointer tilt.
+      // Mobile: same entrance over a static tunnel, no pin and no pointer tilt.
       mm.add(
         "(max-width: 899px) and (prefers-reduced-motion: no-preference)",
         () => {
           setupHeroIntro();
-          gsap.to(`.${s.heroStage} .${s.edgeWord}`, {
-            scrollTrigger: {
-              trigger: heroRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-            },
-            y: (index) => (index === 0 ? -40 : 40),
-            ease: "none",
-          });
         },
       );
 
@@ -299,7 +315,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
             scrollTrigger: {
               trigger: reel,
               start: "top 82%",
-              end: "bottom 18%",
+              end: "bottom 78%",
               scrub: true,
               invalidateOnRefresh: true,
             },
@@ -391,28 +407,29 @@ export default function HomeExperience({ featured, identityImages, identityNotes
 
               <div ref={tunnelRigRef} className={s.tunnelRig} aria-hidden="true">
                 <div ref={tunnelRef} className={s.tunnel}>
-                  {HERO_PLANES.map((plane, index) => (
-                    <span
-                      key={`${plane.word}-${index}`}
-                      className={s.plane}
-                      data-tone={plane.tone}
-                      style={{
-                        left: plane.left,
-                        top: plane.top,
-                        "--z": `${plane.z}px`,
-                        "--rot": `${plane.rot}deg`,
-                      }}
-                    >
-                      {plane.word}
-                    </span>
-                  ))}
+                  <div className={s.tunnelSegment}>
+                    {WALLS.map(({ key, className }) => (
+                      <div key={key} className={`${s.wall} ${className}`}>
+                        {TUNNEL_ROWS[key].map((row, rowIndex) => (
+                          <div key={rowIndex} className={s.tunnelRow}>
+                            {row.map((word, wordIndex) => (
+                              <span
+                                key={`${word}-${wordIndex}`}
+                                className={s.tunnelWord}
+                                data-tone={tunnelTone(key, rowIndex, wordIndex)}
+                              >
+                                {word}
+                              </span>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <div className={s.edgeWords} aria-hidden="true">
-                <span className={`${s.edgeWord} ${s.edgeLeft}`}>BUILD</span>
-                <span className={`${s.edgeWord} ${s.edgeRight}`}>CREATE</span>
-              </div>
+              <div className={s.heroShade} aria-hidden="true" />
 
               <div ref={copyRef} className={s.heroCopy}>
                 <div ref={copyInnerRef} className={s.heroCopyInner}>
@@ -439,7 +456,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
 
                   <div className={s.heroLine}>
                     <p className={s.heroStatement} data-hero-line>
-                      I BUILD <span className={s.violetText}>DIGITAL</span> EXPERIENCES.
+                      I BUILD <span className={s.accentText}>DIGITAL</span> EXPERIENCES.
                     </p>
                   </div>
 
@@ -472,7 +489,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 </p>
                 <p className={s.finaleTitle}>
                   <span className={s.finaleLine}>YOUR DIGITAL</span>
-                  <span className={`${s.finaleLine} ${s.finaleLineViolet}`}>WORLD.</span>
+                  <span className={`${s.finaleLine} ${s.finaleLineAccent}`}>WORLD.</span>
                 </p>
                 <p className={s.finaleCue}>
                   Keep scrolling <span>↓</span>
@@ -504,7 +521,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 <SplitText text="THE EDGE CASES" as="span" className={s.headLine} />
                 <span className={s.headLine}>
                   <SplitText text="ARE" as="span" />{" "}
-                  <SplitText text="THE WORK." as="span" className={s.violetText} />
+                  <SplitText text="THE WORK." as="span" className={s.accentText} />
                 </span>
               </h2>
             </div>
@@ -557,14 +574,36 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 <div className={s.reelTrack} data-reel-track>
                   {identityImages.map((item, index) => (
                     <figure key={item.slug} className={s.reelItem}>
-                      <div className={s.reelMedia}>
-                        <Image
-                          src={item.image}
-                          alt={item.imageAlt}
-                          fill
-                          sizes="(max-width: 899px) 82vw, 44vw"
-                        />
-                        <span className={s.reelTint} aria-hidden="true" />
+                      <div
+                        className={`${s.reelMedia} ${
+                          item.kind === "mark" ? s.reelMediaMark : ""
+                        }`}
+                      >
+                        {item.kind === "mark" ? (
+                          <div className={s.reelMark} role="img" aria-label={item.imageAlt}>
+                            <span className={s.reelMarkKicker} aria-hidden="true">
+                              Local embeddings · CPU
+                            </span>
+                            <CareerLensMark size="lg" />
+                            <span className={s.reelMarkFoot} aria-hidden="true">
+                              Semantic job matching
+                            </span>
+                          </div>
+                        ) : (
+                          <>
+                            <Image
+                              src={item.image}
+                              alt={item.imageAlt}
+                              fill
+                              sizes="(max-width: 899px) 82vw, 44vw"
+                            />
+                            {item.slug === "retailflow" ? (
+                              <span className={s.reelBrand}>
+                                <RetailFlowMark />
+                              </span>
+                            ) : null}
+                          </>
+                        )}
                         <span className={s.reelIndex} aria-hidden="true">
                           {String(index + 1).padStart(2, "0")}
                         </span>
@@ -597,7 +636,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 <SplitText
                   text="PROJECTS"
                   as="span"
-                  className={`${s.headLine} ${s.violetText}`}
+                  className={`${s.headLine} ${s.accentText}`}
                 />
               </h2>
               <p className={s.projectsLede}>
@@ -698,7 +737,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 <SplitText
                   text="IN PUBLIC."
                   as="span"
-                  className={`${s.headLine} ${s.violetText}`}
+                  className={`${s.headLine} ${s.accentText}`}
                 />
               </h2>
               <div className={s.githubIntro}>
@@ -835,7 +874,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 text="IT REAL."
                 mode="chars"
                 as="span"
-                className={`${s.contactLine} ${s.contactLineViolet}`}
+                className={`${s.contactLine} ${s.contactLineAccent}`}
               />
             </h2>
 

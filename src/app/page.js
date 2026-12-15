@@ -36,7 +36,7 @@ export const viewport = {
 };
 
 const FEATURED_SLUGS = ["retailflow", "careerlens", "hrc-tech"];
-const IDENTITY_SLUGS = ["hrc-tech", "shop-zone", "tic-tac-toe", "stopwatch"];
+const IDENTITY_SLUGS = ["hrc-tech", "shop-zone", "retailflow", "careerlens"];
 
 function buildFeatured() {
   return FEATURED_SLUGS.map((slug) => {
@@ -63,14 +63,19 @@ function buildFeatured() {
 function buildIdentityImages() {
   return IDENTITY_SLUGS.map((slug) => {
     const project = PROJECTS.find((item) => item.slug === slug);
-    if (!project || !project.image) return null;
+    if (!project) return null;
+    const isMark = slug === "careerlens";
+    if (!project.image && !isMark) return null;
     return {
       slug: project.slug,
       title: project.title,
       category: project.category,
       status: project.status,
       image: project.image,
-      imageAlt: project.imageAlt,
+      imageAlt: isMark
+        ? "CareerLens wordmark with a reticle lens mark and the line Semantic job matching"
+        : project.imageAlt,
+      kind: isMark ? "mark" : "image",
     };
   }).filter(Boolean);
 }

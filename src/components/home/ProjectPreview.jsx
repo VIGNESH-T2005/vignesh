@@ -1,74 +1,33 @@
 import Image from "next/image";
+import { CareerLensMark, RetailFlowMark } from "./BrandMarks";
 import s from "@/app/home.module.css";
 
 // Project previews are built from each project's own UI and architecture:
-// RetailFlow gets a POS / ledger composition, CareerLens gets its real 70/20/10
-// ranking weights, and HRC TECH uses the real student sign-up screenshot.
+// RetailFlow uses the real overview dashboard screenshot with its product
+// lockup, CareerLens carries its lens mark and 70/20/10 ranking weights, and
+// HRC TECH uses the real student sign-up screenshot.
 export default function ProjectPreview({ project }) {
   if (project.slug === "retailflow") {
     return (
       <div
         className={`${s.preview} ${s.previewRetail}`}
         role="img"
-        aria-label="RetailFlow interface illustration: point of sale with split tender, an append-only stock ledger and GST reconciliation"
+        aria-label="RetailFlow overview dashboard showing today's takings, bills, stock watch and open purchases"
       >
-        <span className={s.retailWord} aria-hidden="true">
-          LEDGER
-        </span>
-        <div className={s.previewGrid} aria-hidden="true" />
-
-        <div className={s.retailReceipt}>
-          <p className={s.previewKicker}>RetailFlow / Point of sale</p>
-          <p className={s.retailHeadline}>
-            SPLIT
-            <br />
-            TENDER
-          </p>
-          <ul className={s.tenderList}>
-            <li>Cash</li>
-            <li>UPI</li>
-            <li>Card</li>
-            <li>Store credit</li>
-          </ul>
-          <div className={s.retailRows}>
-            <div>
-              <span>Stock ledger</span>
-              <em>Append-only</em>
-            </div>
-            <div>
-              <span>Purchase orders</span>
-              <em>Goods receipt</em>
-            </div>
-            <div>
-              <span>GST reconciliation</span>
-              <em>Day close</em>
-            </div>
+        <div className={s.retailWindow}>
+          <div className={s.retailBar}>
+            <RetailFlowMark compact />
+            <span className={s.retailBarMeta}>Overview · POS · Inventory · GST</span>
           </div>
-        </div>
-
-        <div className={s.retailLedger}>
-          <p className={s.previewKicker}>Branch inventory</p>
-          <div className={s.ledgerRow}>
-            <span>Sale</span>
-            <i aria-hidden="true" />
-            <em>OUT</em>
+          <div className={s.retailShot}>
+            <Image
+              src="/retailflow.png"
+              alt=""
+              fill
+              sizes="(max-width: 899px) 100vw, 60vw"
+              priority={false}
+            />
           </div>
-          <div className={s.ledgerRow}>
-            <span>Return</span>
-            <i aria-hidden="true" />
-            <em>IN</em>
-          </div>
-          <div className={s.ledgerRow}>
-            <span>Transfer</span>
-            <i aria-hidden="true" />
-            <em>MOVE</em>
-          </div>
-          <div className={s.ledgerRow}>
-            <span>Stock count</span>
-            <i aria-hidden="true" />
-            <em>FIX</em>
-          </div>
-          <p className={s.previewFoot}>Every movement leaves a ledger entry.</p>
         </div>
       </div>
     );
@@ -87,8 +46,8 @@ export default function ProjectPreview({ project }) {
         <div className={s.previewGrid} aria-hidden="true" />
 
         <div className={s.careerPanel}>
-          <div className={s.previewBar}>
-            <span>CareerLens / Streamlit</span>
+          <div className={`${s.previewBar} ${s.previewBarBrand}`}>
+            <CareerLensMark />
             <span>LOCAL · CPU</span>
           </div>
           <div className={s.careerBody}>

@@ -1,9 +1,10 @@
-/* Homepage: black canvas, violet signal, oversized editorial type. */
+/* Homepage: black canvas, yellow signal, red counterpoint, oversized editorial type. */
 
 .home {
   --home-bg: #030303;
   --home-surface: #0a0a0a;
-  --home-violet: #6b5ce7;
+  --home-yellow: #e3b505;
+  --home-red: #e8402c;
   --home-white: #ffffff;
   --home-text: #ededed;
   --home-muted: rgba(237, 237, 237, 0.64);
@@ -28,14 +29,14 @@
 }
 
 .home :focus-visible {
-  outline: 2px solid var(--home-violet);
+  outline: 2px solid var(--home-yellow);
   outline-offset: 3px;
   border-radius: 0;
 }
 
 .home ::selection {
-  background: var(--home-violet);
-  color: var(--home-white);
+  background: var(--home-yellow);
+  color: var(--home-bg);
 }
 
 .home a {
@@ -49,8 +50,8 @@
   left: 16px;
   z-index: 100;
   padding: 10px 14px;
-  background: var(--home-violet);
-  color: var(--home-white) !important;
+  background: var(--home-yellow);
+  color: var(--home-bg) !important;
   font-family: var(--home-mono);
   font-size: 12px;
   transition: top 180ms var(--home-ease);
@@ -60,8 +61,8 @@
   top: 12px;
 }
 
-.violetText {
-  color: var(--home-violet);
+.accentText {
+  color: var(--home-yellow);
 }
 
 .arrow {
@@ -122,8 +123,8 @@
   place-items: center;
   width: 28px;
   height: 28px;
-  background: var(--home-violet);
-  color: var(--home-white);
+  background: var(--home-yellow);
+  color: var(--home-bg);
   font-family: var(--home-display);
   font-size: 15px;
   font-weight: 800;
@@ -160,7 +161,7 @@
   position: absolute;
   inset: auto 0 0 0;
   height: 1px;
-  background: var(--home-violet);
+  background: var(--home-yellow);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 180ms var(--home-ease);
@@ -193,8 +194,9 @@
 }
 
 .navCta:hover {
-  background: var(--home-violet);
-  border-color: var(--home-violet);
+  background: var(--home-yellow);
+  border-color: var(--home-yellow);
+  color: var(--home-bg);
 }
 
 /* ---------------- 01 Hero ---------------- */
@@ -210,11 +212,18 @@
 }
 
 .heroStage {
+  /* Tunnel cross-section and tile length, in viewport units so the corridor
+     mouth stays pinned to the frame edges. Travel (0.72vmax) stays inside
+     --tunnel-len; see tunnelTravel in HomeExperience.jsx. */
+  --tunnel-w: 165vmax;
+  --tunnel-h: 104vmax;
+  --tunnel-len: 166vmax;
+
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  perspective: 1100px;
+  perspective: 900px;
   perspective-origin: 50% 50%;
   background: var(--home-bg);
 }
@@ -231,7 +240,8 @@
 }
 
 .tunnelRig,
-.tunnel {
+.tunnel,
+.tunnelSegment {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
@@ -242,72 +252,125 @@
   z-index: 1;
 }
 
-.plane {
-  --depth-scale: 1;
+.tunnel {
+  transform-origin: 50% 50%;
+}
+
+/* Four planes boxed around the viewport axis and facing inward. Their local
+   type is laid out along the depths so it converges on the vanishing point. */
+.wall {
   position: absolute;
-  display: block;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   font-family: var(--home-display);
-  font-size: clamp(46px, 5.8vw, 96px);
   font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.075em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transform: translate(-50%, -50%)
-    translateZ(calc(var(--z) * var(--depth-scale))) rotate(var(--rot));
-  pointer-events: none;
-  user-select: none;
-}
-
-.plane[data-tone="violet"] {
-  color: var(--home-violet);
-}
-
-.plane[data-tone="outlineViolet"] {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(107, 92, 231, 0.82);
-}
-
-.plane[data-tone="outlineWhite"] {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(237, 237, 237, 0.32);
-}
-
-.edgeWords {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.edgeWord {
-  position: absolute;
-  display: block;
-  font-family: var(--home-display);
-  font-size: clamp(64px, 8vw, 124px);
-  font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.84;
   letter-spacing: -0.06em;
   text-transform: uppercase;
   white-space: nowrap;
+  pointer-events: none;
   user-select: none;
 }
 
-.edgeLeft {
-  left: 14px;
-  top: 31%;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(237, 237, 237, 0.14);
+.wallLeft,
+.wallRight {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  width: var(--tunnel-len);
+  height: var(--tunnel-h);
+  padding-inline: calc(var(--tunnel-len) * 0.024);
+  font-size: calc(var(--tunnel-len) * 0.055);
 }
 
-.edgeRight {
-  right: 14px;
-  top: 18%;
-  writing-mode: vertical-rl;
+.wallLeft {
+  transform: translate(-50%, -50%)
+    translate3d(calc(var(--tunnel-w) * -0.5), 0, calc(var(--tunnel-len) * -0.5))
+    rotateY(90deg);
+}
+
+.wallRight {
+  transform: translate(-50%, -50%)
+    translate3d(calc(var(--tunnel-w) * 0.5), 0, calc(var(--tunnel-len) * -0.5))
+    rotateY(-90deg);
+}
+
+.wallTop,
+.wallBottom {
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  align-items: center;
+  width: var(--tunnel-w);
+  height: var(--tunnel-len);
+  padding-inline: calc(var(--tunnel-w) * 0.03);
+  font-size: calc(var(--tunnel-len) * 0.052);
+  opacity: 0.78;
+}
+
+.wallTop {
+  transform: translate(-50%, -50%)
+    translate3d(0, calc(var(--tunnel-h) * -0.5), calc(var(--tunnel-len) * -0.5))
+    rotateX(-90deg);
+}
+
+.wallBottom {
+  transform: translate(-50%, -50%)
+    translate3d(0, calc(var(--tunnel-h) * 0.5), calc(var(--tunnel-len) * -0.5))
+    rotateX(90deg);
+}
+
+.tunnelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.wallTop .tunnelRow,
+.wallBottom .tunnelRow {
+  justify-content: center;
+  gap: 0.24em;
+}
+
+.tunnelWord {
+  display: block;
+}
+
+.tunnelWord[data-tone="yellow"] {
+  color: var(--home-yellow);
+}
+
+.tunnelWord[data-tone="red"] {
+  color: var(--home-red);
+}
+
+.tunnelWord[data-tone="white"] {
+  color: rgba(237, 237, 237, 0.86);
+}
+
+.tunnelWord[data-tone="outline"] {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(107, 92, 231, 0.42);
+  -webkit-text-stroke: 2px rgba(237, 237, 237, 0.42);
+}
+
+.tunnelWord[data-tone="outlineYellow"] {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(227, 181, 5, 0.74);
+}
+
+.tunnelWord[data-tone="outlineRed"] {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(232, 64, 44, 0.74);
+}
+
+.heroShade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(3, 3, 3, 0.3);
+  pointer-events: none;
 }
 
 .heroCopy {
@@ -347,7 +410,7 @@
 }
 
 .kickerMark {
-  color: var(--home-violet);
+  color: var(--home-red);
 }
 
 .heroTitle {
@@ -435,9 +498,9 @@
 }
 
 .btnPrimary {
-  background: var(--home-violet);
-  border-color: var(--home-violet);
-  color: var(--home-white);
+  background: var(--home-yellow);
+  border-color: var(--home-yellow);
+  color: var(--home-bg);
 }
 
 .btnPrimary:hover {
@@ -453,8 +516,8 @@
 }
 
 .btnGhost:hover {
-  background: rgba(107, 92, 231, 0.16);
-  border-color: var(--home-violet);
+  background: rgba(227, 181, 5, 0.14);
+  border-color: var(--home-yellow);
   color: var(--home-white);
 }
 
@@ -474,7 +537,7 @@
 }
 
 .heroScroll span {
-  color: var(--home-violet);
+  color: var(--home-red);
 }
 
 .heroFinale {
@@ -506,7 +569,7 @@
 }
 
 .finaleMeta span {
-  color: var(--home-violet);
+  color: var(--home-yellow);
 }
 
 .finaleTitle {
@@ -526,8 +589,8 @@
   margin: -0.04em -0.06em -0.12em;
 }
 
-.finaleLineViolet {
-  color: var(--home-violet);
+.finaleLineAccent {
+  color: var(--home-red);
   padding-right: 0.1em;
   margin-right: -0.1em;
 }
@@ -543,7 +606,7 @@
 
 .finaleCue span {
   margin-left: 8px;
-  color: var(--home-violet);
+  color: var(--home-yellow);
 }
 
 .heroVeil {
@@ -746,36 +809,80 @@
 
 .reelMedia {
   position: relative;
-  aspect-ratio: 16 / 8.6;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   border: 1px solid var(--home-line);
-  background: var(--home-surface);
+  background: #060606;
 }
 
+/* Product shots are wider than the card; contain keeps every label and the
+   supplied dashboard's green palette intact instead of cropping it. */
 .reelMedia img {
-  object-fit: cover;
-  object-position: top center;
-  filter: grayscale(1) contrast(1.14) brightness(0.8);
-  transition: filter 320ms var(--home-ease);
+  object-fit: contain;
+  object-position: center;
 }
 
-.reelTint {
+.reelMediaMark {
+  background: #070707;
+}
+
+.reelMark {
   position: absolute;
   inset: 0;
-  background: var(--home-violet);
-  mix-blend-mode: color;
-  opacity: 0.72;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 26px);
+  padding: 28px;
+  background-color: #070707;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.reelMark::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid var(--home-line);
   pointer-events: none;
 }
 
-.reelItem:nth-child(even) .reelMedia img {
-  filter: grayscale(1) contrast(1.2) brightness(0.68);
+.reelMarkKicker,
+.reelMarkFoot {
+  position: relative;
+  font-family: var(--home-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.reelMarkKicker {
+  color: var(--home-dim);
+}
+
+.reelMarkFoot {
+  color: rgba(237, 237, 237, 0.72);
+}
+
+.reelBrand {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 10px 13px;
+  background: rgba(3, 3, 3, 0.9);
+  border: 1px solid var(--home-line-strong);
 }
 
 .reelIndex {
   position: absolute;
   left: 12px;
   top: 12px;
+  z-index: 3;
   padding: 4px 7px;
   background: var(--home-bg);
   border: 1px solid var(--home-line);
@@ -885,7 +992,7 @@
 }
 
 .projectNo {
-  color: var(--home-violet);
+  color: var(--home-red);
 }
 
 .projectTitle {
@@ -1001,8 +1108,8 @@
 }
 
 .textLink:hover {
-  color: var(--home-violet);
-  border-color: var(--home-violet);
+  color: var(--home-yellow);
+  border-color: var(--home-yellow);
 }
 
 /* Project previews */
@@ -1048,147 +1155,178 @@
 }
 
 .previewRetail {
-  aspect-ratio: 1.06;
+  aspect-ratio: 1.82;
 }
 
-.retailWord {
+.retailWindow {
   position: absolute;
-  top: 3%;
-  right: -0.08em;
-  z-index: 0;
-  font-family: var(--home-display);
-  font-size: clamp(78px, 11vw, 168px);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.08em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(107, 92, 231, 0.6);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #0b0b0b;
+}
+
+.retailBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex: none;
+  /* The scroll-drift wrapper crops ~4% off each side; keep the bar text
+     inside that safe area. */
+  padding: 10px clamp(18px, 3.2vw, 40px);
+  background: var(--home-bg);
+  border-bottom: 1px solid var(--home-line);
+  color: var(--home-dim);
+  font-family: var(--home-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.retailBarMeta {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.retailReceipt {
-  position: absolute;
-  top: 10%;
-  left: 7%;
-  z-index: 1;
+.retailShot {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #0b0b0b;
+}
+
+.retailShot img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Brand lockups shared by the identity reel and project previews */
+.retailLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--home-white);
+  font-family: var(--home-body);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.retailMark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  background: var(--home-yellow);
+  color: var(--home-bg);
+  border-radius: 2px;
+}
+
+.retailMark svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.retailLockupText {
   display: flex;
   flex-direction: column;
-  width: 46%;
-  padding: clamp(14px, 2vw, 22px);
-  background: var(--home-violet);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transform: rotate(-1.6deg);
+  gap: 2px;
+  line-height: 1;
 }
 
-.retailReceipt .previewKicker {
-  color: rgba(255, 255, 255, 0.74);
-}
-
-.retailHeadline {
-  margin-top: 12px;
+.retailWordmark {
   font-family: var(--home-display);
-  font-size: clamp(30px, 3.6vw, 58px);
+  font-size: 19px;
   font-weight: 800;
-  line-height: 0.86;
-  letter-spacing: -0.055em;
+  line-height: 1;
+  letter-spacing: -0.045em;
   color: var(--home-white);
 }
 
-.tenderList {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 12px;
-  margin-top: 16px;
-}
-
-.tenderList li {
-  padding-block: 5px;
-  border-top: 1px solid rgba(255, 255, 255, 0.32);
+.retailSub {
   font-family: var(--home-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-size: 8px;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--home-dim);
 }
 
-.retailRows {
-  margin-top: 14px;
-}
-
-.retailRows > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding-block: 7px;
-  border-top: 1px solid rgba(255, 255, 255, 0.32);
-}
-
-.retailRows span {
-  font-size: 12px;
-  line-height: 1.2;
-  color: var(--home-white);
-}
-
-.retailRows em {
-  font-family: var(--home-mono);
-  font-size: 9px;
-  font-style: normal;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-  text-align: right;
-}
-
-.retailReceipt .previewFoot {
-  margin-top: 14px;
-  color: rgba(255, 255, 255, 0.76);
-}
-
-.retailLedger {
-  position: absolute;
-  right: 6%;
-  bottom: 8%;
-  z-index: 2;
-  width: 38%;
-  padding: clamp(12px, 1.6vw, 18px);
-  background: var(--home-bg);
-  border: 1px solid var(--home-line-strong);
-  transform: rotate(1.4deg);
-}
-
-.retailLedger .previewKicker {
-  margin-bottom: 10px;
-}
-
-.ledgerRow {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
+.retailLockupCompact {
   gap: 8px;
-  padding-block: 7px;
-  border-top: 1px solid var(--home-line);
-  font-size: 12px;
-  line-height: 1.2;
-  color: var(--home-text);
 }
 
-.ledgerRow i {
+.retailLockupCompact .retailMark {
+  width: 24px;
+  height: 24px;
+}
+
+.retailLockupCompact .retailMark svg {
+  width: 14px;
+  height: 14px;
+}
+
+.retailLockupCompact .retailWordmark {
+  font-size: 15px;
+}
+
+.careerLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--home-white);
+}
+
+.careerLensMark {
   display: block;
-  height: 1px;
-  background: var(--home-line-strong);
+  width: 28px;
+  height: 28px;
+  flex: none;
+  color: var(--home-yellow);
+  overflow: visible;
 }
 
-.ledgerRow em {
-  font-family: var(--home-mono);
-  font-size: 9.5px;
-  font-style: normal;
-  letter-spacing: 0.08em;
-  color: var(--home-violet);
+.careerLensRing {
+  stroke: var(--home-white);
+  opacity: 0.92;
 }
 
-.retailLedger .previewFoot {
-  margin-top: 10px;
+.careerLensAxis {
+  stroke: var(--home-yellow);
+}
+
+.careerLensDot {
+  fill: var(--home-red);
+}
+
+.careerWordmark {
+  font-family: var(--home-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  text-transform: none;
+  color: var(--home-white);
+}
+
+.careerWordmark span {
+  color: var(--home-yellow);
+}
+
+.careerLockupLg {
+  gap: clamp(14px, 1.7vw, 24px);
+}
+
+.careerLockupLg .careerLensMark {
+  width: clamp(48px, 6vw, 88px);
+  height: auto;
+}
+
+.careerLockupLg .careerWordmark {
+  font-size: clamp(34px, 4.4vw, 66px);
+  letter-spacing: -0.06em;
 }
 
 .previewCareer {
@@ -1235,6 +1373,24 @@
   text-transform: uppercase;
 }
 
+.previewBarBrand {
+  align-items: center;
+  padding-block: 7px;
+}
+
+.previewBarBrand .careerLockup {
+  gap: 8px;
+}
+
+.previewBarBrand .careerLensMark {
+  width: 22px;
+  height: 22px;
+}
+
+.previewBarBrand .careerWordmark {
+  font-size: 17px;
+}
+
 .careerBody {
   padding: clamp(12px, 1.8vw, 20px);
 }
@@ -1268,7 +1424,7 @@
 .weightRow b {
   display: block;
   height: 100%;
-  background: var(--home-violet);
+  background: var(--home-yellow);
 }
 
 .weightRow em {
@@ -1327,13 +1483,13 @@
   z-index: 3;
   width: 42%;
   padding: clamp(12px, 1.6vw, 18px);
-  background: var(--home-violet);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--home-yellow);
+  border: 1px solid rgba(3, 3, 3, 0.28);
   transform: rotate(2deg);
 }
 
 .careerCard .previewKicker {
-  color: rgba(255, 255, 255, 0.76);
+  color: rgba(3, 3, 3, 0.66);
 }
 
 .careerCardTitle {
@@ -1343,14 +1499,14 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.045em;
-  color: var(--home-white);
+  color: var(--home-bg);
 }
 
 .careerCardText {
   margin-top: 8px;
   font-size: 12px;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(3, 3, 3, 0.82);
 }
 
 .previewHrc {
@@ -1391,8 +1547,8 @@
   flex-direction: column;
   gap: 3px;
   padding: 10px 14px;
-  background: var(--home-violet);
-  color: var(--home-white);
+  background: var(--home-yellow);
+  color: var(--home-bg);
   font-family: var(--home-mono);
   font-size: 9.5px;
   letter-spacing: 0.1em;
@@ -1557,9 +1713,9 @@
 }
 
 .resetBtn:hover {
-  background: var(--home-violet);
-  border-color: var(--home-violet);
-  color: var(--home-white);
+  background: var(--home-yellow);
+  border-color: var(--home-yellow);
+  color: var(--home-bg);
 }
 
 .canvasWrap {
@@ -1622,19 +1778,19 @@
 }
 
 .fallbackGrid span[data-level="1"] {
-  background: rgba(107, 92, 231, 0.36);
+  background: rgba(227, 181, 5, 0.32);
 }
 
 .fallbackGrid span[data-level="2"] {
-  background: rgba(107, 92, 231, 0.64);
+  background: rgba(227, 181, 5, 0.62);
 }
 
 .fallbackGrid span[data-level="3"] {
-  background: var(--home-violet);
+  background: var(--home-yellow);
 }
 
 .fallbackGrid span[data-level="4"] {
-  background: var(--home-text);
+  background: var(--home-red);
 }
 
 .fallbackNote {
@@ -1716,7 +1872,7 @@
 }
 
 .repoRow:hover .repoName {
-  color: var(--home-violet);
+  color: var(--home-yellow);
 }
 
 .repoLang {
@@ -1738,7 +1894,7 @@
 .repoArrow {
   font-family: var(--home-mono);
   font-size: 13px;
-  color: var(--home-violet);
+  color: var(--home-yellow);
   text-align: right;
 }
 
@@ -1766,8 +1922,8 @@
   padding-right: 0.04em;
 }
 
-.contactLineViolet {
-  color: var(--home-violet);
+.contactLineAccent {
+  color: var(--home-yellow);
 }
 
 .contactRow {
@@ -1791,7 +1947,7 @@
   display: inline-block;
   margin-top: 18px;
   padding-bottom: 4px;
-  border-bottom: 2px solid var(--home-violet);
+  border-bottom: 2px solid var(--home-yellow);
   font-family: var(--home-display);
   font-size: clamp(20px, 2.8vw, 38px);
   font-weight: 600;
@@ -1803,7 +1959,7 @@
 }
 
 .mailLink:hover {
-  color: var(--home-violet);
+  color: var(--home-yellow);
 }
 
 .contactActions {
@@ -1859,7 +2015,7 @@
 }
 
 .footerNav a:hover {
-  color: var(--home-violet);
+  color: var(--home-yellow);
 }
 
 .footerBottom {
@@ -1882,7 +2038,7 @@
 }
 
 .footerBottom a:hover {
-  color: var(--home-violet);
+  color: var(--home-yellow);
 }
 
 /* ---------------- Responsive ---------------- */
@@ -1906,20 +2062,32 @@
 
 @media (max-width: 899px) {
   .heroStage {
-    perspective: 1600px;
+    --tunnel-w: 158vw;
+    --tunnel-h: 132vh;
+    --tunnel-len: 1500px;
+    perspective: 720px;
   }
 
-  .plane {
-    font-size: clamp(30px, 9.5vw, 56px);
-    -webkit-text-stroke-width: 1px;
+  /* No opacity on the rig itself: any group opacity flattens its 3D context
+     and the walls drop out of the perspective. Dim the far walls instead. */
+  .wallLeft,
+  .wallRight {
+    padding-inline: 20px;
+    font-size: calc(var(--tunnel-len) * 0.052);
+    opacity: 0.82;
   }
 
-  .plane:nth-child(n + 7) {
-    display: none;
+  .wallTop,
+  .wallBottom {
+    padding-inline: 24px;
+    font-size: calc(var(--tunnel-len) * 0.044);
+    opacity: 0.82;
   }
 
-  .edgeWord {
-    display: none;
+  .tunnelWord[data-tone="outline"],
+  .tunnelWord[data-tone="outlineYellow"],
+  .tunnelWord[data-tone="outlineRed"] {
+    -webkit-text-stroke-width: 1.5px;
   }
 
   .heroCopy {
@@ -2117,21 +2285,27 @@
   }
 
   .previewRetail {
-    aspect-ratio: 0.96;
+    aspect-ratio: 1.52;
   }
 
-  .retailReceipt {
-    top: 8%;
-    left: 6%;
-    width: 62%;
+  .retailBar {
+    padding: 8px 12px;
   }
 
-  .retailWord {
-    font-size: 74px;
+  .reelBrand {
+    left: 10px;
+    bottom: 10px;
+    padding: 8px 10px;
   }
 
-  .retailLedger {
-    display: none;
+  .reelMark::before {
+    inset: 10px;
+  }
+
+  .reelMarkKicker,
+  .reelMarkFoot {
+    font-size: 8.5px;
+    letter-spacing: 0.12em;
   }
 
   .previewCareer {
@@ -2272,5 +2446,11 @@
   .home *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* No scroll-driven track without motion: let the reel scroll natively. */
+  .reelViewport {
+    overflow-x: auto;
+    padding-bottom: 8px;
   }
 }

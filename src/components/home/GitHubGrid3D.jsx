@@ -44,9 +44,10 @@ function Bars({ cells, max, weeks, rotationRef }) {
   const color = useMemo(() => new THREE.Color(), []);
   const palette = useMemo(
     () => ({
-      empty: new THREE.Color("#6B5CE7").multiplyScalar(0.14),
-      low: new THREE.Color("#6B5CE7").multiplyScalar(0.55),
-      violet: new THREE.Color("#6B5CE7"),
+      empty: new THREE.Color("#E3B505").multiplyScalar(0.12),
+      low: new THREE.Color("#E3B505").multiplyScalar(0.5),
+      signal: new THREE.Color("#E3B505"),
+      hot: new THREE.Color("#E8402C"),
       white: new THREE.Color("#EDEDED"),
     }),
     [],
@@ -79,9 +80,9 @@ function Bars({ cells, max, weeks, rotationRef }) {
       } else if (cell.count === 0) {
         color.copy(palette.empty);
       } else if (ratio < 0.55) {
-        color.copy(palette.low).lerp(palette.violet, ratio / 0.55);
+        color.copy(palette.low).lerp(palette.signal, ratio / 0.55);
       } else {
-        color.copy(palette.violet).lerp(palette.white, ((ratio - 0.55) / 0.45) * 0.8);
+        color.copy(palette.signal).lerp(palette.hot, ((ratio - 0.55) / 0.45) * 0.9);
       }
       mesh.setColorAt(index, color);
     });
@@ -125,10 +126,10 @@ function Scene({ cells, max, weeks, rotationRef, invalidateRef }) {
   return (
     <>
       <CameraSetup />
-      <ambientLight intensity={0.75} />
-      <hemisphereLight args={["#FFFFFF", "#6B5CE7", 1.15]} />
+      <ambientLight intensity={0.72} />
+      <hemisphereLight args={["#FFFFFF", "#E8402C", 0.95]} />
       <directionalLight position={[6, 14, 9]} intensity={2.1} color="#FFFFFF" />
-      <directionalLight position={[-10, 8, -8]} intensity={1.1} color="#6B5CE7" />
+      <directionalLight position={[-10, 8, -8]} intensity={1.2} color="#E3B505" />
       <Bars cells={cells} max={max} weeks={weeks} rotationRef={rotationRef} />
     </>
   );
