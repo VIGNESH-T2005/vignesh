@@ -8,7 +8,6 @@
   align-items: center;
   min-height: calc(100svh - 72px);
   padding: clamp(36px, 6vh, 64px) 0 clamp(32px, 4vh, 48px);
-  border-bottom: 1px solid var(--line);
   overflow: clip;
 }
 
@@ -27,7 +26,6 @@
   justify-content: flex-end;
   width: min(46vw, 700px);
   height: clamp(260px, 42vh, 380px);
-  border-bottom: 1px solid var(--line);
   overflow: clip;
   opacity: 0.72;
   animation: logIn 1200ms var(--ease) both;
@@ -96,7 +94,6 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
 }
 
 .name {
@@ -175,25 +172,16 @@
   gap: 32px;
   margin-top: clamp(36px, 6vh, 64px);
   padding-top: 16px;
-  border-top: 1px solid var(--line);
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
+  gap: 18px 24px;
 }
 
 .fact {
   min-width: 116px;
-  margin-right: 20px;
-  padding-right: 20px;
-  border-right: 1px solid var(--line);
-}
-
-.fact:last-child {
-  margin-right: 0;
-  padding-right: 0;
-  border-right: 0;
 }
 
 .fact dt {
@@ -235,12 +223,7 @@
 .chapter {
   position: relative;
   padding: clamp(64px, 8.5vw, 120px) 0;
-  border-top: 1px solid var(--line);
   overflow: clip;
-}
-
-.hero + .chapter {
-  border-top: 0;
 }
 
 .chapterAlt {
@@ -262,17 +245,6 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-}
-
-.chapterHead::after {
-  content: "";
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 56px;
-  height: 1px;
-  background: var(--signal);
 }
 
 .chapterId {
@@ -336,8 +308,7 @@
 .chapterSide {
   grid-column: 10 / -1;
   margin-top: clamp(30px, 3.2vw, 44px);
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
+  padding-top: 0;
   color: color-mix(in srgb, var(--concrete) 40%, transparent);
   font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
   font-size: 9.5px;
@@ -351,11 +322,10 @@
 .workList {
   grid-column: 1 / -1;
   margin-top: clamp(32px, 4vw, 52px);
-  border-top: 1px solid var(--line);
 }
 
 .workRow {
-  border-bottom: 1px solid var(--line);
+  padding: 0;
 }
 
 .workLink {
@@ -439,7 +409,6 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
 }
 
 .statsStage {
@@ -494,23 +463,6 @@
   width: clamp(250px, 26vw, 390px);
   min-height: clamp(280px, 30vw, 400px);
   padding: 20px clamp(20px, 3vw, 44px) 22px 0;
-}
-
-.stat::before {
-  content: "";
-  display: block;
-  flex: none;
-  width: 22px;
-  height: 2px;
-  background: color-mix(in srgb, var(--concrete) 38%, transparent);
-}
-
-.stat[data-tone="signal"]::before {
-  background: var(--signal);
-}
-
-.stat[data-tone="oxide"]::before {
-  background: var(--oxide);
 }
 
 .statValue {
@@ -584,7 +536,6 @@
   justify-content: space-between;
   gap: 20px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
 }
 
 .gridReadout {
@@ -611,7 +562,6 @@
 .gridViewport {
   overflow-x: auto;
   overflow-y: hidden;
-  border-bottom: 1px solid var(--line);
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   cursor: grab;
@@ -774,8 +724,6 @@
   gap: 24px;
   margin-top: clamp(32px, 4vw, 52px);
   padding: 16px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .proofValue {
@@ -823,7 +771,6 @@
   justify-content: space-between;
   gap: 16px;
   padding-bottom: 16px;
-  border-bottom: 1px solid color-mix(in srgb, var(--shaft) 22%, transparent);
 }
 
 .endLabel {
@@ -920,6 +867,106 @@
   text-decoration-color: var(--shaft);
 }
 
+/* ---------------- Scroll motion ---------------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .chapterTitle {
+      animation: chapterCut linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+
+    .chapterSide {
+      animation: sideDrift linear both;
+      animation-timeline: view();
+      animation-range: cover 20% cover 65%;
+    }
+
+    .end {
+      animation: endRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 720px) {
+    .heroLog {
+      animation: logIn 1200ms var(--ease) both, logScroll linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0 90vh;
+    }
+
+    .nameClip {
+      animation: nameIn 900ms var(--ease) both, nameScroll linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0 80vh;
+    }
+  }
+}
+
+@keyframes logScroll {
+  from {
+    translate: 0 0;
+    opacity: 0.72;
+  }
+  to {
+    translate: 0 22vh;
+    opacity: 0.32;
+  }
+}
+
+@keyframes nameScroll {
+  from {
+    translate: 0 0;
+    opacity: 1;
+  }
+  to {
+    translate: 0 -8vh;
+    opacity: 0.55;
+  }
+}
+
+@keyframes chapterCut {
+  from {
+    clip-path: inset(0 100% -18% 0);
+    translate: -1.2rem 0;
+  }
+  to {
+    clip-path: inset(0 0 -18% 0);
+    translate: 0 0;
+  }
+}
+
+@keyframes sideDrift {
+  from {
+    translate: 0 22px;
+  }
+  to {
+    translate: 0 -22px;
+  }
+}
+
+@keyframes endRise {
+  from {
+    clip-path: inset(10% 0 0 0);
+    translate: 0 28px;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroLogTrack,
+  .nameClip {
+    animation: none;
+  }
+}
+
 /* ---------------- Mobile ---------------- */
 
 @media (max-width: 1023px) {
@@ -977,12 +1024,6 @@
 
   .facts {
     gap: 14px 24px;
-  }
-
-  .fact {
-    margin-right: 0;
-    padding-right: 0;
-    border-right: 0;
   }
 
   .availability {

@@ -151,8 +151,8 @@ export default function HomePage() {
 
         <div className={`shell ${s.heroInner}`}>
           <div className={s.heroMeta}>
-            <p className="label text-concrete/55">Portfolio / 2026</p>
-            <p className="label text-concrete/45">Section A–A</p>
+            <p className="label text-concrete/55">Portfolio</p>
+            <p className="label text-concrete/45">Full-stack developer</p>
           </div>
 
           <h1 id="home-name" className={s.name}>
