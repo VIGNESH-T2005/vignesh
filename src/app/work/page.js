@@ -95,7 +95,7 @@ export default function WorkPage() {
 
       <section id="case-studies" className={`shell ${s.caseSection}`}>
         <div className="section-label">
-          <span>01 / Case studies</span>
+          <span>Case studies</span>
           <span>{FULL_PROJECTS.length} full builds</span>
         </div>
 
@@ -128,7 +128,7 @@ export default function WorkPage() {
         <div className={s.compactGrid}>
           <div className={s.compactAside}>
             <div className="section-label">
-              <span>02 / Compact</span>
+              <span>Compact</span>
               <span>{COMPACT_PROJECTS.length} builds</span>
             </div>
             <h2 className={s.compactHeading}>
@@ -152,7 +152,7 @@ export default function WorkPage() {
       {autoRepos.length > 0 ? (
         <section className={`shell ${s.autoSection}`}>
           <div className="section-label">
-            <span>03 / Repository ledger</span>
+            <span>Repository ledger</span>
             <span>{autoRepos.length} recent</span>
           </div>
           <p className={s.autoIntro}>
