@@ -1,0 +1,48 @@
+.wrap {
+  padding-block: clamp(28px, 4vw, 48px) clamp(64px, 8vw, 120px);
+}
+
+.code {
+  margin-top: clamp(24px, 4vw, 56px);
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.title {
+  margin-top: 16px;
+  max-width: 12ch;
+}
+
+.lede {
+  margin-top: 24px;
+  max-width: 42ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}

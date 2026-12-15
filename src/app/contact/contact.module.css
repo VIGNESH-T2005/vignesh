@@ -1,56 +1,48 @@
-.hero {
-  padding-top: 28px;
-}
-
-.topline {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-bottom: 16px;
-}
-
 .heroGrid {
-  padding-top: 40px;
+  padding-top: clamp(28px, 4vw, 52px);
 }
 
 .lead {
-  max-width: 54ch;
+  max-width: 48ch;
   margin-top: 24px;
-  font-size: clamp(17px, 1.4vw, 20px);
-  line-height: 1.55;
-  letter-spacing: -0.005em;
-  color: color-mix(in srgb, var(--concrete) 62%, transparent);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
 }
 
 .facts {
   display: grid;
-  gap: 14px;
+  gap: 0;
+  border-top: 1px solid var(--line);
 }
 
 .fact {
-  padding: 0;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .factLabel {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 8.5px;
-  line-height: 13px;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 18px;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: color-mix(in srgb, var(--concrete) 34%, transparent);
+  letter-spacing: 0.12em;
+  color: var(--dim);
 }
 
 .factValue {
-  margin-top: 3px;
-  font-size: 13.5px;
-  line-height: 20px;
-  color: color-mix(in srgb, var(--concrete) 72%, transparent);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--concrete);
 }
 
 .status {
   display: flex;
   align-items: flex-start;
-  gap: 7px;
+  gap: 8px;
 }
 
 .dot {
@@ -62,41 +54,53 @@
   background: var(--signal);
 }
 
+.sectionTitle {
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
 .channels {
   margin-top: 24px;
+  border-top: 1px solid var(--line-strong);
 }
 
 .channel {
   display: grid;
-  grid-template-columns: 82px minmax(0, 1fr) 14px;
+  grid-template-columns: 82px minmax(0, 1fr) 16px;
   align-items: baseline;
   gap: 0 12px;
-  padding: 13px 0;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .channelLabel {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
   line-height: 14px;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: color-mix(in srgb, var(--concrete) 36%, transparent);
+  color: var(--dim);
 }
 
 .channelValue {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 14px;
-  line-height: 20px;
-  color: color-mix(in srgb, var(--concrete) 80%, transparent);
-  transition: color var(--dur-ui) var(--ease);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--concrete);
+  transition: color 180ms var(--ease);
 }
 
 .channelArrow {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 10px;
-  color: color-mix(in srgb, var(--concrete) 36%, transparent);
-  transition: color var(--dur-ui) var(--ease);
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  color: var(--dim);
+  transition: color 180ms var(--ease);
 }
 
 .channel:hover .channelValue,
@@ -109,83 +113,57 @@
 .channelNote {
   max-width: 40ch;
   margin-top: 20px;
-  font-size: 12.5px;
-  line-height: 20px;
-  color: color-mix(in srgb, var(--concrete) 40%, transparent);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--dim);
 }
 
 .channelNote a {
+  color: var(--concrete);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   text-decoration-color: var(--line-strong);
-  transition: color var(--dur-ui) var(--ease);
+  transition: color 180ms var(--ease);
 }
 
 .channelNote a:hover {
   color: var(--signal);
 }
 
+.briefWrap {
+  padding-block: clamp(8px, 2vw, 24px) clamp(56px, 7vw, 104px);
+}
+
 .briefRow {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  padding-top: 20px;
+  gap: 20px;
+  padding: clamp(24px, 3.5vw, 40px);
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 
 .briefText {
-  max-width: 44ch;
-  font-size: 14px;
-  line-height: 22px;
-  color: color-mix(in srgb, var(--concrete) 52%, transparent);
-}
-
-.briefLink {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 10px;
-  line-height: 15px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--signal);
-  white-space: nowrap;
-}
-
-.briefLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  max-width: 36ch;
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  font-size: clamp(22px, 2.6vw, 36px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: var(--white);
 }
 
 @media (min-width: 720px) {
-  .hero {
-    padding-top: 40px;
-  }
-
-  .topline {
+  .briefRow {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 32px;
   }
 
-  .heroGrid {
-    padding-top: 64px;
-  }
-
-  .briefRow {
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .channel {
-    grid-template-columns: 82px minmax(0, 1fr) 14px;
-  }
-
-  .channelValue {
-    font-size: 15px;
+  .briefRow :global(.btn) {
+    flex: none;
   }
 }

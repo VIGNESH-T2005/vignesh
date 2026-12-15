@@ -64,18 +64,16 @@ export default async function NotePage({ params }) {
 
   return (
     <div>
-      <header className={s.hero}>
+      <header className="page-hero">
         <div className="shell">
-          <div className={s.topline}>
-            <Link href="/notes" className="label text-concrete/55 transition-colors hover:text-signal">
-              ← Notes
+          <div className={s.topbar}>
+            <Link href="/notes" className={s.backLink}>
+              ← All notes
             </Link>
-            <p className="label text-concrete/35">
-              Engineering note
-            </p>
+            <p>Engineering note</p>
           </div>
 
-          <div className={`${s.heroGrid} grid12`}>
+          <div className="grid12 pt-8 md:pt-12">
             <div className="col-span-12 lg:col-span-9">
               <p className={s.kicker}>{post.tags.join(" / ")}</p>
               <h1 className={s.title}>{post.title}</h1>
@@ -142,10 +140,6 @@ export default async function NotePage({ params }) {
             {post.body.map((block, i) => (
               <Block key={`${block.t}-${i}`} block={block} />
             ))}
-            <p className={s.source}>
-              Every statement describes code in the public repository. Dates are commit dates, not
-              publish dates.
-            </p>
           </div>
         </div>
       </article>

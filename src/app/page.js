@@ -1,28 +1,8 @@
-import { IBM_Plex_Mono, Inter, Sora } from "next/font/google";
 import HomeExperience from "@/components/home/HomeExperience";
 import { PROJECTS, getProject } from "@/data/projects";
 import { ALL_REPOS, DAILY, GITHUB_AS_OF, TOTALS, gh } from "@/data/repos";
 import { ABOUT, SITE } from "@/data/site";
 import { fmtDate } from "@/lib/cache";
-
-const sora = Sora({
-  subsets: ["latin"],
-  variable: "--font-sora",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex",
-  display: "swap",
-});
 
 export const metadata = {
   title: { absolute: "Vignesh T — Full Stack Developer" },
@@ -164,13 +144,11 @@ const github = {
 
 export default function HomePage() {
   return (
-    <div className={`${sora.variable} ${inter.variable} ${plexMono.variable}`}>
-      <HomeExperience
-        featured={buildFeatured()}
-        identityImages={buildIdentityImages()}
-        identityNotes={[ABOUT.paragraphs[1], ABOUT.paragraphs[2]]}
-        github={github}
-      />
-    </div>
+    <HomeExperience
+      featured={buildFeatured()}
+      identityImages={buildIdentityImages()}
+      identityNotes={[ABOUT.paragraphs[1], ABOUT.paragraphs[2]]}
+      github={github}
+    />
   );
 }

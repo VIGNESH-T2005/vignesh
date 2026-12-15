@@ -1,25 +1,31 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   The Descent. Four colours, two typefaces, one grid.
-   Shaft and concrete carry the page, signal marks action, and oxide is the
-   small fourth accent.
-   Legacy colour names at the end of @theme are temporary: they keep the
-   old pages legible until those routes are redirected and deleted.
+   One system across the site: black canvas, surface #0a0a0a, signal
+   yellow, red counterpoint. Sora for display, Inter for body, IBM Plex
+   Mono for labels and measurements.
 ------------------------------------------------------------------- */
 :root {
-  --shaft: #101211;
-  --concrete: #d6d0c2;
+  --shaft: #030303;
+  --concrete: #ededed;
   --signal: #e3b505;
-  --oxide: #c4513a;
+  --oxide: #e8402c;
 
-  --line: color-mix(in srgb, var(--concrete) 16%, transparent);
-  --line-strong: color-mix(in srgb, var(--concrete) 32%, transparent);
+  --surface: #0a0a0a;
+  --white: #ffffff;
+  --muted: rgba(237, 237, 237, 0.64);
+  --dim: rgba(237, 237, 237, 0.4);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --pad: clamp(20px, 4.45vw, 64px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-ui: 180ms;
   --dur-section: 320ms;
   --dur-major: 600ms;
+
+  --font-archivo: var(--font-sora), "Arial Black", Arial, sans-serif;
+  --font-azeret: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
 
   color-scheme: dark;
 }
@@ -30,24 +36,23 @@
   --color-signal: var(--signal);
   --color-oxide: var(--oxide);
 
-  --font-sans: var(--font-archivo), Arial, sans-serif;
-  --font-display: var(--font-archivo), Arial, sans-serif;
-  --font-mono: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-display: var(--font-sora), "Arial Black", Arial, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
 
-  /* Temporary legacy names. Delete with the old pages. */
   --color-bg: var(--shaft);
-  --color-surface: color-mix(in srgb, var(--concrete) 4%, var(--shaft));
-  --color-surface-2: color-mix(in srgb, var(--concrete) 6%, var(--shaft));
+  --color-surface: var(--surface);
+  --color-surface-2: #111111;
   --color-line: var(--line);
   --color-line-2: var(--line-strong);
   --color-fg: var(--concrete);
-  --color-muted: color-mix(in srgb, var(--concrete) 60%, var(--shaft));
+  --color-muted: var(--muted);
   --color-accent: var(--signal);
   --color-accent-2: var(--signal);
   --color-accent-ink: var(--shaft);
   --color-teal: var(--concrete);
-  --color-coral: var(--concrete);
-  --font-serif: var(--font-archivo), Arial, sans-serif;
+  --color-coral: var(--oxide);
+  --font-serif: var(--font-sora), Arial, sans-serif;
 }
 
 * {
@@ -57,7 +62,7 @@
 html {
   background: var(--shaft);
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 92px;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
 }
@@ -66,13 +71,18 @@ body {
   margin: 0;
   background: var(--shaft);
   color: var(--concrete);
-  font-family: var(--font-archivo), Arial, sans-serif;
-  font-size: 17px;
-  line-height: 28px;
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  color: var(--white);
 }
 
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd {
@@ -103,11 +113,15 @@ button, input, textarea, select {
 :focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 :focus:not(:focus-visible) {
   outline: none;
+}
+
+code, pre {
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
 }
 
 /* ---------------- Grid & shells ---------------- */
@@ -115,13 +129,7 @@ button, input, textarea, select {
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding-inline: 20px;
-}
-
-@media (min-width: 900px) {
-  .shell {
-    padding-inline: 64px;
-  }
+  padding-inline: var(--pad);
 }
 
 .grid12 {
@@ -130,41 +138,57 @@ button, input, textarea, select {
   gap: 24px;
 }
 
+.site-main {
+  padding-top: 68px;
+}
+
+@media (max-width: 899px) {
+  .site-main {
+    padding-top: 111px;
+  }
+}
+
 /* ---------------- Type ---------------- */
+.type-display,
+.type-h1,
+.type-h2,
+.type-h3 {
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  color: var(--white);
+}
+
 .type-display {
-  font-family: var(--font-archivo), Arial, sans-serif;
-  font-size: clamp(64px, 9.45vw, 136px);
-  line-height: 0.9;
-  font-weight: 700;
-  font-stretch: 108%;
-  letter-spacing: -0.035em;
+  font-size: clamp(54px, 11.5vw, 176px);
+  line-height: 0.84;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
 }
 
 .type-h1 {
-  font-size: clamp(48px, 6.1vw, 88px);
-  line-height: 0.93;
-  font-weight: 700;
-  font-stretch: 106%;
-  letter-spacing: -0.03em;
+  font-size: clamp(44px, 7.8vw, 118px);
+  line-height: 0.88;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
 }
 
 .type-h2 {
-  font-size: clamp(36px, 3.9vw, 56px);
-  line-height: 1;
-  font-weight: 600;
-  font-stretch: 104%;
-  letter-spacing: -0.025em;
+  font-size: clamp(32px, 4.2vw, 62px);
+  line-height: 0.96;
+  font-weight: 700;
+  letter-spacing: -0.055em;
 }
 
 .type-h3 {
-  font-size: clamp(26px, 2.25vw, 32px);
-  line-height: 1.12;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 .type-lead {
-  font-size: clamp(20px, 1.55vw, 22px);
+  font-size: clamp(18px, 1.55vw, 22px);
   line-height: 1.55;
   letter-spacing: -0.005em;
 }
@@ -181,8 +205,13 @@ button, input, textarea, select {
   }
 }
 
+.label,
+.mono {
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
 .label {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
   font-size: 11px;
   line-height: 16px;
   text-transform: uppercase;
@@ -197,13 +226,85 @@ button, input, textarea, select {
   }
 }
 
-.mono {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-variant-numeric: tabular-nums;
-}
-
 .measure {
   max-width: 68ch;
+}
+
+/* ---------------- Shared inner-page pieces ---------------- */
+.page-hero {
+  position: relative;
+  padding-block: clamp(24px, 3vw, 40px) clamp(44px, 6vw, 80px);
+  border-bottom: 1px solid var(--line);
+  background-color: var(--shaft);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 120px 120px;
+}
+
+.page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: clamp(18px, 2.2vw, 28px);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.page-title {
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  font-size: clamp(48px, 11.5vw, 176px);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.page-title em {
+  font-style: normal;
+  color: var(--signal);
+}
+
+.page-lede {
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.page-section {
+  padding-block: clamp(48px, 6.5vw, 96px);
+  border-top: 1px solid var(--line);
+}
+
+.page-section:first-of-type {
+  border-top: 0;
+}
+
+.section-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section-label span:last-child {
+  color: var(--dim);
+  text-align: right;
 }
 
 /* ---------------- Controls ---------------- */
@@ -211,18 +312,18 @@ button, input, textarea, select {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 10px 16px;
+  gap: 10px;
+  min-height: 46px;
+  padding: 11px 20px;
   border: 1px solid var(--signal);
   border-radius: 2px;
-  background: transparent;
-  color: var(--signal);
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 11px;
-  line-height: 16px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  background: var(--signal);
+  color: var(--shaft);
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   cursor: pointer;
   transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease),
     border-color var(--dur-ui) var(--ease);
@@ -230,20 +331,22 @@ button, input, textarea, select {
 
 .btn:hover,
 .btn:focus-visible {
-  background: var(--signal);
+  background: var(--white);
+  border-color: var(--white);
   color: var(--shaft);
 }
 
 .btn-quiet {
   border-color: var(--line-strong);
+  background: transparent;
   color: var(--concrete);
 }
 
 .btn-quiet:hover,
 .btn-quiet:focus-visible {
-  background: var(--concrete);
-  border-color: var(--concrete);
-  color: var(--shaft);
+  border-color: var(--signal);
+  background: rgba(227, 181, 5, 0.12);
+  color: var(--white);
 }
 
 .link-underline {
@@ -276,6 +379,7 @@ button, input, textarea, select {
 html:has([data-home]) {
   background: #030303;
   scroll-behavior: auto;
+  scroll-padding-top: 0;
 }
 
 body:has([data-home]) {
@@ -298,6 +402,11 @@ body:has([data-home]) {
   .site-footer,
   .no-print {
     display: none !important;
+  }
+
+  .site-main {
+    display: block !important;
+    padding-top: 0 !important;
   }
 
   a {

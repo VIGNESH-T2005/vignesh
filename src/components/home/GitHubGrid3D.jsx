@@ -166,7 +166,7 @@ function ContributionFallback({ cells, max, weeks }) {
         </div>
       </div>
       <p className={s.fallbackNote}>
-        Static contribution calendar · {weeks} weeks · WebGL off or reduced motion on
+        Contribution calendar · {weeks} weeks
       </p>
     </div>
   );

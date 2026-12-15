@@ -1,6 +1,7 @@
 .figure {
-  margin-top: 20px;
+  margin-top: 24px;
   border: 1px solid var(--line-strong);
+  background: var(--surface);
 }
 
 .layer {
@@ -16,34 +17,34 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--concrete) 3%, transparent);
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .layerNum {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 8.5px;
-  line-height: 13px;
-  letter-spacing: 0.08em;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.1em;
   color: var(--signal);
 }
 
 .layerTitle {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 10px;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
   line-height: 15px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: color-mix(in srgb, var(--concrete) 65%, transparent);
+  letter-spacing: 0.13em;
+  color: var(--muted);
 }
 
 .layerCount {
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 8.5px;
-  line-height: 13px;
-  letter-spacing: 0.08em;
-  color: color-mix(in srgb, var(--concrete) 28%, transparent);
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
 }
 
 .nodes {
@@ -55,45 +56,47 @@
 
 .node {
   background: var(--shaft);
-  padding: 13px 14px;
+  padding: 16px;
 }
 
 .nodeTitle {
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--white);
 }
 
 .nodeSub {
-  margin-top: 2px;
-  font-family: var(--font-azeret), ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
-  line-height: 14px;
-  letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--concrete) 40%, transparent);
+  margin-top: 4px;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 15px;
+  letter-spacing: 0.03em;
+  color: var(--dim);
 }
 
 .caption {
-  padding: 12px 14px 14px;
+  padding: 16px;
   border-top: 1px solid var(--line-strong);
-  font-size: 12px;
-  line-height: 19px;
-  color: color-mix(in srgb, var(--concrete) 45%, transparent);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
 }
 
 @media (min-width: 720px) {
   .layer {
     display: grid;
-    grid-template-columns: 190px minmax(0, 1fr);
+    grid-template-columns: 200px minmax(0, 1fr);
   }
 
   .layerLabel {
     flex-direction: column;
-    gap: 3px;
+    gap: 6px;
     border-bottom: 0;
     border-right: 1px solid var(--line);
-    padding: 14px 16px;
+    padding: 18px 20px;
   }
 
   .layerCount {
@@ -101,14 +104,14 @@
   }
 
   .nodes {
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   }
 
   .node {
-    padding: 14px 16px;
+    padding: 18px 20px;
   }
 
   .caption {
-    padding: 13px 16px 15px;
+    padding: 16px 20px 18px;
   }
 }

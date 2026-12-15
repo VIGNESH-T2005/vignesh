@@ -322,23 +322,25 @@ export default function HomeExperience({ featured, identityImages, identityNotes
           });
         }
 
-        // Project previews drift slowly against the scroll direction.
+        // Project previews are locked in view while the block scrolls past,
+        // and the preview inside pans against the scroll direction.
         gsap.utils.toArray("[data-project]", root).forEach((article) => {
+          const body = article.querySelector("[data-project-body]");
           const visual = article.querySelector("[data-project-visual]");
           const inner = article.querySelector("[data-project-visual-inner]");
-          if (!visual || !inner) return;
+          if (!visual || !inner || !body) return;
           if (isDesktop) {
             gsap.fromTo(
               inner,
-              { yPercent: -4.5, scale: 1.09 },
+              { yPercent: -8, scale: 1.14 },
               {
-                yPercent: 4.5,
-                scale: 1.09,
+                yPercent: 8,
+                scale: 1.14,
                 ease: "none",
                 scrollTrigger: {
-                  trigger: visual,
-                  start: "top bottom",
-                  end: "bottom top",
+                  trigger: body,
+                  start: "top 85%",
+                  end: "bottom 15%",
                   scrub: true,
                 },
               },
@@ -346,9 +348,10 @@ export default function HomeExperience({ featured, identityImages, identityNotes
           } else {
             gsap.fromTo(
               inner,
-              { yPercent: -2 },
+              { yPercent: -3.5, scale: 1.06 },
               {
-                yPercent: 2,
+                yPercent: 3.5,
+                scale: 1.06,
                 ease: "none",
                 scrollTrigger: {
                   trigger: visual,
@@ -383,15 +386,12 @@ export default function HomeExperience({ featured, identityImages, identityNotes
           </span>
           <span className={s.brandName}>VIGNESH T</span>
         </Link>
-        <nav className={s.navLinks} aria-label="Homepage">
-          <a href="#work">Work</a>
-          <a href="#about" className={s.navHideMobile}>
-            About
-          </a>
-          <a href="#github" className={s.navHideMobile}>
-            GitHub
-          </a>
-          <a href="#contact">Contact</a>
+        <nav className={s.navLinks} aria-label="Primary">
+          {SPINE.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <Link href="/brief" className={s.navCta}>
           Brief <Arrow />
@@ -673,11 +673,22 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                     </h3>
                   </div>
 
-                  <div className={s.projectBody}>
+                  <div className={s.projectBody} data-project-body>
                     <div className={s.projectVisual} data-project-visual>
-                      <div className={s.projectVisualInner} data-project-visual-inner>
-                        <ProjectPreview project={project} />
-                      </div>
+                      <Link
+                        href={project.caseStudy}
+                        className={s.projectVisualLink}
+                        aria-label={`Open the ${project.title} case study`}
+                      >
+                        <div className={s.projectVisualFrame}>
+                          <div className={s.projectVisualInner} data-project-visual-inner>
+                            <ProjectPreview project={project} />
+                          </div>
+                          <div className={s.projectVisualCue} aria-hidden="true">
+                            Open case study <Arrow />
+                          </div>
+                        </div>
+                      </Link>
                     </div>
 
                     <div className={s.projectInfo}>
@@ -948,7 +959,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
 
             <div className={s.footerBottom}>
               <span>© 2026 Vignesh T</span>
-              <span>Built with Next.js, GSAP and Three.js</span>
+              <span>Full Stack Developer — {SITE.location}</span>
               <a href="#top">Back to top ↑</a>
             </div>
           </div>

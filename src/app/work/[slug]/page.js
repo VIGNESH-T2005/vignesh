@@ -42,24 +42,24 @@ export default async function CaseStudyPage({ params }) {
 
   return (
     <div>
-      <header>
+      <header className="page-hero">
         <div className="shell">
-          <div className="flex items-center justify-between gap-4 py-4">
-            <Link href="/work" className="label text-concrete/55 transition-colors hover:text-signal">
-              ← Work
+          <div className={c.topbar}>
+            <Link href="/work" className={c.backLink}>
+              ← All work
             </Link>
-            <p className="label text-concrete/35">
+            <p>
               {project.tier} / {project.category}
             </p>
           </div>
 
-          <div className="grid12 pb-10 pt-10 md:pb-14 md:pt-16">
-            <div className="col-span-12 lg:col-span-8">
+          <div className={c.heroGrid}>
+            <div>
               <h1 className={c.title}>{project.title}</h1>
               <p className={c.tagline}>{project.tagline}</p>
             </div>
 
-            <div className="col-span-12 mt-8 lg:col-span-3 lg:col-start-10 lg:mt-0">
+            <div className={c.heroSide}>
               <p className={c.status}>
                 <span className={c.dot} aria-hidden="true" />
                 {project.status}
@@ -108,9 +108,10 @@ export default async function CaseStudyPage({ params }) {
               <dd className={c.metaValue}>{stats.repos.length}</dd>
             </div>
           </dl>
-
-          <p className={c.stack}>{project.stack.join(" / ")}</p>
-          <p className={c.asOf}>GitHub data as of {fmtDate(GITHUB_AS_OF)}</p>
+          <div className={c.tagsRow}>
+            <p className={c.stack}>{project.stack.join(" / ")}</p>
+            <p className={c.asOf}>GitHub data as of {fmtDate(GITHUB_AS_OF)}</p>
+          </div>
         </div>
       </header>
 

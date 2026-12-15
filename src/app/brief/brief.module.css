@@ -1,9 +1,11 @@
 .page {
-  padding: 20px 0 32px;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(56px, 7vw, 96px);
 }
 
 .sheet {
-  padding: 20px 18px 18px;
+  padding: clamp(22px, 3.2vw, 44px);
+  background: var(--surface);
+  border: 1px solid var(--line);
 }
 
 .topline {
@@ -15,13 +17,14 @@
 }
 
 .name {
-  margin-top: 16px;
-  font-family: var(--font-archivo), Arial, sans-serif;
-  font-size: clamp(56px, 10vw, 84px);
-  line-height: 0.92;
-  font-weight: 700;
-  font-stretch: 108%;
-  letter-spacing: -0.035em;
+  margin-top: 18px;
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  font-size: clamp(48px, 7.6vw, 96px);
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  color: var(--white);
 }
 
 .lead {
@@ -221,12 +224,8 @@
 }
 
 @media (min-width: 900px) {
-  .page {
-    padding: 20px 0 32px;
-  }
-
   .sheet {
-    padding: 22px 32px 18px;
+    padding: clamp(28px, 3vw, 44px);
   }
 
   .topline {
@@ -281,6 +280,7 @@
 
   .sheet {
     border: 0 !important;
+    background: transparent !important;
     padding: 0 !important;
   }
 
@@ -296,6 +296,7 @@
     margin-top: 13pt !important;
     font-size: 46pt !important;
     line-height: 0.94 !important;
+    color: #101211 !important;
   }
 
   .lead {

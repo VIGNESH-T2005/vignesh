@@ -16,18 +16,18 @@ const NOTES = POSTS;
 export default function NotesPage() {
   return (
     <div>
-      <header className={s.hero}>
+      <header className="page-hero">
         <div className="shell">
-          <div className={s.topline}>
-            <p className="label text-concrete/55">Notes</p>
-            <p className="label text-concrete/35">Engineering notes</p>
+          <div className="page-meta">
+            <span>Notes</span>
+            <span>Engineering notes</span>
           </div>
 
           <div className={`${s.heroGrid} grid12`}>
-            <h1 className="type-h1 col-span-12 lg:col-span-8">
-              Field notes
+            <h1 className="page-title col-span-12 lg:col-span-8">
+              FIELD NOTES
               <br />
-              from the build.
+              <em>FROM THE BUILD.</em>
             </h1>
 
             <div className="col-span-12 mt-7 lg:col-span-4 lg:mt-1">
@@ -35,19 +35,15 @@ export default function NotesPage() {
                 Write-ups on the parts that were not obvious: protecting paid video, retrying a
                 payment webhook without enrolling twice, and building a first Node API.
               </p>
-              <p className={s.note}>
-                Each note describes code in a public repository. Dates are commit dates, not publish
-                dates.
-              </p>
             </div>
           </div>
         </div>
       </header>
 
-      <section className="shell pb-16 md:pb-24">
-        <div className={s.listHead}>
-          <p className="label text-concrete/50">Index</p>
-          <p className="label text-concrete/30">Newest first</p>
+      <section className={`shell ${s.listSection}`}>
+        <div className={`section-label ${s.listHead}`}>
+          <span>Index</span>
+          <span>Newest first</span>
         </div>
 
         <ol className={s.list}>
@@ -78,9 +74,11 @@ export default function NotesPage() {
         </ol>
 
         <div className={s.end}>
-          <p className={s.endText}>The notes come from the work. The work has the detail.</p>
-          <Link href="/work" className="link-underline">
-            {FULL_PROJECTS.length} case studies →
+          <p className={s.endText}>
+            The notes come from the work. <em>The work has the detail.</em>
+          </p>
+          <Link href="/work" className="btn">
+            {FULL_PROJECTS.length} case studies ↗
           </Link>
         </div>
       </section>

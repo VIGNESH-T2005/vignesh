@@ -26,19 +26,19 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <div>
-      <header className={s.hero}>
+      <header className="page-hero">
         <div className="shell">
-          <div className={s.topline}>
-            <p className="label text-concrete/55">Contact</p>
-            <p className="label text-concrete/35">Open to work</p>
+          <div className="page-meta">
+            <span>Contact</span>
+            <span>Open to work</span>
           </div>
 
           <div className={`${s.heroGrid} grid12`}>
             <div className="col-span-12 lg:col-span-8">
-              <h1 className="type-h1">
-                What are you
+              <h1 className="page-title">
+                WHAT ARE YOU
                 <br />
-                building?
+                <em>BUILDING?</em>
               </h1>
               <p className={s.lead}>
                 I&apos;m finishing an ECE degree and looking for a full-stack developer role or
@@ -71,11 +71,11 @@ export default function ContactPage() {
         </div>
       </header>
 
-      <section className="shell py-16 md:py-24">
+      <section className="shell page-section">
         <div className="grid12">
           <div className="col-span-12 lg:col-span-4">
-            <p className="label text-concrete/50">Direct</p>
-            <h2 className="type-h3 mt-4">Other channels.</h2>
+            <p className="label text-concrete/55">Direct</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Other channels.</h2>
 
             <ul className={s.channels}>
               {CHANNELS.map((channel) => (
@@ -105,18 +105,18 @@ export default function ContactPage() {
           </div>
 
           <div className="col-span-12 mt-14 lg:col-span-7 lg:col-start-6 lg:mt-0">
-            <p className="label text-concrete/50">Form</p>
-            <h2 className="type-h3 mt-4">Or leave a message.</h2>
+            <p className="label text-concrete/55">Form</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Or leave a message.</h2>
             <ContactForm />
           </div>
         </div>
       </section>
 
-      <section className="shell pb-16 md:pb-24">
+      <section className={`shell ${s.briefWrap}`}>
         <div className={s.briefRow}>
           <p className={s.briefText}>Hiring and short on time? The whole profile fits on one page.</p>
-          <Link href="/brief" className={s.briefLink}>
-            Open the brief →
+          <Link href="/brief" className="btn">
+            Open the brief ↗
           </Link>
         </div>
       </section>

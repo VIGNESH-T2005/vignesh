@@ -2,87 +2,76 @@ import Link from "next/link";
 import { SITE, SPINE } from "@/data/site";
 import { GITHUB_AS_OF } from "@/data/repos";
 import { fmtDate } from "@/lib/cache";
+import s from "./site-chrome.module.css";
 
 const indexLinks = [...SPINE, { href: "/brief", label: "Brief" }];
 
 export default function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="shell py-16 md:py-24">
-        <div className="grid12">
-          <div className="col-span-12 md:col-span-5">
-            <p className="label text-concrete/50">Contact</p>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="link-underline mt-5 block text-[clamp(24px,3.2vw,40px)] font-medium leading-[1.15] tracking-[-0.02em]"
-            >
-              {SITE.email}
-            </a>
-            <p className="mt-5 max-w-sm text-[15px] leading-7 text-concrete/60">
-              {SITE.availability}.
+    <footer className={`site-footer ${s.footer}`}>
+      <div className={s.wrap}>
+        <div className={s.contactRow}>
+          <div>
+            <p className={s.footerKicker}>Next step</p>
+            <p className={s.footerTitle}>
+              LET&apos;S MAKE <em>IT REAL.</em>
+            </p>
+          </div>
+          <a className={s.mail} href={`mailto:${SITE.email}`}>
+            {SITE.email}
+          </a>
+        </div>
+
+        <div className={s.grid}>
+          <div>
+            <p className={s.footerBrand}>VIGNESH T</p>
+            <p className={s.footerNote}>
+              Full Stack Developer — {SITE.location}. {SITE.availability}.
             </p>
           </div>
 
-          <div className="col-span-6 mt-12 md:col-span-3 md:col-start-6 md:mt-0">
-            <p className="label text-concrete/50">Index</p>
-            <ul className="mt-5 space-y-2.5">
+          <nav aria-label="Site pages">
+            <p className={s.colLabel}>Pages</p>
+            <ul className={s.colList}>
               {indexLinks.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="link-underline text-[15px] leading-6">
-                    {item.label}
-                  </Link>
+                  <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          <div className="col-span-6 mt-12 md:col-span-2 md:col-start-9 md:mt-0">
-            <p className="label text-concrete/50">Elsewhere</p>
-            <ul className="mt-5 space-y-2.5">
+          <div>
+            <p className={s.colLabel}>Elsewhere</p>
+            <ul className={s.colList}>
               <li>
-                <a
-                  href={SITE.socials.github.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline text-[15px] leading-6"
-                >
-                  GitHub
+                <a href={SITE.socials.github.href} target="_blank" rel="noopener noreferrer">
+                  GitHub <span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a
-                  href={SITE.socials.linkedin.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-underline text-[15px] leading-6"
-                >
-                  LinkedIn
+                <a href={SITE.socials.linkedin.href} target="_blank" rel="noopener noreferrer">
+                  LinkedIn <span aria-hidden="true">↗</span>
                 </a>
               </li>
               <li>
-                <a href={SITE.resume} download="Vignesh-T-Resume.pdf" className="link-underline text-[15px] leading-6">
-                  Résumé
+                <a href={SITE.socials.leetcode.href} target="_blank" rel="noopener noreferrer">
+                  LeetCode <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href={SITE.resume} download="Vignesh-T-Resume.pdf">
+                  Résumé (PDF)
                 </a>
               </li>
             </ul>
           </div>
-
-          <div className="col-span-12 md:col-span-2 md:col-start-11 md:mt-0">
-            <p className="label text-concrete/50">Base</p>
-            <p className="mt-5 text-[15px] leading-6 text-concrete/60">{SITE.location}</p>
-            <p className="mono mt-2 text-[10px] uppercase tracking-[0.12em] text-concrete/40">
-              {SITE.role}
-            </p>
-          </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between">
-          <p className="mono text-[10px] uppercase leading-4 tracking-[0.12em] text-concrete/40">
-            © {new Date().getFullYear()} {SITE.name}
-          </p>
-          <p className="mono text-[10px] uppercase leading-4 tracking-[0.12em] text-concrete/40">
-            GitHub data as of {fmtDate(GITHUB_AS_OF)}
-          </p>
+        <div className={s.bottom}>
+          <span>© {new Date().getFullYear()} Vignesh T</span>
+          <span>GitHub data as of {fmtDate(GITHUB_AS_OF)}</span>
+          <a href="#main">Back to top ↑</a>
         </div>
       </div>
     </footer>

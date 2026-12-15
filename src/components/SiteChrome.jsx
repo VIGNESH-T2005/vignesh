@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
-// The homepage runs its own minimal navigation and closing section. Every
-// other route keeps the shared site header and footer.
+// The homepage runs its own navigation and closing section. Every other
+// route uses the shared site header and footer.
 export default function SiteChrome({ header, footer, children }) {
   const pathname = usePathname();
   if (pathname === "/") return children;
@@ -17,7 +17,9 @@ export default function SiteChrome({ header, footer, children }) {
         Skip to content
       </a>
       {header}
-      <main id="main">{children}</main>
+      <main id="main" className="site-main">
+        {children}
+      </main>
       {footer}
     </>
   );

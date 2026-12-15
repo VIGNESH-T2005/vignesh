@@ -1,20 +1,26 @@
-import { Archivo, Azeret_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { SITE } from "@/data/site";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SiteChrome from "@/components/SiteChrome";
 
-const archivo = Archivo({
+const sora = Sora({
   subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
+  variable: "--font-sora",
   display: "swap",
 });
 
-const azeret = Azeret_Mono({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-azeret",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex",
   display: "swap",
 });
 
@@ -51,7 +57,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#101211",
+  themeColor: "#030303",
   colorScheme: "dark",
 };
 
@@ -81,7 +87,9 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${archivo.variable} ${azeret.variable} bg-shaft text-concrete antialiased`}>
+      <body
+        className={`${sora.variable} ${inter.variable} ${plexMono.variable} bg-shaft text-concrete antialiased`}
+      >
         <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
           {children}
         </SiteChrome>

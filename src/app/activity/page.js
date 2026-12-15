@@ -77,21 +77,21 @@ const READOUT = [
 export default function ActivityPage() {
   return (
     <div>
-      <header className={s.hero}>
+      <header className="page-hero">
         <div className="shell">
-          <div className={s.topline}>
-            <p className="label text-concrete/55">Activity</p>
-            <p className="label text-concrete/35">Public record</p>
+          <div className="page-meta">
+            <span>Activity</span>
+            <span>Public record</span>
           </div>
 
           <div className={`${s.heroGrid} grid12`}>
             <div className="col-span-12 lg:col-span-8">
-              <h1 className="type-h1">
-                The record,
+              <h1 className={s.heroTitle}>
+                THE RECORD,
                 <br />
-                as GitHub
+                AS GITHUB
                 <br />
-                keeps it.
+                <em>KEEPS IT.</em>
               </h1>
             </div>
 
@@ -121,11 +121,11 @@ export default function ActivityPage() {
         </div>
       </header>
 
-      <section className="shell py-16 md:py-24">
+      <section className="shell page-section">
         <div className="grid12 items-end">
           <div className="col-span-12 md:col-span-6">
-            <p className="label text-concrete/50">Rhythm</p>
-            <h2 className="type-h2 mt-4">Commits by month.</h2>
+            <p className="label text-concrete/55">Rhythm</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Commits by month.</h2>
           </div>
           <div className="col-span-12 mt-6 md:col-span-5 md:col-start-8 md:mt-0">
             <p className={s.note}>
@@ -175,11 +175,11 @@ export default function ActivityPage() {
         </p>
       </section>
 
-      <section className="shell py-16 md:py-24">
+      <section className="shell page-section">
         <div className="grid12 items-end">
           <div className="col-span-12 md:col-span-6">
-            <p className="label text-concrete/50">Inventory</p>
-            <h2 className="type-h2 mt-4">Repository spans.</h2>
+            <p className="label text-concrete/55">Inventory</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Repository spans.</h2>
           </div>
           <div className="col-span-12 mt-6 md:col-span-5 md:col-start-8 md:mt-0">
             <p className={s.note}>
@@ -278,11 +278,11 @@ export default function ActivityPage() {
         </p>
       </section>
 
-      <section className="shell py-16 md:py-24">
+      <section className="shell page-section">
         <div className="grid12">
           <div className="col-span-12 md:col-span-3">
-            <p className="label text-concrete/50">Method</p>
-            <h2 className="type-h2 mt-4">Read from the source.</h2>
+            <p className="label text-concrete/55">Notes</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>How to read it.</h2>
           </div>
 
           <div className="col-span-12 mt-8 md:col-span-8 md:col-start-5 md:mt-0">
@@ -290,22 +290,16 @@ export default function ActivityPage() {
               <div className={s.methodRow}>
                 <dt className={s.methodTerm}>Source</dt>
                 <dd className={s.methodDetail}>
-                  Public repositories read through the GitHub GraphQL and REST APIs by{" "}
-                  <code className={s.code}>scripts/sync-github.mjs</code>.
-                </dd>
-              </div>
-              <div className={s.methodRow}>
-                <dt className={s.methodTerm}>Refresh</dt>
-                <dd className={s.methodDetail}>
-                  A daily Action refreshes the committed snapshot. The site renders that snapshot
-                  with its date, so the figures stay repeatable between runs.
+                  Public GitHub profile data captured on {fmtDate(GITHUB_AS_OF)}, covering public
+                  repositories and contributions linked to my account.
                 </dd>
               </div>
               <div className={s.methodRow}>
                 <dt className={s.methodTerm}>Definitions</dt>
                 <dd className={s.methodDetail}>
                   Contribution days count any public contribution, including issues and reviews.
-                  Repository days count distinct commit dates. Spans use the first and last commit.
+                  Repository days count distinct commit dates. Spans run from the first commit to
+                  the last.
                 </dd>
               </div>
             </dl>
