@@ -47,7 +47,7 @@ The site renders `src/data/github.generated.json` at build time. Regenerate it l
 node scripts/sync-github.mjs
 ```
 
-The script uses `GH_STATS_TOKEN` in Actions or `GITHUB_TOKEN` locally and on Vercel. Tokens are server-only and must never be prefixed with `NEXT_PUBLIC_`. A refresh failure leaves the last committed snapshot in place, with its original date.
+The script uses `GH_STATS_TOKEN` in Actions or `GITHUB_TOKEN` locally and on Vercel. Tokens are server-only and must never be prefixed with `NEXT_PUBLIC_`. A refresh failure leaves the last committed snapshot in place, with its original date. `.github/workflows/sync-github.yml` runs the same script daily and on manual dispatch; add `GH_STATS_TOKEN` under repository Actions secrets for that job.
 
 ## Setup
 
