@@ -4,6 +4,7 @@ import { SITE } from "@/data/site";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import SiteChrome from "@/components/SiteChrome";
+import AssistantMount from "@/components/assistant/AssistantMount";
 
 const sora = Sora({
   subsets: ["latin"],
@@ -93,6 +94,7 @@ export default function RootLayout({ children }) {
         <SiteChrome header={<SiteHeader />} footer={<SiteFooter />}>
           {children}
         </SiteChrome>
+        <AssistantMount />
       </body>
     </html>
   );

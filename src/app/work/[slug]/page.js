@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { FULL_PROJECTS, getProject, projectStats } from "@/data/projects";
 import { GITHUB_AS_OF } from "@/data/repos";
 import ArchitectureCutaway from "@/components/ArchitectureCutaway";
+import ProjectAssistant from "@/components/assistant/ProjectAssistant";
 import { fmtDate } from "@/lib/cache";
 import c from "./case-study.module.css";
 
@@ -222,6 +223,8 @@ export default async function CaseStudyPage({ params }) {
           </div>
         </section>
       ) : null}
+
+      <ProjectAssistant slug={project.slug} title={project.title} />
 
       <section className="shell py-14 md:py-20">
         <Link href={`/work/${next.slug}`} className={c.next}>

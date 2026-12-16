@@ -4,6 +4,7 @@ import { buildKnowledgeBase, buildProjectKnowledge } from "@/lib/knowledge";
 import { answerLocally } from "@/lib/localAssistant";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 const DEFAULT_MODEL = "openai/gpt-oss-20b";
 const MAX_MESSAGE_CHARS = 500;

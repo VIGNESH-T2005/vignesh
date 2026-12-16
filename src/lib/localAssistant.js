@@ -128,6 +128,7 @@ function projectEvidence(project, query) {
   const words = [...new Set(tokenize(stripProjectAliases(project, query)))].filter((word) => word.length >= 3);
   if (!words.length) return null;
   const candidates = [
+    project.problem,
     ...(project.decisions ?? []).map(([term, detail]) => `${term}: ${detail}`),
     ...(project.features ?? []),
     ...(project.limitations ?? []).map((item) => `Limitation: ${item}`),
@@ -154,18 +155,22 @@ function projectEvidence(project, query) {
 }
 
 function projectAnswer(project, query) {
+  const wantsProblem = /\b(problem|solve|solves|solution|purpose|goal|why does it exist)\b/.test(query);
   const wantsLimits = /\b(limit|limits|limitation|limitations|missing|drawback|caveat|unfinished|not deployed|does not do|doesn'?t do|what does it not)\b/.test(
     query,
   );
   const wantsBuild = /\b(stack|built|build|architecture|technology|technologies|decision|decisions|why|choose|chose|database|framework|language|how does it work|how is it built|under the hood)\b/.test(
     query,
   );
-  const wantsFeatures = /\b(feature|features|what does it do|what can it do|functionality|capabilities|how does .* work)\b/.test(
-    query,
-  );
+  const wantsFeatures = /\b(feature|features|what does it do|what can it do|functionality|capabilities)\b/.test(query);
   const wantsRepo = /\b(repo|repository|repositories|code|source|github|commits?)\b/.test(query);
   const wantsLive = /\b(live|demo|deployed|deployment|hosted|try it|url)\b/.test(query);
   const wantsLog = /\b(milestone|milestones|build log|timeline|when did|when was|started|history)\b/.test(query);
+
+  if (wantsProblem) {
+    if (!project.problem) return `${project.title} has no separate problem statement on the site.\n${project.summary}`;
+    return `${project.title} problem:\n${project.problem}\n${formatLinks(project)}`;
+  }
 
   if (wantsLimits) {
     if (!project.limitations?.length) return `${project.title} has no limitations recorded on the site.`;
@@ -280,6 +285,33 @@ function skillAnswer(skills) {
     .join("\n");
 }
 
+function stackTechAnswer(matches) {
+  return matches
+    .slice(0, 5)
+    .map(
+      ({ label, projects }) =>
+        `- ${label}: used in ${projects.map((project) => project.title).join(", ")}.${
+          projects[0]?.fullPage ? ` ${fullUrl(`/work/${projects[0].slug}`)}` : ""
+        }`,
+    )
+    .join("\n");
+}
+
+function findStackTech(query) {
+  const found = new Map();
+  for (const project of PROJECTS_BY_WEIGHT) {
+    for (const tech of project.stack ?? []) {
+      const base = tech.replace(/\s+\d[\d.+-]*\s*$/, "");
+      const aliases = [...new Set([lower(tech), lower(base)])].filter((alias) => alias.length >= 2);
+      if (!aliases.some((alias) => hasPhrase(query, alias))) continue;
+      const key = lower(tech);
+      if (!found.has(key)) found.set(key, { label: tech, projects: [] });
+      found.get(key).projects.push(project);
+    }
+  }
+  return [...found.values()];
+}
+
 function projectsAnswer(all) {
   if (all) {
     return `Projects, strongest first:\n${PROJECTS_BY_WEIGHT.map(
@@ -325,7 +357,7 @@ function focusAnswer() {
 
 function helpAnswer(project) {
   if (project) {
-    return `I answer from the ${project.title} case-study data: its problem, features, stack, decisions, limitations, build log, repositories and live link. Try "What does it do?", "How is it built?" or "What are the limitations?".`;
+    return `I answer from the ${project.title} case-study data: its problem, features, stack, decisions, limitations, build log, repositories and live link. Try "What problem does it solve?", "How is it built?" or "What are the limitations?".`;
   }
   return `I answer from this site's data about Vignesh: projects, stack, experience, education, GitHub record, notes and contact details. Try "What has Vignesh built?", "What is his stack?" or "Is he open to internships?". For anything outside that, email ${SITE.email}.`;
 }
@@ -393,7 +425,7 @@ export function answerLocally({ assistant = "portfolio", project = null, message
 
   if (assistant === "project" && project) {
     if (/\b(email|contact|hire|hiring|available|availability|resume|cv)\b/.test(compact)) {
-      return `${contactAnswer()}\nBrief: ${fullUrl("/brief")}`;
+      return `${SITE.availability}.\n${contactAnswer()}\nBrief: ${fullUrl("/brief")}`;
     }
     return projectAnswer(project, compact);
   }
@@ -424,10 +456,18 @@ export function answerLocally({ assistant = "portfolio", project = null, message
   ) {
     add("about", aboutAnswer());
   }
-  if (/\b(education|college|degree|b\.?e\.?|cgpa|school|university|engineering student|student)\b/.test(compact)) {
+  if (
+    /\b(education|college|degree|b\.?e\.?|cgpa|school|university|engineering student|student|study|studied|studying|qualification)\b/.test(
+      compact,
+    )
+  ) {
     add("education", educationAnswer());
   }
-  if (/\b(experience|work history|employment|internship at|where did he intern|skill craft|training)\b/.test(compact)) {
+  if (
+    /\b(experience|work history|employment|employer|company|worked (at|for|with)|where (does|did) he work|has he worked|internship at|where did he intern|skill craft|training)\b/.test(
+      compact,
+    )
+  ) {
     add("experience", experienceAnswer());
   }
   if (/\b(certifications?|certificates?|courses?)\b/.test(compact)) add("certs", certificationsAnswer());
@@ -452,6 +492,9 @@ export function answerLocally({ assistant = "portfolio", project = null, message
     )
   ) {
     add("skills", generalSkillsAnswer());
+  } else {
+    const matchedTech = findStackTech(compact);
+    if (matchedTech.length) add("stack", stackTechAnswer(matchedTech));
   }
 
   const asksAllProjects = /\b(all|every|list)\s+(the\s+)?(projects?|builds?|work)\b/.test(compact);
