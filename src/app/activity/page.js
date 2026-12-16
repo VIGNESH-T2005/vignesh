@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CommitCalendar from "@/components/activity/CommitCalendar";
 import { FULL_PROJECTS } from "@/data/projects";
 import { ALL_REPOS, DAILY, GITHUB_AS_OF, TOTALS } from "@/data/repos";
 import { SITE } from "@/data/site";
@@ -15,35 +16,62 @@ export const metadata = {
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const DAY_MS = 86400000;
 
-function monthSequence(startIso, endIso) {
-  const [startYear, startMonth] = startIso.split("-").map(Number);
-  const [endYear, endMonth] = endIso.split("-").map(Number);
-  const keys = [];
-  let year = startYear;
-  let month = startMonth;
-  while (year < endYear || (year === endYear && month <= endMonth)) {
-    keys.push(`${year}-${String(month).padStart(2, "0")}`);
-    month += 1;
-    if (month > 12) {
-      month = 1;
-      year += 1;
+// GitHub-style calendar: Sunday-first week columns, one cell per day over the
+// whole public history. Month labels sit over the first week they reach.
+function buildCommitCalendar() {
+  const first = new Date(`${TOTALS.since}T00:00:00Z`);
+  const last = new Date(`${GITHUB_AS_OF}T00:00:00Z`);
+  const start = new Date(first);
+  start.setUTCDate(start.getUTCDate() - start.getUTCDay());
+  const end = new Date(last);
+  end.setUTCDate(end.getUTCDate() + (6 - end.getUTCDay()));
+
+  const cells = [];
+  const months = [];
+  let weeks = 0;
+  let lastMonth = "";
+
+  for (let cursor = new Date(start); cursor <= end; cursor.setUTCDate(cursor.getUTCDate() + 7)) {
+    let monthKey = weeks === 0 ? TOTALS.since.slice(0, 7) : "";
+    for (let day = 0; day < 7; day += 1) {
+      const date = new Date(cursor);
+      date.setUTCDate(cursor.getUTCDate() + day);
+      if (date >= first && date <= last && date.getUTCDate() === 1) {
+        monthKey = date.toISOString().slice(0, 7);
+        break;
+      }
     }
+    if (monthKey && monthKey !== lastMonth) {
+      const [year, month] = monthKey.split("-").map(Number);
+      months.push({
+        week: weeks,
+        label: MONTHS[month - 1],
+        year: month === 1 ? String(year).slice(2) : null,
+      });
+      lastMonth = monthKey;
+    }
+
+    for (let day = 0; day < 7; day += 1) {
+      const date = new Date(cursor);
+      date.setUTCDate(cursor.getUTCDate() + day);
+      const inRange = date >= first && date <= last;
+      const key = date.toISOString().slice(0, 10);
+      cells.push({
+        week: weeks,
+        day,
+        date: key,
+        inRange,
+        count: inRange ? (DAILY[key] ?? 0) : 0,
+      });
+    }
+    weeks += 1;
   }
-  return keys;
+
+  const max = Math.max(...cells.map((cell) => cell.count), 1);
+  return { cells, weeks, months, max };
 }
 
-const MONTH_KEYS = monthSequence(TOTALS.since, GITHUB_AS_OF);
-const MONTH_TOTALS = MONTH_KEYS.map((key) => ({
-  key,
-  total: Object.entries(DAILY).reduce(
-    (sum, [date, count]) => (date.startsWith(key) ? sum + count : sum),
-    0,
-  ),
-}));
-const PEAK = MONTH_TOTALS.reduce(
-  (max, item) => (item.total > max.total ? item : max),
-  { key: "", total: 0 },
-);
+const CALENDAR = buildCommitCalendar();
 const COMMIT_DAYS = Object.keys(DAILY).length;
 
 const [axisStartYear, axisStartMonth] = TOTALS.since.split("-").map(Number);
@@ -124,55 +152,40 @@ export default function ActivityPage() {
       <section className="shell page-section">
         <div className="grid12 items-end">
           <div className="col-span-12 md:col-span-6">
-            <p className="label text-concrete/55">Rhythm</p>
-            <h2 className={`${s.sectionTitle} mt-4`}>Commits by month.</h2>
+            <p className="label text-concrete/55">Calendar</p>
+            <h2 className={`${s.sectionTitle} mt-4`}>Every commit day.</h2>
           </div>
           <div className="col-span-12 mt-6 md:col-span-5 md:col-start-8 md:mt-0">
             <p className={s.note}>
-              One bar per month. The peak is {PEAK.total} commits in{" "}
-              <span className={s.nowrap}>{fmtMonth(`${PEAK.key}-01`)}</span>. Months with no
-              commits stay on the axis.
+              One square per day across the whole public history. A brighter square means more
+              commits that day; empty squares are days with none.
             </p>
           </div>
         </div>
 
-        <ol
-          className={s.chart}
-          style={{ gridTemplateColumns: `repeat(${MONTH_KEYS.length}, minmax(0, 1fr))` }}
-          aria-label={`Commits by month, ${fmtMonth(TOTALS.since)} to ${fmtMonth(GITHUB_AS_OF)}`}
-        >
-          {MONTH_TOTALS.map(({ key, total }) => {
-            const [year, month] = key.split("-");
-            const monthNumber = Number(month);
-            const quarter = monthNumber % 3 === 0 || key === MONTH_KEYS[0];
-            const yearMark =
-              monthNumber === 1 || monthNumber === 6 || monthNumber === 12 || key === MONTH_KEYS[0];
-            const isPeak = total === PEAK.total && total > 0;
-            return (
-              <li
-                key={key}
-                className={`${s.month} ${quarter ? s.monthQuarter : s.monthQuiet}`}
-                aria-label={`${MONTHS[monthNumber - 1]} ${year}: ${total} commits`}
-              >
-                <span className={s.barWell}>
-                  <span
-                    className={`${s.bar} ${isPeak ? s.barPeak : ""}`}
-                    style={{ height: `${(total / (PEAK.total || 1)) * 100}%` }}
-                  />
-                </span>
-                <span className={`${s.tick} ${isPeak ? s.tickPeak : ""}`}>
-                  {MONTHS[monthNumber - 1]}
-                  {yearMark ? <span className={s.tickYear}>{year.slice(2)}</span> : null}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
+        <CommitCalendar
+          cells={CALENDAR.cells}
+          weeks={CALENDAR.weeks}
+          months={CALENDAR.months}
+          max={CALENDAR.max}
+          since={TOTALS.since}
+          asOf={GITHUB_AS_OF}
+        />
 
-        <p className={s.chartFoot}>
-          {TOTALS.commits} commits across {COMMIT_DAYS} commit days · {TOTALS.activeDays}{" "}
-          contribution days including issues and reviews
-        </p>
+        <div className={s.calendarFoot}>
+          <p className={s.calendarLegend} aria-hidden="true">
+            <span>Less</span>
+            {[0, 1, 2, 3, 4].map((level) => (
+              <span key={level} className={s.calendarKey} data-level={level} />
+            ))}
+            <span>More</span>
+          </p>
+          <p className={s.chartFoot}>
+            GitHub data as of {fmtDate(GITHUB_AS_OF)} · {TOTALS.commits} commits across{" "}
+            {COMMIT_DAYS} commit days · {TOTALS.activeDays} contribution days including issues and
+            reviews
+          </p>
+        </div>
       </section>
 
       <section className="shell page-section">

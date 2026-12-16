@@ -114,64 +114,135 @@
   color: var(--muted);
 }
 
-.chart {
-  display: grid;
+.calendar {
   margin-top: clamp(28px, 3.5vw, 44px);
   padding-top: 18px;
   border-top: 1px solid var(--line);
 }
 
-.month {
-  display: grid;
-  grid-template-rows: 128px 26px;
-  padding-right: 6px;
-  min-width: 0;
-}
-
-.month:last-child {
-  padding-right: 0;
-}
-
-.barWell {
+.calendarBody {
   display: flex;
-  align-items: flex-end;
-  border-bottom: 1px solid var(--line);
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.bar {
+.calendarDays {
+  display: grid;
+  flex: none;
+  grid-template-rows: 18px repeat(7, 12px);
+  gap: 3px;
+  width: 26px;
+}
+
+.calendarDays span {
+  align-self: center;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--dim);
+}
+
+.calendarScroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.calendarScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-rows: 18px repeat(7, 12px);
+  gap: 3px;
+  width: max-content;
+}
+
+.calendarMonth {
+  align-self: end;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.calendarYear {
+  margin-left: 3px;
+  color: rgba(237, 237, 237, 0.28);
+}
+
+.calendarCell {
   display: block;
-  width: 100%;
-  background: rgba(237, 237, 237, 0.24);
-  transition: background-color 180ms var(--ease);
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.barPeak {
+.calendarCell[data-outside="true"] {
+  background: transparent;
+}
+
+.calendarCell[data-level="1"],
+.calendarKey[data-level="1"] {
+  background: rgba(227, 181, 5, 0.32);
+}
+
+.calendarCell[data-level="2"],
+.calendarKey[data-level="2"] {
+  background: rgba(227, 181, 5, 0.62);
+}
+
+.calendarCell[data-level="3"],
+.calendarKey[data-level="3"] {
   background: var(--signal);
 }
 
-.tick {
-  display: block;
-  padding-top: 7px;
+.calendarCell[data-level="4"],
+.calendarKey[data-level="4"] {
+  background: var(--oxide);
+}
+
+.calendarFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: 18px;
+}
+
+.calendarLegend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
   font-size: 10px;
   line-height: 16px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--dim);
-  text-align: center;
-  white-space: nowrap;
 }
 
-.tickPeak {
-  color: var(--signal);
+.calendarKey {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.tickYear {
-  margin-left: 3px;
-  color: rgba(237, 237, 237, 0.3);
+.calendarHint {
+  display: none;
 }
 
 .chartFoot {
-  margin-top: 18px;
+  margin: 0;
   font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
   font-size: 10px;
   line-height: 17px;
@@ -252,10 +323,6 @@
 .study:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.nowrap {
-  white-space: nowrap;
 }
 
 .span {
@@ -384,21 +451,21 @@
 }
 
 @media (max-width: 719px) {
-  .month {
-    grid-template-rows: 84px 22px;
-    padding-right: 4px;
-  }
-
-  .monthQuiet .tick {
-    visibility: hidden;
-  }
-
-  .tick {
-    font-size: 9px;
-  }
-
   .study::before {
     content: none;
+  }
+}
+
+@media (max-width: 1362px) {
+  .calendarHint {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+    font-size: 9px;
+    line-height: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--dim);
   }
 }
 

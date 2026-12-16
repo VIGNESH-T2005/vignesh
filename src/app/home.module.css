@@ -910,12 +910,56 @@
   color: var(--home-text);
 }
 
+.reelMediaLink {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+
+.reelMediaLink:focus-visible {
+  outline-offset: -3px;
+}
+
 .reelCap {
+  padding-top: 12px;
+}
+
+.reelCapHead {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
-  padding-top: 12px;
+  gap: 4px 16px;
+}
+
+.reelLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 22px;
+  margin-top: 8px;
+}
+
+.reelLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 0 7px;
+  border-bottom: 1px solid var(--home-line-strong);
+  font-family: var(--home-mono);
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--home-text);
+  transition:
+    color 180ms var(--home-ease),
+    border-color 180ms var(--home-ease);
+}
+
+.reelLink:hover {
+  color: var(--home-yellow);
+  border-color: var(--home-yellow);
 }
 
 .reelTitle {
@@ -2152,6 +2196,16 @@
 
   .reelHintMobile {
     display: inline;
+  }
+
+  .reelHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .reelHint {
+    text-align: left;
   }
 
   .reelViewport {

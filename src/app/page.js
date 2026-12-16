@@ -46,6 +46,7 @@ function buildIdentityImages() {
     if (!project) return null;
     const isMark = slug === "careerlens";
     if (!project.image && !isMark) return null;
+    const repo = project.repos[0];
     return {
       slug: project.slug,
       title: project.title,
@@ -56,6 +57,9 @@ function buildIdentityImages() {
         ? "CareerLens wordmark with a reticle lens mark and the line Semantic job matching"
         : project.imageAlt,
       kind: isMark ? "mark" : "image",
+      caseStudy: getProject(project.slug) ? `/work/${project.slug}` : null,
+      repo: repo ? { name: repo.name, url: gh(repo.name) } : null,
+      live: project.live ?? null,
     };
   }).filter(Boolean);
 }

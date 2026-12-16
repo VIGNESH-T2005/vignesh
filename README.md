@@ -22,6 +22,15 @@ Old routes 308 to their new destinations. `/command` goes to `/work` and `/recru
 - Scroll motion is CSS-only and progressive: the hero log and name move at different rates, chapter headings cut in, and the closing signal panel rises. The static frame is the fallback; `prefers-reduced-motion` disables the choreography.
 - The GitHub totals strip and contribution calendar are manually scrollable; both hide their scrollbars. The calendar opens at the newest weeks.
 
+## Assistants
+
+Two assistants read only from `src/data/`, so they never invent work, metrics or answers:
+
+- **Portfolio assistant** (`Ask about Vignesh`): floating panel on every route except `/brief` and case-study pages.
+- **Build assistant** (`Ask this build`): inline panel at the end of each `/work/[slug]` case study, grounded in that project's problem, stack, decisions, limitations, build log and repositories.
+
+Both post to `POST /api/chat` (Node runtime, 500-character message limit, last 6 history messages, best-effort 10 requests/minute per IP). When `GROQ_API_KEY` is set, the route calls Groq's OpenAI-compatible REST endpoint with a facts-only prompt built from the data files (default model `openai/gpt-oss-20b`, override with `GROQ_MODEL`); no SDK dependency. Without a key, or if Groq fails, a deterministic local answerer responds from the same data and cites the GitHub snapshot date. Both panels hide in print.
+
 ## Single source of truth
 
 All copy and numbers live in `src/data/`.
@@ -47,7 +56,7 @@ The site renders `src/data/github.generated.json` at build time. Regenerate it l
 node scripts/sync-github.mjs
 ```
 
-The script uses `GH_STATS_TOKEN` in Actions or `GITHUB_TOKEN` locally and on Vercel. Tokens are server-only and must never be prefixed with `NEXT_PUBLIC_`. A refresh failure leaves the last committed snapshot in place, with its original date.
+The script uses `GH_STATS_TOKEN` in Actions or `GITHUB_TOKEN` locally and on Vercel. Tokens are server-only and must never be prefixed with `NEXT_PUBLIC_`. A refresh failure leaves the last committed snapshot in place, with its original date. `.github/workflows/sync-github.yml` runs the same script daily and on manual dispatch; add `GH_STATS_TOKEN` under repository Actions secrets for that job.
 
 ## Setup
 
@@ -60,6 +69,8 @@ Copy `.env.example` to `.env.local` if you need the optional values.
 
 | Variable | Purpose |
 |---|---|
+| `GROQ_API_KEY` | server-only key for assistant replies; without it the chat uses the local data answerer |
+| `GROQ_MODEL` | optional Groq model override; defaults to `openai/gpt-oss-20b` |
 | `GITHUB_TOKEN` | local snapshot sync; read-only public access is enough |
 | `GH_STATS_TOKEN` | snapshot sync in GitHub Actions |
 | `NEXT_PUBLIC_FORMSPREE_ID` | optional Formspree form override; defaults to the form in `site.js` |
