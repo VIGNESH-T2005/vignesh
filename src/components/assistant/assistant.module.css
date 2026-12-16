@@ -17,24 +17,111 @@
 }
 
 .launcher {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 40px;
-  padding: 9px 13px;
+  padding: 0;
   border: 1px solid var(--signal);
   border-radius: 2px;
   background: var(--signal);
   color: var(--shaft);
-  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
-  font-size: 10.5px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
+  animation: launcherIn 600ms var(--ease) 350ms both;
   transition: background-color 180ms var(--ease), border-color 180ms var(--ease),
     color 180ms var(--ease);
+}
+
+.launcherBody {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px 7px 8px;
+  animation: launcherNudge 7s var(--ease) 2.2s infinite;
+}
+
+.launcherIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 2px;
+  background: var(--shaft);
+  color: var(--signal);
+  transition: background-color 180ms var(--ease), color 180ms var(--ease),
+    border-color 180ms var(--ease);
+}
+
+.launcherIcon svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+}
+
+.launcherIcon circle {
+  animation: launcherDots 1.8s var(--ease) infinite;
+}
+
+.launcherIcon .dotB {
+  animation-delay: 0.22s;
+}
+
+.launcherIcon .dotC {
+  animation-delay: 0.44s;
+}
+
+.launcherCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.launcherKicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  line-height: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.launcherStatus {
+  flex: none;
+  width: 5px;
+  height: 5px;
+  background: var(--oxide);
+}
+
+.launcherLabel {
+  min-width: 124px;
+  font-family: var(--font-sora), "Arial Black", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.launcherCue {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  line-height: 1;
+  transition: border-color 180ms var(--ease), color 180ms var(--ease);
 }
 
 .launcher:hover,
@@ -44,15 +131,9 @@
   color: var(--shaft);
 }
 
-.launcherMark {
-  flex: none;
-  width: 7px;
-  height: 7px;
-  background: currentColor;
-}
-
-.launcherMeta {
-  opacity: 0.62;
+.launcher:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
 }
 
 .launcherOpen {
@@ -61,11 +142,76 @@
   color: var(--concrete);
 }
 
+.launcherOpen .launcherIcon {
+  border: 1px solid var(--line-strong);
+  background: var(--shaft);
+  color: var(--signal);
+}
+
+.launcherOpen .launcherIcon circle {
+  animation: none;
+  opacity: 1;
+}
+
+.launcherOpen .launcherStatus {
+  background: var(--signal);
+}
+
+.launcherOpen .launcherCue {
+  border-color: var(--line-strong);
+  color: var(--signal);
+}
+
 .launcherOpen:hover,
 .launcherOpen:focus-visible {
   background: var(--shaft);
   border-color: var(--signal);
   color: var(--signal);
+}
+
+.launcherOpen:hover .launcherCue,
+.launcherOpen:focus-visible .launcherCue {
+  border-color: var(--signal);
+}
+
+@keyframes launcherIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes launcherNudge {
+  0%,
+  78%,
+  100% {
+    transform: translateY(0);
+  }
+
+  84% {
+    transform: translateY(-4px);
+  }
+
+  90% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes launcherDots {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  30%,
+  60% {
+    opacity: 1;
+  }
 }
 
 .panel {
@@ -78,6 +224,19 @@
   border-radius: 2px;
   background: var(--surface);
   color: var(--concrete);
+  animation: panelIn 320ms var(--ease) both;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .panelTop,
@@ -470,9 +629,50 @@
     bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
 
+  .launcherBody {
+    gap: 8px;
+    padding: 6px 8px 6px 6px;
+  }
+
+  .launcherIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .launcherIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .launcherLabel {
+    min-width: 114px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  .launcherCue {
+    width: 22px;
+    height: 22px;
+  }
+
   .panel {
     width: 100%;
     height: min(560px, calc(100dvh - 76px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launcher,
+  .launcherBody,
+  .launcherIcon circle,
+  .panel {
+    animation: none !important;
+  }
+
+  .launcher,
+  .launcherIcon,
+  .launcherCue {
+    transition-duration: 0.01ms !important;
   }
 }
 
