@@ -427,6 +427,15 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                       <span aria-hidden="true">↓</span>
                     </a>
                     <a
+                      href={SITE.resume}
+                      className={s.btnGhost}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View résumé
+                      <Arrow />
+                    </a>
+                    <a
                       href={SITE.socials.github.href}
                       className={s.btnGhost}
                       target="_blank"
@@ -494,6 +503,22 @@ export default function HomeExperience({ featured, identityImages, identityNotes
             </div>
 
             <div className={s.identityGrid}>
+              <figure className={s.portrait}>
+                <div className={s.portraitFrame}>
+                  <Image
+                    src="/dp.png"
+                    alt="Portrait of Vignesh T"
+                    width={1254}
+                    height={1254}
+                    sizes="(max-width: 899px) 220px, 260px"
+                    className={s.portraitImage}
+                  />
+                </div>
+                <figcaption className={s.portraitCaption}>
+                  <span>Vignesh T</span>
+                  <span>Full-stack developer</span>
+                </figcaption>
+              </figure>
               <div className={s.identityNotes}>
                 <p>{identityNotes[0]}</p>
                 <p>{identityNotes[1]}</p>

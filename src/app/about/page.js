@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ABOUT, SITE } from "@/data/site";
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/data/journey";
 import { SKILL_GROUPS, tierOf } from "@/data/skills";
@@ -31,6 +32,23 @@ export default function AboutPage() {
             </div>
 
             <div className="col-span-12 mt-9 lg:col-span-4 lg:col-start-9 lg:mt-1">
+              <figure className={s.portrait}>
+                <div className={s.portraitFrame}>
+                  <Image
+                    src="/dp.png"
+                    alt="Portrait of Vignesh T"
+                    width={1254}
+                    height={1254}
+                    sizes="(max-width: 1023px) 190px, 240px"
+                    className={s.portraitImage}
+                  />
+                </div>
+                <figcaption className={s.portraitCaption}>
+                  <span>Vignesh T</span>
+                  <span>Full-stack developer</span>
+                </figcaption>
+              </figure>
+
               <dl className={s.facts}>
                 <div className={s.fact}>
                   <dt className={s.factLabel}>Based</dt>
