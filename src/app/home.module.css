@@ -734,8 +734,50 @@
   margin-top: clamp(48px, 7vw, 96px);
 }
 
+.portrait {
+  grid-column: 1 / 4;
+  width: min(100%, 250px);
+  margin: 0;
+}
+
+.portraitFrame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--home-line-strong);
+  background: var(--home-surface);
+}
+
+.portraitImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.portraitCaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--home-line);
+  font-family: var(--home-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--home-dim);
+}
+
+.portraitCaption span:first-child {
+  color: var(--home-text);
+}
+
 .identityNotes {
-  grid-column: 1 / 6;
+  grid-column: 4 / 8;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -745,7 +787,7 @@
 }
 
 .facts {
-  grid-column: 7 / 13;
+  grid-column: 9 / 13;
   margin: 0;
   border-top: 1px solid var(--home-line);
 }
@@ -2088,6 +2130,21 @@
   .projectHrc .projectInfo {
     grid-column: 1 / 5;
   }
+
+  .portrait {
+    grid-column: 1 / 4;
+    width: 100%;
+  }
+
+  .identityNotes {
+    grid-column: 4 / 13;
+    max-width: 62ch;
+  }
+
+  .facts {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+  }
 }
 
 @media (max-width: 899px) {
@@ -2182,12 +2239,18 @@
     grid-column: 1 / -1;
   }
 
+  .portrait {
+    grid-column: 1 / -1;
+    width: min(62vw, 220px);
+  }
+
   .identityNotes {
     grid-column: 1 / -1;
   }
 
   .facts {
     grid-column: 1 / -1;
+    margin-top: 0;
   }
 
   .reelHintDesktop {
@@ -2475,6 +2538,24 @@
   }
 }
 
+@media (max-width: 600px) {
+  .heroActions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .heroActions .btnPrimary {
+    grid-column: 1 / -1;
+  }
+
+  .heroActions .btnPrimary,
+  .heroActions .btnGhost {
+    width: 100%;
+    padding-inline: 12px;
+  }
+}
+
 @media (max-width: 480px) {
   .facts > div {
     grid-template-columns: 1fr;
@@ -2493,7 +2574,7 @@
 
   .heroActions .btnPrimary,
   .heroActions .btnGhost {
-    flex: 1 1 auto;
+    padding-inline: 12px;
   }
 
   .footerGrid {

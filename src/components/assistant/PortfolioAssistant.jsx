@@ -60,7 +60,7 @@ export default function PortfolioAssistant() {
           aria-labelledby="portfolio-assistant-title"
         >
           <div className={s.panelTop}>
-            <span className={s.panelId}>Assistant / 01</span>
+            <span className={s.panelId}>AI assistant / 01</span>
             <button type="button" className={s.close} onClick={close}>
               Close ×
             </button>
@@ -125,12 +125,33 @@ export default function PortfolioAssistant() {
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-controls={open ? "portfolio-assistant-panel" : undefined}
-        aria-label={open ? "Close portfolio assistant" : "Open portfolio assistant"}
+        aria-label={open ? "AI assistant: close assistant" : "AI assistant: ask about Vignesh"}
       >
-        <span className={s.launcherMark} aria-hidden="true" />
-        <span>Ask about Vignesh</span>
-        <span className={s.launcherMeta} aria-hidden="true">
-          / {open ? "Close" : "Assistant"}
+        <span className={s.launcherBody}>
+          <span className={s.launcherIcon} aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" focusable="false">
+              <path
+                d="M4.75 5.25h18.5v13.5H12.25L7.75 22.5v-3.75h-3V5.25Z"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              />
+              <circle className={s.dotA} cx="10.25" cy="12" r="1.35" fill="currentColor" />
+              <circle className={s.dotB} cx="14" cy="12" r="1.35" fill="currentColor" />
+              <circle className={s.dotC} cx="17.75" cy="12" r="1.35" fill="currentColor" />
+            </svg>
+          </span>
+          <span className={s.launcherCopy}>
+            <span className={s.launcherKicker}>
+              <span className={s.launcherStatus} aria-hidden="true" />
+              AI assistant
+            </span>
+            <span className={s.launcherLabel}>
+              {open ? "Close assistant" : "Ask about Vignesh"}
+            </span>
+          </span>
+          <span className={s.launcherCue} aria-hidden="true">
+            {open ? "×" : "↑"}
+          </span>
         </span>
       </button>
     </div>

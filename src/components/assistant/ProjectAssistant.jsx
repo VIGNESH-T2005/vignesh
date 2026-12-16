@@ -33,7 +33,7 @@ export default function ProjectAssistant({ slug, title }) {
     <section className={s.inlineSection} aria-labelledby={titleId}>
       <div className={`shell ${s.inlineGrid}`}>
         <div className={s.inlineIntro}>
-          <p className={s.inlineLabel}>Build assistant</p>
+          <p className={s.inlineLabel}>AI build assistant</p>
           <h2 id={titleId} className={s.inlineTitle}>
             Ask this build.
           </h2>
@@ -44,7 +44,7 @@ export default function ProjectAssistant({ slug, title }) {
 
         <div className={s.inlinePanel}>
           <div className={s.inlineTop}>
-            <span>Assistant / {title}</span>
+            <span>AI assistant / {title}</span>
             <span>Grounded in case study</span>
           </div>
 
