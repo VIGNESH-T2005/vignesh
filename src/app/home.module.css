@@ -818,9 +818,6 @@
 
 /* Reel */
 .reel {
-  --reel-face-w: clamp(340px, 44vw, 600px);
-  --reel-cap: 88px;
-  --reel-face-h: calc(var(--reel-face-w) * 0.5 + var(--reel-cap));
   margin-top: clamp(64px, 9vw, 120px);
 }
 
@@ -911,7 +908,7 @@
 }
 
 /* Static fallback: server render, no-JS and reduced-motion readers get a
-   plain grid of every build instead of a horizontal scroller. */
+   plain grid of every build instead of an auto-switching stage. */
 .reelStage {
   position: relative;
 }
@@ -927,12 +924,19 @@
   min-width: 0;
 }
 
-/* Motion + JS: the rig becomes a prism of build cards. */
+.reelGrid {
+  display: none;
+}
+
+/* Motion + JS: the active build takes the left half; every build stays
+   visible in a 2x2 glass grid set behind it on the right. */
 .reel[data-reel-ready="true"] .reelStage {
-  height: calc(var(--reel-face-h) * 1.14 + 24px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: center;
   perspective: 1500px;
-  perspective-origin: 50% 50%;
-  cursor: grab;
+  perspective-origin: 40% 46%;
   touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
@@ -944,39 +948,31 @@
 
 .reel[data-reel-ready="true"] .reelStage:focus-visible {
   outline: 1px solid var(--home-yellow);
-  outline-offset: 2px;
+  outline-offset: 6px;
 }
 
 .reel[data-reel-ready="true"] .reelRig {
-  position: absolute;
-  left: 50%;
-  top: 50%;
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / span 6;
   display: block;
-  width: var(--reel-face-w);
-  height: var(--reel-face-h);
-  margin-left: calc(var(--reel-face-w) / -2);
-  margin-top: calc(var(--reel-face-h) / -2);
-  transform-style: preserve-3d;
-  will-change: transform;
+  min-width: 0;
 }
 
 .reel[data-reel-ready="true"] .reelItem {
-  position: absolute;
-  inset: 0;
+  display: none;
+}
+
+.reel[data-reel-ready="true"] .reelItem[data-active="true"] {
   display: flex;
   flex-direction: column;
-  width: 100%;
   height: 100%;
-  margin: 0;
-  background: var(--home-bg);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  transform-origin: 50% 50%;
-  will-change: transform;
+  transform-origin: 50% 60%;
+  will-change: transform, opacity;
 }
 
 .reel[data-reel-ready="true"] .reelItem[data-active="true"] .reelMedia {
-  border-color: rgba(227, 181, 5, 0.55);
+  border-color: var(--home-yellow);
 }
 
 .reel[data-reel-ready="true"] .reelItem[data-active="true"] .reelIndex {
@@ -985,12 +981,189 @@
   color: var(--home-bg);
 }
 
+.reel[data-reel-ready="true"] .reelGrid {
+  position: relative;
+  z-index: 1;
+  grid-column: 7 / span 6;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  min-width: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(-46px) rotateY(7deg);
+  transform-origin: left center;
+  /* Depth plates sit behind the grid's own 3D plane; keep the plane itself
+     out of hit testing so each ghost button receives pointer events. */
+  pointer-events: none;
+}
+
+.reelGhost {
+  --ghost-z: -10px;
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(237, 237, 237, 0.16);
+  border-radius: 0;
+  background: rgba(237, 237, 237, 0.035);
+  color: var(--home-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: translateZ(var(--ghost-z));
+  will-change: transform;
+  transition:
+    border-color 180ms var(--home-ease),
+    background-color 180ms var(--home-ease),
+    transform 320ms var(--home-ease);
+}
+
+.reelGhost:nth-child(2) {
+  --ghost-z: -22px;
+}
+
+.reelGhost:nth-child(3) {
+  --ghost-z: -16px;
+}
+
+.reelGhost:nth-child(4) {
+  --ghost-z: -30px;
+}
+
+.reelGhost:hover,
+.reelGhost:focus-visible {
+  --ghost-z: 6px;
+  border-color: rgba(227, 181, 5, 0.72);
+  background: rgba(237, 237, 237, 0.055);
+}
+
+.reelGhost[data-active="true"] {
+  --ghost-z: 20px;
+  border-color: var(--home-yellow);
+  background: rgba(227, 181, 5, 0.07);
+}
+
+.reelGhost:focus-visible {
+  outline-offset: 2px;
+}
+
+.reelGhostMedia {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(237, 237, 237, 0.1);
+  background: rgba(3, 3, 3, 0.55);
+}
+
+.reelGhostMedia img {
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.42;
+  transition: opacity 320ms var(--home-ease);
+}
+
+.reelGhost:hover .reelGhostMedia img,
+.reelGhost:focus-visible .reelGhostMedia img {
+  opacity: 0.74;
+}
+
+.reelGhost[data-active="true"] .reelGhostMedia img {
+  opacity: 0.96;
+}
+
+.reelGhostMediaMark {
+  background: transparent;
+  container-type: inline-size;
+}
+
+.reelGhostMark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.reelGhostMark .careerLockup {
+  gap: clamp(5px, 3.4cqw, 10px);
+  opacity: 0.46;
+  transition: opacity 320ms var(--home-ease);
+}
+
+.reelGhostMark .careerLensMark {
+  width: clamp(18px, 9.6cqw, 28px);
+  height: auto;
+}
+
+.reelGhostMark .careerWordmark {
+  font-size: clamp(13px, 7.2cqw, 20px);
+}
+
+.reelGhost:hover .reelGhostMark .careerLockup,
+.reelGhost:focus-visible .reelGhostMark .careerLockup {
+  opacity: 0.78;
+}
+
+.reelGhost[data-active="true"] .reelGhostMark .careerLockup {
+  opacity: 1;
+}
+
+.reelGhostMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 12px 10px;
+}
+
+.reelGhostNo {
+  flex: none;
+  font-family: var(--home-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--home-dim);
+  transition: color 180ms var(--home-ease);
+}
+
+.reelGhostTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--home-display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: rgba(237, 237, 237, 0.72);
+  transition: color 180ms var(--home-ease);
+}
+
+.reelGhost:hover .reelGhostNo,
+.reelGhost:focus-visible .reelGhostNo,
+.reelGhost[data-active="true"] .reelGhostNo {
+  color: var(--home-yellow);
+}
+
+.reelGhost:hover .reelGhostTitle,
+.reelGhost:focus-visible .reelGhostTitle,
+.reelGhost[data-active="true"] .reelGhostTitle {
+  color: var(--home-white);
+}
+
 .reelMedia {
   position: relative;
   aspect-ratio: 2 / 1;
   overflow: hidden;
   border: 1px solid var(--home-line);
   background: #060606;
+  transition: border-color 320ms var(--home-ease);
 }
 
 /* Product shots are wider than the card; contain keeps every label and the
@@ -1068,6 +1241,10 @@
   font-size: 10px;
   letter-spacing: 0.1em;
   color: var(--home-text);
+  transition:
+    color 180ms var(--home-ease),
+    background-color 180ms var(--home-ease),
+    border-color 180ms var(--home-ease);
 }
 
 .reelMediaLink {
@@ -2442,11 +2619,6 @@
     margin-top: 0;
   }
 
-  .reel {
-    --reel-face-w: min(76vw, 360px);
-    --reel-cap: 108px;
-  }
-
   .reelHintDesktop {
     display: none;
   }
@@ -2472,11 +2644,56 @@
 
   .reelRig {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 24px;
   }
 
   .reel[data-reel-ready="true"] .reelStage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
     perspective: 1100px;
+    perspective-origin: 50% 25%;
+  }
+
+  .reel[data-reel-ready="true"] .reelRig {
+    grid-column: 1 / -1;
+  }
+
+  .reel[data-reel-ready="true"] .reelGrid {
+    grid-column: 1 / -1;
+    gap: 12px;
+    transform: translateZ(-10px);
+    transform-origin: 50% 50%;
+  }
+
+  .reelGhost,
+  .reelGhost:nth-child(1) {
+    --ghost-z: -4px;
+  }
+
+  .reelGhost:nth-child(2) {
+    --ghost-z: -18px;
+  }
+
+  .reelGhost:nth-child(3) {
+    --ghost-z: -12px;
+  }
+
+  .reelGhost:nth-child(4) {
+    --ghost-z: -26px;
+  }
+
+  .reelGhost:hover,
+  .reelGhost:focus-visible {
+    --ghost-z: 2px;
+  }
+
+  .reelGhost[data-active="true"] {
+    --ghost-z: 8px;
+  }
+
+  .reelGhostMeta {
+    padding: 8px 10px 9px;
   }
 
   .reelStep {
@@ -2780,14 +2997,6 @@
 
   .footerGrid {
     grid-template-columns: 1fr;
-  }
-}
-
-/* Narrow phones wrap the caption meta and links; give them the height so the
-   media stays 2:1 on every face. */
-@media (max-width: 340px) {
-  .reel {
-    --reel-cap: 136px;
   }
 }
 
