@@ -14,7 +14,7 @@ export default function SiteFooter() {
           <div>
             <p className={s.footerKicker}>Next step</p>
             <p className={s.footerTitle}>
-              LET&apos;S MAKE <em>IT REAL.</em>
+              LET&apos;S BUILD <em>TOGETHER.</em>
             </p>
           </div>
           <a className={s.mail} href={`mailto:${SITE.email}`}>

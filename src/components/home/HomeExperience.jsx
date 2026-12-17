@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, CustomEase, useGSAP } from "@/lib/gsap";
 import { SITE, SPINE } from "@/data/site";
 import SplitText from "./SplitText";
 import ProjectPreview from "./ProjectPreview";
@@ -79,11 +79,71 @@ const LEVELS = [
   { level: 4, color: "#E8402C" },
 ];
 
+// Build grid: auto-switch dwell, outgoing/incoming transition times, and
+// resume delay after a manual interaction.
+const REEL_DWELL = 3.2;
+const REEL_OUT = 0.22;
+const REEL_IN = 0.6;
+const REEL_RESUME = 2.2;
+
 function Arrow() {
   return (
     <span className={s.arrow} aria-hidden="true">
       ↗
     </span>
+  );
+}
+
+// Shared visual for the large active plate and the compact glass grid plates.
+function ReelVisual({ item, compact = false }) {
+  if (item.kind === "mark") {
+    if (compact) {
+      return (
+        <span className={s.reelGhostMark} aria-hidden="true">
+          <CareerLensMark />
+        </span>
+      );
+    }
+    return (
+      <div className={s.reelMark} role="img" aria-label={item.imageAlt}>
+        <span className={s.reelMarkKicker} aria-hidden="true">
+          Local embeddings · CPU
+        </span>
+        <CareerLensMark size="lg" />
+        <span className={s.reelMarkFoot} aria-hidden="true">
+          Semantic job matching
+        </span>
+      </div>
+    );
+  }
+
+  if (compact) {
+    return (
+      <Image
+        src={item.image}
+        alt=""
+        fill
+        sizes="(max-width: 899px) 42vw, 310px"
+        draggable={false}
+      />
+    );
+  }
+
+  return (
+    <>
+      <Image
+        src={item.image}
+        alt={item.imageAlt}
+        fill
+        sizes="(max-width: 899px) 92vw, 644px"
+        draggable={false}
+      />
+      {item.slug === "retailflow" ? (
+        <span className={s.reelBrand}>
+          <RetailFlowMark />
+        </span>
+      ) : null}
+    </>
   );
 }
 
@@ -104,6 +164,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
       if (!root) return undefined;
 
       const mm = gsap.matchMedia();
+      CustomEase.create("reel-site", "0.22, 1, 0.36, 1");
 
       const setupHeroIntro = () => {
         const hero = heroRef.current;
@@ -260,23 +321,6 @@ export default function HomeExperience({ featured, identityImages, identityNotes
           );
         });
 
-        // Horizontal reel: scrub across on desktop, native touch scroll on mobile.
-        const reel = root.querySelector("[data-reel]");
-        const track = root.querySelector("[data-reel-track]");
-        if (reel && track && isDesktop) {
-          gsap.to(track, {
-            x: () => -Math.max(0, track.scrollWidth - reel.clientWidth),
-            ease: "none",
-            scrollTrigger: {
-              trigger: reel,
-              start: "top 82%",
-              end: "bottom 78%",
-              scrub: true,
-              invalidateOnRefresh: true,
-            },
-          });
-        }
-
         // Project previews are locked in view while the block scrolls past,
         // and the preview inside pans against the scroll direction.
         gsap.utils.toArray("[data-project]", root).forEach((article) => {
@@ -318,6 +362,387 @@ export default function HomeExperience({ featured, identityImages, identityNotes
             );
           }
         });
+      });
+
+      // Build grid: auto-switches the active plate, click/tap a glass plate or
+      // drag/swipe across the stage to switch, and settles on one active build.
+      // Reduced-motion users never enter this branch, so the CSS grid fallback
+      // stays static.
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const reel = root.querySelector("[data-reel-root]");
+        const stage = root.querySelector("[data-reel]");
+        const items = gsap.utils.toArray("[data-reel-item]", root);
+        const thumbs = gsap.utils.toArray("[data-reel-thumb]", root);
+        const dots = gsap.utils.toArray("[data-reel-dot]", root);
+        const prevBtn = root.querySelector("[data-reel-prev]");
+        const nextBtn = root.querySelector("[data-reel-next]");
+        const toggleBtn = root.querySelector("[data-reel-toggle]");
+        const currentEl = root.querySelector("[data-reel-current]");
+        const nameEl = root.querySelector("[data-reel-name]");
+        if (!reel || !stage || items.length < 2) return undefined;
+
+        const count = items.length;
+        const mod = (value) => ((value % count) + count) % count;
+
+        let activeIndex = -1;
+        let intent = 0;
+        let autoEnabled = true;
+        let inView = false;
+        let focusPaused = false;
+        let switching = false;
+        let queued = null;
+        let switcher = null;
+        let autoCall = null;
+        let pointer = null;
+        let suppressClickUntil = 0;
+
+        const setToggle = () => {
+          if (!toggleBtn) return;
+          toggleBtn.textContent = autoEnabled ? "Pause" : "Play";
+          toggleBtn.setAttribute(
+            "aria-label",
+            autoEnabled ? "Pause auto-switching" : "Play auto-switching",
+          );
+          reel.dataset.reelAuto = autoEnabled ? "on" : "off";
+        };
+
+        const setControlState = (controls, index) => {
+          controls.forEach((control, i) => {
+            const current = i === index;
+            control.dataset.active = current ? "true" : "false";
+            if (current) control.setAttribute("aria-current", "true");
+            else control.removeAttribute("aria-current");
+          });
+        };
+
+        const applyActive = (index) => {
+          activeIndex = index;
+          items.forEach((item, i) => {
+            item.dataset.active = i === index ? "true" : "false";
+          });
+          setControlState(thumbs, index);
+          setControlState(dots, index);
+          if (currentEl) currentEl.textContent = String(index + 1).padStart(2, "0");
+          if (nameEl) nameEl.textContent = identityImages[index]?.title ?? "";
+        };
+
+        const canAuto = () =>
+          autoEnabled && inView && !focusPaused && !switching && !pointer;
+
+        const cancelAuto = () => {
+          if (autoCall) {
+            autoCall.kill();
+            autoCall = null;
+          }
+        };
+
+        const scheduleAuto = (delay = REEL_DWELL) => {
+          cancelAuto();
+          if (!canAuto()) return;
+          autoCall = gsap.delayedCall(delay, () => {
+            autoCall = null;
+            if (!canAuto()) return;
+            requestSwitch(intent + 1);
+          });
+        };
+
+        const runSwitch = (nextIndex) => {
+          if (nextIndex === activeIndex) {
+            switching = false;
+            switcher = null;
+            scheduleAuto(REEL_RESUME);
+            return;
+          }
+          switching = true;
+          cancelAuto();
+          const outgoing = items[activeIndex];
+          const incoming = items[nextIndex];
+          const rise = gsap.utils.toArray("[data-reel-rise]", incoming);
+          gsap.killTweensOf([outgoing, incoming, ...rise]);
+          gsap.set(outgoing, { clearProps: "transform,opacity,visibility" });
+          gsap.set(incoming, { clearProps: "transform,opacity,visibility" });
+
+          switcher = gsap
+            .timeline({
+              defaults: { ease: "reel-site" },
+              onComplete: () => {
+                switching = false;
+                switcher = null;
+                gsap.set([outgoing, incoming], {
+                  clearProps: "transform,opacity,visibility",
+                });
+                gsap.set(rise, { clearProps: "transform,opacity,visibility" });
+                if (queued != null) {
+                  const next = queued;
+                  queued = null;
+                  runSwitch(next);
+                  return;
+                }
+                scheduleAuto(REEL_DWELL);
+              },
+            })
+            .to(outgoing, {
+              autoAlpha: 0,
+              y: -12,
+              scale: 0.988,
+              duration: REEL_OUT,
+              ease: "power1.in",
+            })
+            .add(() => {
+              applyActive(nextIndex);
+            }, REEL_OUT)
+            .fromTo(
+              incoming,
+              {
+                autoAlpha: 0,
+                y: 28,
+                scale: 0.96,
+                z: -40,
+                rotationX: -3,
+                transformPerspective: 1200,
+              },
+              {
+                autoAlpha: 1,
+                y: 0,
+                scale: 1,
+                z: 0,
+                rotationX: 0,
+                duration: REEL_IN,
+                ease: "reel-site",
+                immediateRender: false,
+              },
+              REEL_OUT,
+            )
+            .fromTo(
+              rise,
+              { autoAlpha: 0, y: 10 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.34,
+                stagger: 0.05,
+                ease: "reel-site",
+                immediateRender: false,
+              },
+              REEL_OUT + 0.12,
+            );
+        };
+
+        const requestSwitch = (target) => {
+          const next = mod(target);
+          if (switching) {
+            intent = next;
+            queued = next;
+            return;
+          }
+          if (next === activeIndex) {
+            intent = next;
+            scheduleAuto(REEL_RESUME);
+            return;
+          }
+          intent = next;
+          runSwitch(next);
+        };
+
+        const step = (direction) => requestSwitch(intent + direction);
+
+        const toggleAuto = () => {
+          autoEnabled = !autoEnabled;
+          setToggle();
+          if (!autoEnabled) {
+            cancelAuto();
+            return;
+          }
+          if (!switching) scheduleAuto(REEL_RESUME);
+        };
+
+        function detachPointer() {
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("pointerup", onPointerUp);
+          window.removeEventListener("pointercancel", onPointerCancel);
+        }
+
+        function endPointer() {
+          detachPointer();
+          pointer = null;
+          delete stage.dataset.dragging;
+        }
+
+        function onPointerDown(event) {
+          if (pointer) return;
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          pointer = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+            horizontal: false,
+          };
+          cancelAuto();
+          window.addEventListener("pointermove", onPointerMove, { passive: true });
+          window.addEventListener("pointerup", onPointerUp);
+          window.addEventListener("pointercancel", onPointerCancel);
+        }
+
+        function onPointerMove(event) {
+          if (!pointer || event.pointerId !== pointer.id) return;
+          const dx = event.clientX - pointer.x;
+          const dy = event.clientY - pointer.y;
+          if (!pointer.horizontal && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+            pointer.horizontal = true;
+            stage.dataset.dragging = "true";
+          }
+        }
+
+        function onPointerUp(event) {
+          if (!pointer || event.pointerId !== pointer.id) return;
+          const dx = event.clientX - pointer.x;
+          const dy = event.clientY - pointer.y;
+          const threshold = event.pointerType === "mouse" ? 64 : 42;
+          const swiped =
+            Math.abs(dx) >= threshold && Math.abs(dx) > Math.abs(dy) * 1.2;
+          endPointer();
+          if (swiped) {
+            suppressClickUntil = performance.now() + 220;
+            step(dx < 0 ? 1 : -1);
+            return;
+          }
+          if (!switching) scheduleAuto(REEL_RESUME);
+        }
+
+        function onPointerCancel(event) {
+          if (!pointer || event.pointerId !== pointer.id) return;
+          endPointer();
+          if (!switching) scheduleAuto(REEL_RESUME);
+        }
+
+        function onDragStart(event) {
+          event.preventDefault();
+        }
+
+        function onClickCapture(event) {
+          if (performance.now() < suppressClickUntil) {
+            suppressClickUntil = 0;
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }
+
+        function isKeyboardFocus(el) {
+          try {
+            return el.matches(":focus-visible");
+          } catch {
+            return true;
+          }
+        }
+
+        function onFocusIn(event) {
+          if (!isKeyboardFocus(event.target)) return;
+          focusPaused = true;
+          cancelAuto();
+        }
+
+        function onFocusOut(event) {
+          if (!focusPaused) return;
+          if (event.relatedTarget && stage.contains(event.relatedTarget)) return;
+          focusPaused = false;
+          scheduleAuto(REEL_RESUME);
+        }
+
+        function onKeyDown(event) {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            step(-1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            step(1);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            requestSwitch(0);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            requestSwitch(count - 1);
+          }
+        }
+
+        const onPrev = () => step(-1);
+        const onNext = () => step(1);
+        const onToggle = () => toggleAuto();
+
+        function handleIndexClick(event) {
+          const raw =
+            event.currentTarget.dataset.reelDot ??
+            event.currentTarget.dataset.reelThumb;
+          const index = Number(raw);
+          if (Number.isFinite(index)) requestSwitch(index);
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (inView) scheduleAuto(REEL_DWELL);
+            else cancelAuto();
+          },
+          { threshold: 0.35 },
+        );
+
+        applyActive(0);
+        setToggle();
+        stage.tabIndex = 0;
+        reel.dataset.reelReady = "true";
+        observer.observe(stage);
+
+        stage.addEventListener("pointerdown", onPointerDown);
+        stage.addEventListener("dragstart", onDragStart);
+        stage.addEventListener("click", onClickCapture, true);
+        stage.addEventListener("keydown", onKeyDown);
+        stage.addEventListener("focusin", onFocusIn);
+        stage.addEventListener("focusout", onFocusOut);
+        if (prevBtn) prevBtn.addEventListener("click", onPrev);
+        if (nextBtn) nextBtn.addEventListener("click", onNext);
+        if (toggleBtn) toggleBtn.addEventListener("click", onToggle);
+        thumbs.forEach((thumb) => thumb.addEventListener("click", handleIndexClick));
+        dots.forEach((dot) => dot.addEventListener("click", handleIndexClick));
+
+        return () => {
+          cancelAuto();
+          if (switcher) switcher.kill();
+          switcher = null;
+          detachPointer();
+          observer.disconnect();
+          stage.removeEventListener("pointerdown", onPointerDown);
+          stage.removeEventListener("dragstart", onDragStart);
+          stage.removeEventListener("click", onClickCapture, true);
+          stage.removeEventListener("keydown", onKeyDown);
+          stage.removeEventListener("focusin", onFocusIn);
+          stage.removeEventListener("focusout", onFocusOut);
+          if (prevBtn) prevBtn.removeEventListener("click", onPrev);
+          if (nextBtn) nextBtn.removeEventListener("click", onNext);
+          if (toggleBtn) toggleBtn.removeEventListener("click", onToggle);
+          thumbs.forEach((thumb) => thumb.removeEventListener("click", handleIndexClick));
+          dots.forEach((dot) => dot.removeEventListener("click", handleIndexClick));
+          delete reel.dataset.reelReady;
+          delete reel.dataset.reelAuto;
+          delete stage.dataset.dragging;
+          stage.removeAttribute("tabindex");
+          items.forEach((item) => {
+            item.removeAttribute("data-active");
+            gsap.set(item, { clearProps: "transform,opacity,visibility" });
+            gsap.set(item.querySelectorAll("[data-reel-rise]"), {
+              clearProps: "transform,opacity,visibility",
+            });
+          });
+          thumbs.forEach((thumb) => {
+            delete thumb.dataset.active;
+            thumb.removeAttribute("aria-current");
+          });
+          dots.forEach((dot) => {
+            delete dot.dataset.active;
+            dot.removeAttribute("aria-current");
+          });
+          if (toggleBtn) toggleBtn.textContent = "Pause";
+          if (currentEl) currentEl.textContent = "01";
+          if (nameEl) nameEl.textContent = identityImages[0]?.title ?? "";
+        };
       });
 
       return () => mm.revert();
@@ -390,11 +815,11 @@ export default function HomeExperience({ featured, identityImages, identityNotes
               <div className={s.heroCopy}>
                 <div ref={copyInnerRef} className={s.heroCopyInner}>
                   <p className={s.heroKicker} data-hero-kicker>
-                    <span>Full Stack Developer</span>
+                    <span>Software Developer</span>
                     <span className={s.kickerMark} aria-hidden="true">
                       /
                     </span>
-                    <span>Portfolio 2026</span>
+                    <span>Full-Stack</span>
                   </p>
 
                   <h1 className={s.heroTitle}>
@@ -412,13 +837,13 @@ export default function HomeExperience({ featured, identityImages, identityNotes
 
                   <div className={s.heroLine}>
                     <p className={s.heroStatement} data-hero-line>
-                      I BUILD <span className={s.accentText}>DIGITAL</span> EXPERIENCES.
+                      I BUILD <span className={s.accentText}>SYSTEMS</span> THAT SHIP.
                     </p>
                   </div>
 
                   <p className={s.heroDesc} data-hero-desc>
-                    Full Stack Developer crafting practical digital products through code,
-                    creativity and engineering.
+                    Full-stack developer building multi-tenant web apps, payment workflows, and
+                    local ML tools with React, ASP.NET Core, Node.js, and PostgreSQL.
                   </p>
 
                   <div className={s.heroActions} data-hero-actions>
@@ -463,8 +888,8 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 <span>01 → 02</span> / My Identity
               </p>
               <p className={s.finaleTitle}>
-                <span className={s.finaleLine}>YOUR DIGITAL</span>
-                <span className={`${s.finaleLine} ${s.finaleLineAccent}`}>WORLD.</span>
+                <span className={s.finaleLine}>PRODUCTION CODE</span>{" "}
+                <span className={`${s.finaleLine} ${s.finaleLineAccent}`}>&amp; TRADE-OFFS.</span>
               </p>
               <p className={s.finaleCue}>
                 Keep scrolling <span>↓</span>
@@ -543,97 +968,173 @@ export default function HomeExperience({ featured, identityImages, identityNotes
               </dl>
             </div>
 
-            <div className={s.reel}>
+            <div className={s.reel} data-reel-root>
               <div className={s.reelHead}>
                 <p className={s.reelLabel}>Real screens / real builds</p>
-                <p className={s.reelHint}>
-                  <span className={s.reelHintDesktop}>Scroll to move through the builds</span>
-                  <span className={s.reelHintMobile}>Swipe to browse</span>
-                </p>
+                <div className={s.reelControls}>
+                  <p className={s.reelHint}>
+                    <span className={s.reelHintDesktop}>Auto-switching / click a build</span>
+                    <span className={s.reelHintMobile}>Auto-switching / swipe or tap a build</span>
+                  </p>
+                  <div className={s.reelButtons}>
+                    <button
+                      type="button"
+                      className={s.reelBtn}
+                      data-reel-prev
+                      aria-label="Previous build"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      className={`${s.reelBtn} ${s.reelBtnWide}`}
+                      data-reel-toggle
+                      aria-label="Pause auto-switching"
+                    >
+                      Pause
+                    </button>
+                    <button
+                      type="button"
+                      className={s.reelBtn}
+                      data-reel-next
+                      aria-label="Next build"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className={s.reelViewport} data-reel>
-                <div className={s.reelTrack} data-reel-track>
-                  {identityImages.map((item, index) => (
-                    <figure key={item.slug} className={s.reelItem}>
-                      <div
-                        className={`${s.reelMedia} ${
-                          item.kind === "mark" ? s.reelMediaMark : ""
-                        }`}
+              <div className={s.reelViewport}>
+                <div
+                  className={s.reelStage}
+                  data-reel
+                  role="group"
+                  aria-roledescription="carousel"
+                  aria-label="Project build grid"
+                >
+                  <div className={s.reelRig} data-reel-rig>
+                    {identityImages.map((item, index) => (
+                      <figure
+                        key={item.slug}
+                        className={s.reelItem}
+                        data-reel-item
+                        data-reel-index={index}
                       >
-                        {item.kind === "mark" ? (
-                          <div className={s.reelMark} role="img" aria-label={item.imageAlt}>
-                            <span className={s.reelMarkKicker} aria-hidden="true">
-                              Local embeddings · CPU
-                            </span>
-                            <CareerLensMark size="lg" />
-                            <span className={s.reelMarkFoot} aria-hidden="true">
-                              Semantic job matching
-                            </span>
-                          </div>
-                        ) : (
-                          <>
-                            <Image
-                              src={item.image}
-                              alt={item.imageAlt}
-                              fill
-                              sizes="(max-width: 899px) 82vw, 44vw"
-                            />
-                            {item.slug === "retailflow" ? (
-                              <span className={s.reelBrand}>
-                                <RetailFlowMark />
-                              </span>
-                            ) : null}
-                          </>
-                        )}
-                        <span className={s.reelIndex} aria-hidden="true">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        {item.caseStudy ? (
-                          <Link
-                            href={item.caseStudy}
-                            className={s.reelMediaLink}
-                            aria-label={`Open the ${item.title} case study`}
-                          />
-                        ) : null}
-                      </div>
-                      <figcaption className={s.reelCap}>
-                        <div className={s.reelCapHead}>
-                          <span className={s.reelTitle}>{item.title}</span>
-                          <span className={s.reelMeta}>
-                            {item.category} · {item.status}
+                        <div
+                          className={
+                            item.kind === "mark"
+                              ? `${s.reelMedia} ${s.reelMediaMark}`
+                              : s.reelMedia
+                          }
+                        >
+                          <ReelVisual item={item} />
+                          <span className={s.reelIndex} aria-hidden="true">
+                            {String(index + 1).padStart(2, "0")}
                           </span>
+                          {item.caseStudy ? (
+                            <Link
+                              href={item.caseStudy}
+                              className={s.reelMediaLink}
+                              aria-label={`Open the ${item.title} case study`}
+                            />
+                          ) : null}
                         </div>
-                        {item.caseStudy || item.repo || item.live ? (
-                          <div className={s.reelLinks}>
-                            {item.caseStudy ? (
-                              <Link href={item.caseStudy} className={s.reelLink}>
-                                Case study <Arrow />
-                              </Link>
-                            ) : null}
-                            {item.repo ? (
-                              <a
-                                href={item.repo.url}
-                                className={s.reelLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                GitHub <Arrow />
-                              </a>
-                            ) : null}
-                            {item.live ? (
-                              <a
-                                href={item.live}
-                                className={s.reelLink}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                              >
-                                Live site <Arrow />
-                              </a>
-                            ) : null}
+                        <figcaption className={s.reelCap}>
+                          <div className={s.reelCapHead} data-reel-rise>
+                            <span className={s.reelTitle}>{item.title}</span>
+                            <span className={s.reelMeta}>
+                              {item.category} · {item.status}
+                            </span>
                           </div>
-                        ) : null}
-                      </figcaption>
-                    </figure>
+                          {item.caseStudy || item.repo || item.live ? (
+                            <div className={s.reelLinks} data-reel-rise>
+                              {item.caseStudy ? (
+                                <Link href={item.caseStudy} className={s.reelLink}>
+                                  Case study <Arrow />
+                                </Link>
+                              ) : null}
+                              {item.repo ? (
+                                <a
+                                  href={item.repo.url}
+                                  className={s.reelLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  GitHub <Arrow />
+                                </a>
+                              ) : null}
+                              {item.live ? (
+                                <a
+                                  href={item.live}
+                                  className={s.reelLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  Live site <Arrow />
+                                </a>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                  <div
+                    className={s.reelGrid}
+                    data-reel-grid
+                    role="group"
+                    aria-label="All builds"
+                  >
+                    {identityImages.map((item, index) => (
+                      <button
+                        key={item.slug}
+                        type="button"
+                        className={s.reelGhost}
+                        data-reel-thumb={index}
+                        aria-label={`Show ${item.title}`}
+                      >
+                        <span
+                          className={
+                            item.kind === "mark"
+                              ? `${s.reelGhostMedia} ${s.reelGhostMediaMark}`
+                              : s.reelGhostMedia
+                          }
+                        >
+                          <ReelVisual item={item} compact />
+                        </span>
+                        <span className={s.reelGhostMeta}>
+                          <span className={s.reelGhostNo}>
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          <span className={s.reelGhostTitle}>{item.title}</span>
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className={s.reelFoot}>
+                <p className={s.reelNow} aria-hidden="true">
+                  <span>
+                    <span data-reel-current>01</span> /{" "}
+                    {String(identityImages.length).padStart(2, "0")}
+                  </span>
+                  <span className={s.reelNowName} data-reel-name>
+                    {identityImages[0]?.title}
+                  </span>
+                </p>
+                <div className={s.reelSteps} role="group" aria-label="Choose a build">
+                  {identityImages.map((item, index) => (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      className={s.reelStep}
+                      data-reel-dot={index}
+                      aria-label={`Show ${item.title}`}
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </button>
                   ))}
                 </div>
               </div>
@@ -763,9 +1264,9 @@ export default function HomeExperience({ featured, identityImages, identityNotes
 
             <div className={s.githubHead}>
               <h2 className={s.displayHead}>
-                <SplitText text="OPEN SOURCE," as="span" className={s.headLine} />
+                <SplitText text="COMMITS" as="span" className={s.headLine} />{" "}
                 <SplitText
-                  text="IN PUBLIC."
+                  text="& CODE."
                   as="span"
                   className={`${s.headLine} ${s.accentText}`}
                 />
@@ -883,9 +1384,9 @@ export default function HomeExperience({ featured, identityImages, identityNotes
             </div>
 
             <h2 className={s.contactTitle}>
-              <SplitText text="LET'S MAKE" mode="chars" as="span" className={s.contactLine} />
+              <SplitText text="LET'S BUILD" mode="chars" as="span" className={s.contactLine} />{" "}
               <SplitText
-                text="IT REAL."
+                text="TOGETHER."
                 mode="chars"
                 as="span"
                 className={`${s.contactLine} ${s.contactLineAccent}`}
