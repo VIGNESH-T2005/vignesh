@@ -867,6 +867,10 @@
   margin: 0;
 }
 
+.reelClone {
+  display: none;
+}
+
 .reelMedia {
   position: relative;
   aspect-ratio: 2 / 1;
@@ -2579,6 +2583,31 @@
 
   .footerGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop reel: drag/swipe a recycled track; mobile and reduced-motion
+   readers keep the native horizontal scroller. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .reelViewport[data-reel-ready="true"] .reelClone {
+    display: block;
+  }
+
+  .reelViewport[data-reel-ready="true"] {
+    overflow: clip;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .reelViewport[data-dragging="true"] {
+    cursor: grabbing;
+  }
+
+  .reelViewport:focus-visible {
+    outline: 1px solid var(--home-yellow);
+    outline-offset: 4px;
   }
 }
 
