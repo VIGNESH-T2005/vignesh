@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, CustomEase, useGSAP } from "@/lib/gsap";
 import { SITE, SPINE } from "@/data/site";
 import SplitText from "./SplitText";
 import ProjectPreview from "./ProjectPreview";
@@ -79,6 +79,11 @@ const LEVELS = [
   { level: 4, color: "#E8402C" },
 ];
 
+// Build prism: auto-turn dwell, turn/settle time, and resume delay.
+const REEL_DWELL = 3.2;
+const REEL_TURN = 0.6;
+const REEL_RESUME = 2.2;
+
 function Arrow() {
   return (
     <span className={s.arrow} aria-hidden="true">
@@ -104,6 +109,7 @@ export default function HomeExperience({ featured, identityImages, identityNotes
       if (!root) return undefined;
 
       const mm = gsap.matchMedia();
+      CustomEase.create("reel-site", "0.22, 1, 0.36, 1");
 
       const setupHeroIntro = () => {
         const hero = heroRef.current;
@@ -303,305 +309,384 @@ export default function HomeExperience({ featured, identityImages, identityNotes
         });
       });
 
-      // Desktop reel: drag, swipe, horizontal scroll and arrow keys rotate a
-      // recycled track so every build, including the first two, stays
-      // reachable in both directions. Mobile keeps native swipe scrolling.
-      mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
-        const reel = root.querySelector("[data-reel]");
-        const track = root.querySelector("[data-reel-track]");
-        if (!reel || !track) return undefined;
+      // Build prism: auto-turns through the build faces, drag/swipe to spin,
+      // and settles on the nearest front face. Reduced-motion users never
+      // enter this branch, so the CSS grid fallback stays static.
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const reel = root.querySelector("[data-reel-root]");
+        const stage = root.querySelector("[data-reel]");
+        const rig = root.querySelector("[data-reel-rig]");
+        const prevBtn = root.querySelector("[data-reel-prev]");
+        const nextBtn = root.querySelector("[data-reel-next]");
+        const toggleBtn = root.querySelector("[data-reel-toggle]");
+        const currentEl = root.querySelector("[data-reel-current]");
+        const nameEl = root.querySelector("[data-reel-name]");
+        const items = gsap.utils.toArray("[data-reel-item]", root);
+        const dots = gsap.utils.toArray("[data-reel-dot]", root);
+        if (!reel || !stage || !rig || items.length < 3) return undefined;
 
-        const originals = gsap.utils.toArray(
-          "[data-reel-item]:not([data-reel-clone])",
-          track,
-        );
-        const allItems = gsap.utils.toArray("[data-reel-item]", track);
-        if (originals.length < 2 || allItems.length <= originals.length) return undefined;
+        const count = items.length;
+        const faceAngle = 360 / count;
+        const mod = (value) => ((value % count) + count) % count;
+        const clamp = gsap.utils.clamp(-1.25, 1.25);
 
-        const state = { raw: 0 };
-        const mod = (value, base) => ((value % base) + base) % base;
-        let period = 0;
-        let itemStarts = [];
-        let tween;
+        const state = { pos: 0 };
+        let radius = 0;
+        let dragUnit = 300;
+        let activeIndex = -1;
+        let autoEnabled = true;
+        let inView = false;
+        let focusPaused = false;
         let dragging = false;
-        let moved = false;
-        let suppressClick = false;
-        let pointerId = null;
-        let startX = 0;
-        let startRaw = 0;
-        let lastX = 0;
-        let lastAt = 0;
+        let pointer = null;
+        let dragStartPos = 0;
         let velocity = 0;
+        let suppressClickUntil = 0;
+        let turnTarget = null;
+        let turnTween = null;
+        let autoCall = null;
+
+        const setToggle = () => {
+          if (!toggleBtn) return;
+          toggleBtn.textContent = autoEnabled ? "Pause" : "Play";
+          toggleBtn.setAttribute(
+            "aria-label",
+            autoEnabled ? "Pause auto-rotation" : "Play auto-rotation",
+          );
+          reel.dataset.reelAuto = autoEnabled ? "on" : "off";
+        };
+
+        const setActive = (index) => {
+          if (index === activeIndex) return;
+          activeIndex = index;
+          items.forEach((item, i) => {
+            item.dataset.active = i === index ? "true" : "false";
+          });
+          dots.forEach((dot, i) => {
+            const current = i === index;
+            dot.dataset.active = current ? "true" : "false";
+            if (current) dot.setAttribute("aria-current", "true");
+            else dot.removeAttribute("aria-current");
+          });
+          if (currentEl) currentEl.textContent = String(index + 1).padStart(2, "0");
+          if (nameEl) nameEl.textContent = identityImages[index]?.title ?? "";
+        };
 
         const render = () => {
-          if (!period) return;
-          if (reel.scrollLeft) reel.scrollLeft = 0;
-          gsap.set(track, { x: -period - mod(state.raw, period) });
+          if (!radius) return;
+          rig.style.transform = `translateZ(${-radius}px) rotateY(${-state.pos * faceAngle}deg)`;
+          setActive(mod(Math.round(state.pos)));
         };
 
         const measure = () => {
-          const firstOriginal = originals[0];
-          const firstItem = allItems[0];
-          if (!firstOriginal || !firstItem) return;
-          const nextPeriod = firstOriginal.offsetLeft - firstItem.offsetLeft;
-          if (!nextPeriod) return;
-          if (Math.abs(nextPeriod - period) > 0.5) state.raw = 0;
-          period = nextPeriod;
-          itemStarts = originals.map((item) => item.offsetLeft - firstOriginal.offsetLeft);
-          render();
-        };
-
-        const shortest = (from, to) => {
-          const delta = mod(to - from, period);
-          return delta > period / 2 ? delta - period : delta;
-        };
-
-        const rotateTo = (target, duration = 0.55, ease = "power3.out") => {
-          if (!period) return;
-          tween?.kill();
-          tween = gsap.to(state, {
-            raw: state.raw + shortest(state.raw, target),
-            duration,
-            ease,
-            onUpdate: render,
+          const width = rig.offsetWidth;
+          if (!width) return;
+          radius = width / (2 * Math.tan(Math.PI / count));
+          dragUnit = Math.max(170, width * 0.62);
+          items.forEach((item, i) => {
+            item.style.transform = `rotateY(${i * faceAngle}deg) translateZ(${radius}px)`;
           });
-        };
-
-        const focusItem = (item) => {
-          const index = originals.indexOf(item);
-          if (index < 0 || !period) return;
-          const offset = mod(itemStarts[index] - state.raw, period);
-          if (offset + item.offsetWidth <= reel.clientWidth) return;
-          rotateTo(itemStarts[index] - (reel.clientWidth - item.offsetWidth) / 2, 0.6);
-        };
-
-        const onPointerDown = (event) => {
-          if (event.pointerType === "mouse" && event.button !== 0) return;
-          dragging = true;
-          moved = false;
-          suppressClick = false;
-          pointerId = event.pointerId;
-          startX = event.clientX;
-          startRaw = state.raw;
-          lastX = event.clientX;
-          lastAt = performance.now();
-          velocity = 0;
-          tween?.kill();
-          reel.dataset.dragging = "true";
-        };
-
-        const onPointerMove = (event) => {
-          if (!dragging || event.pointerId !== pointerId) return;
-          const dx = event.clientX - startX;
-          if (!moved && Math.abs(dx) > 4) moved = true;
-          if (!moved) return;
-          state.raw = startRaw - dx;
           render();
-          const now = performance.now();
-          const dt = now - lastAt;
-          if (dt > 0) {
-            velocity = (lastX - event.clientX) / dt;
-            lastX = event.clientX;
-            lastAt = now;
+        };
+
+        const canAuto = () =>
+          autoEnabled && inView && !focusPaused && !dragging && !pointer && !turnTween;
+
+        const cancelAuto = () => {
+          if (autoCall) {
+            autoCall.kill();
+            autoCall = null;
           }
         };
 
-        const endDrag = (event) => {
-          if (!dragging || (event && event.pointerId !== pointerId)) return;
-          dragging = false;
-          pointerId = null;
-          reel.dataset.dragging = "false";
-          if (!moved) return;
-          if (performance.now() - lastAt > 90) velocity = 0;
-          const kick = Math.max(-2.4, Math.min(2.4, velocity)) * 260;
-          tween?.kill();
-          tween = gsap.to(state, {
-            raw: state.raw + kick,
-            duration: 0.7,
-            ease: "power3.out",
-            onUpdate: render,
-          });
-          suppressClick = true;
-          window.setTimeout(() => {
-            suppressClick = false;
-          }, 0);
-        };
-
-        const onClickCapture = (event) => {
-          if (!suppressClick) return;
-          event.preventDefault();
-          event.stopPropagation();
-          suppressClick = false;
-        };
-
-        const onDragStart = (event) => event.preventDefault();
-
-        const onWheel = (event) => {
-          const delta =
-            Math.abs(event.deltaX) > Math.abs(event.deltaY)
-              ? event.deltaX
-              : event.shiftKey
-                ? event.deltaY
-                : 0;
-          if (!delta) return;
-          event.preventDefault();
-          tween?.kill();
-          tween = gsap.to(state, {
-            raw: state.raw + (event.deltaMode === 1 ? delta * 16 : delta),
-            duration: 0.42,
-            ease: "power2.out",
-            onUpdate: render,
+        const scheduleAuto = (delay = REEL_DWELL) => {
+          cancelAuto();
+          if (!canAuto()) return;
+          autoCall = gsap.delayedCall(delay, () => {
+            autoCall = null;
+            if (!canAuto()) return;
+            turnTo(Math.round(state.pos) + 1);
           });
         };
 
-        const onKeyDown = (event) => {
-          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-          const step = itemStarts.length > 1 ? itemStarts[1] - itemStarts[0] : period;
-          const current = mod(state.raw, period);
-          const nearest = itemStarts.reduce(
-            (best, start) => {
-              const distance = Math.abs(shortest(current, start));
-              return distance < best.distance ? { distance, start } : best;
+        const finishAt = (target) => {
+          state.pos = mod(target);
+          render();
+        };
+
+        const turnTo = (target, duration = REEL_TURN) => {
+          const settled = Math.round(target);
+          cancelAuto();
+          if (turnTween) {
+            turnTween.kill();
+            turnTween = null;
+          }
+          turnTarget = settled;
+          turnTween = gsap.to(state, {
+            pos: settled,
+            duration,
+            ease: "reel-site",
+            onUpdate: render,
+            onComplete: () => {
+              turnTween = null;
+              turnTarget = null;
+              finishAt(settled);
+              scheduleAuto(REEL_DWELL);
             },
-            { distance: Infinity, start: 0 },
-          );
+          });
+        };
+
+        const step = (direction) => {
+          const base = turnTarget ?? Math.round(state.pos);
+          turnTo(base + direction);
+        };
+
+        const goTo = (index) => {
+          const base = turnTarget ?? Math.round(state.pos);
+          let delta = mod(index - mod(base));
+          if (delta > count / 2) delta -= count;
+          turnTo(base + delta);
+        };
+
+        const toggleAuto = () => {
+          autoEnabled = !autoEnabled;
+          setToggle();
+          if (!autoEnabled) {
+            cancelAuto();
+            return;
+          }
+          if (!turnTween) scheduleAuto(REEL_RESUME);
+        };
+
+        function detachPointer() {
+          window.removeEventListener("pointermove", onPointerMove);
+          window.removeEventListener("pointerup", onPointerUp);
+          window.removeEventListener("pointercancel", onPointerCancel);
+        }
+
+        function endPointerTracking() {
+          detachPointer();
+          pointer = null;
+          dragging = false;
+          delete reel.dataset.reelDragging;
+          delete stage.dataset.dragging;
+        }
+
+        function onPointerDown(event) {
+          if (pointer) return;
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          pointer = {
+            id: event.pointerId,
+            startX: event.clientX,
+            lastX: event.clientX,
+            lastT: performance.now(),
+          };
+          dragStartPos = state.pos;
+          velocity = 0;
+          dragging = false;
+          cancelAuto();
+          if (turnTween) {
+            turnTween.kill();
+            turnTween = null;
+            turnTarget = null;
+          }
+          window.addEventListener("pointermove", onPointerMove, { passive: false });
+          window.addEventListener("pointerup", onPointerUp);
+          window.addEventListener("pointercancel", onPointerCancel);
+        }
+
+        function onPointerMove(event) {
+          if (!pointer || event.pointerId !== pointer.id) return;
+          const dx = event.clientX - pointer.startX;
+          if (!dragging) {
+            if (Math.abs(dx) < 6) return;
+            dragging = true;
+            reel.dataset.reelDragging = "true";
+            stage.dataset.dragging = "true";
+            try {
+              stage.setPointerCapture(event.pointerId);
+            } catch {
+              // Pointer capture is an enhancement; window listeners keep tracking.
+            }
+          }
+          if (event.cancelable) event.preventDefault();
+          const now = performance.now();
+          const dt = Math.max(1, now - pointer.lastT);
+          const delta = (event.clientX - pointer.lastX) / dragUnit;
+          const instant = -delta / (dt / 1000);
+          velocity = velocity * 0.65 + instant * 0.35;
+          pointer.lastX = event.clientX;
+          pointer.lastT = now;
+          state.pos = dragStartPos - dx / dragUnit;
+          render();
+        }
+
+        function onPointerUp(event) {
+          if (!pointer || event.pointerId !== pointer.id) return;
+          const wasDragging = dragging;
+          const stale = performance.now() - pointer.lastT > 100;
+          const releaseVelocity = stale ? 0 : velocity;
+          endPointerTracking();
+          if (!wasDragging) {
+            const snapped = Math.round(state.pos);
+            if (Math.abs(state.pos - snapped) > 0.001) {
+              turnTo(snapped, REEL_TURN);
+            } else {
+              finishAt(snapped);
+              scheduleAuto(REEL_RESUME);
+            }
+            return;
+          }
+          suppressClickUntil = performance.now() + 180;
+          const projected = state.pos + clamp(releaseVelocity) * 0.18;
+          turnTo(Math.round(projected), REEL_TURN);
+        }
+
+        function onPointerCancel(event) {
+          if (!pointer || event.pointerId !== pointer.id) return;
+          endPointerTracking();
+          const snapped = Math.round(state.pos);
+          if (Math.abs(state.pos - snapped) > 0.001) turnTo(snapped, REEL_TURN);
+          else {
+            finishAt(snapped);
+            scheduleAuto(REEL_RESUME);
+          }
+        }
+
+        function onDragStart(event) {
           event.preventDefault();
-          rotateTo(nearest.start + (event.key === "ArrowRight" ? step : -step));
-        };
+        }
 
-        const onFocusIn = (event) => {
+        function onClickCapture(event) {
+          if (performance.now() < suppressClickUntil) {
+            suppressClickUntil = 0;
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }
+
+        function isKeyboardFocus(el) {
+          try {
+            return el.matches(":focus-visible");
+          } catch {
+            return true;
+          }
+        }
+
+        function onFocusIn(event) {
+          if (!isKeyboardFocus(event.target)) return;
+          focusPaused = true;
+          cancelAuto();
           const item = event.target.closest("[data-reel-item]");
-          if (!item || item.hasAttribute("data-reel-clone")) return;
-          focusItem(item);
-        };
+          if (!item) return;
+          const index = Number(item.dataset.reelIndex);
+          const base = turnTarget ?? Math.round(state.pos);
+          if (mod(base) !== index) goTo(index);
+        }
 
-        const onResize = () => measure();
+        function onFocusOut(event) {
+          if (!focusPaused) return;
+          if (event.relatedTarget && stage.contains(event.relatedTarget)) return;
+          focusPaused = false;
+          scheduleAuto(REEL_RESUME);
+        }
+
+        function onKeyDown(event) {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            step(-1);
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            step(1);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            goTo(0);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            goTo(count - 1);
+          }
+        }
+
+        const onPrev = () => step(-1);
+        const onNext = () => step(1);
+        const onToggle = () => toggleAuto();
+
+        function handleDotClick(event) {
+          const index = Number(event.currentTarget.dataset.reelDot);
+          if (Number.isFinite(index)) goTo(index);
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            if (inView) {
+              scheduleAuto(REEL_DWELL);
+            } else {
+              cancelAuto();
+            }
+          },
+          { threshold: 0.35 },
+        );
+        const resizeObserver = new ResizeObserver(measure);
 
         reel.dataset.reelReady = "true";
+        stage.tabIndex = 0;
+        setToggle();
         measure();
+        observer.observe(stage);
+        resizeObserver.observe(rig);
 
-        reel.addEventListener("pointerdown", onPointerDown);
-        window.addEventListener("pointermove", onPointerMove);
-        window.addEventListener("pointerup", endDrag);
-        window.addEventListener("pointercancel", endDrag);
-        reel.addEventListener("click", onClickCapture, true);
-        reel.addEventListener("dragstart", onDragStart);
-        reel.addEventListener("wheel", onWheel, { passive: false });
-        reel.addEventListener("keydown", onKeyDown);
-        reel.addEventListener("focusin", onFocusIn);
-        window.addEventListener("resize", onResize);
-        const resizeObserver = new ResizeObserver(onResize);
-        resizeObserver.observe(reel);
+        stage.addEventListener("pointerdown", onPointerDown);
+        stage.addEventListener("dragstart", onDragStart);
+        stage.addEventListener("click", onClickCapture, true);
+        stage.addEventListener("keydown", onKeyDown);
+        stage.addEventListener("focusin", onFocusIn);
+        stage.addEventListener("focusout", onFocusOut);
+        if (prevBtn) prevBtn.addEventListener("click", onPrev);
+        if (nextBtn) nextBtn.addEventListener("click", onNext);
+        if (toggleBtn) toggleBtn.addEventListener("click", onToggle);
+        dots.forEach((dot) => dot.addEventListener("click", handleDotClick));
 
         return () => {
-          tween?.kill();
-          reel.removeEventListener("pointerdown", onPointerDown);
-          window.removeEventListener("pointermove", onPointerMove);
-          window.removeEventListener("pointerup", endDrag);
-          window.removeEventListener("pointercancel", endDrag);
-          reel.removeEventListener("click", onClickCapture, true);
-          reel.removeEventListener("dragstart", onDragStart);
-          reel.removeEventListener("wheel", onWheel);
-          reel.removeEventListener("keydown", onKeyDown);
-          reel.removeEventListener("focusin", onFocusIn);
-          window.removeEventListener("resize", onResize);
+          cancelAuto();
+          if (turnTween) turnTween.kill();
+          turnTween = null;
+          detachPointer();
+          observer.disconnect();
           resizeObserver.disconnect();
-          gsap.set(track, { clearProps: "transform" });
-          delete reel.dataset.dragging;
+          stage.removeEventListener("pointerdown", onPointerDown);
+          stage.removeEventListener("dragstart", onDragStart);
+          stage.removeEventListener("click", onClickCapture, true);
+          stage.removeEventListener("keydown", onKeyDown);
+          stage.removeEventListener("focusin", onFocusIn);
+          stage.removeEventListener("focusout", onFocusOut);
+          if (prevBtn) prevBtn.removeEventListener("click", onPrev);
+          if (nextBtn) nextBtn.removeEventListener("click", onNext);
+          if (toggleBtn) toggleBtn.removeEventListener("click", onToggle);
+          dots.forEach((dot) => dot.removeEventListener("click", handleDotClick));
           delete reel.dataset.reelReady;
+          delete reel.dataset.reelAuto;
+          delete reel.dataset.reelDragging;
+          delete stage.dataset.dragging;
+          stage.removeAttribute("tabindex");
+          rig.style.transform = "";
+          items.forEach((item) => {
+            item.style.transform = "";
+            item.removeAttribute("data-active");
+          });
+          dots.forEach((dot) => {
+            delete dot.dataset.active;
+            dot.removeAttribute("aria-current");
+          });
+          if (toggleBtn) toggleBtn.textContent = "Pause";
+          if (currentEl) currentEl.textContent = "01";
+          if (nameEl) nameEl.textContent = identityImages[0]?.title ?? "";
         };
       });
 
       return () => mm.revert();
     },
     { scope: rootRef },
-  );
-
-  const renderReelItem = (item, index, clone) => (
-    <figure
-      key={`${clone ? "clone" : "build"}-${item.slug}`}
-      className={`${s.reelItem}${clone ? ` ${s.reelClone}` : ""}`}
-      data-reel-item
-      data-reel-index={index}
-      data-reel-clone={clone ? "true" : undefined}
-      aria-hidden={clone ? "true" : undefined}
-    >
-      <div className={`${s.reelMedia}${item.kind === "mark" ? ` ${s.reelMediaMark}` : ""}`}>
-        {item.kind === "mark" ? (
-          <div className={s.reelMark} role="img" aria-label={item.imageAlt}>
-            <span className={s.reelMarkKicker} aria-hidden="true">
-              Local embeddings · CPU
-            </span>
-            <CareerLensMark size="lg" />
-            <span className={s.reelMarkFoot} aria-hidden="true">
-              Semantic job matching
-            </span>
-          </div>
-        ) : (
-          <>
-            <Image
-              src={item.image}
-              alt={clone ? "" : item.imageAlt}
-              fill
-              sizes="(max-width: 899px) 82vw, 44vw"
-              draggable={false}
-            />
-            {item.slug === "retailflow" ? (
-              <span className={s.reelBrand}>
-                <RetailFlowMark />
-              </span>
-            ) : null}
-          </>
-        )}
-        <span className={s.reelIndex} aria-hidden="true">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        {!clone && item.caseStudy ? (
-          <Link
-            href={item.caseStudy}
-            className={s.reelMediaLink}
-            aria-label={`Open the ${item.title} case study`}
-          />
-        ) : null}
-      </div>
-      <figcaption className={s.reelCap}>
-        <div className={s.reelCapHead}>
-          <span className={s.reelTitle}>{item.title}</span>
-          <span className={s.reelMeta}>
-            {item.category} · {item.status}
-          </span>
-        </div>
-        {!clone && (item.caseStudy || item.repo || item.live) ? (
-          <div className={s.reelLinks}>
-            {item.caseStudy ? (
-              <Link href={item.caseStudy} className={s.reelLink}>
-                Case study <Arrow />
-              </Link>
-            ) : null}
-            {item.repo ? (
-              <a
-                href={item.repo.url}
-                className={s.reelLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub <Arrow />
-              </a>
-            ) : null}
-            {item.live ? (
-              <a
-                href={item.live}
-                className={s.reelLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Live site <Arrow />
-              </a>
-            ) : null}
-          </div>
-        ) : null}
-      </figcaption>
-    </figure>
   );
 
   return (
@@ -822,28 +907,168 @@ export default function HomeExperience({ featured, identityImages, identityNotes
               </dl>
             </div>
 
-            <div className={s.reel}>
+            <div className={s.reel} data-reel-root>
               <div className={s.reelHead}>
                 <p className={s.reelLabel}>Real screens / real builds</p>
-                <p className={s.reelHint}>
-                  <span className={s.reelHintDesktop}>Drag, swipe or scroll to rotate</span>
-                  <span className={s.reelHintMobile}>Swipe to browse</span>
-                </p>
+                <div className={s.reelControls}>
+                  <p className={s.reelHint}>
+                    <span className={s.reelHintDesktop}>Auto-rotating / drag to turn</span>
+                    <span className={s.reelHintMobile}>Auto-rotating / swipe</span>
+                  </p>
+                  <div className={s.reelButtons}>
+                    <button
+                      type="button"
+                      className={s.reelBtn}
+                      data-reel-prev
+                      aria-label="Previous build"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      className={`${s.reelBtn} ${s.reelBtnWide}`}
+                      data-reel-toggle
+                      aria-label="Pause auto-rotation"
+                    >
+                      Pause
+                    </button>
+                    <button
+                      type="button"
+                      className={s.reelBtn}
+                      data-reel-next
+                      aria-label="Next build"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div
-                className={s.reelViewport}
-                data-reel
-                role="region"
-                aria-label="Project builds"
-                tabIndex={0}
-              >
-                <div className={s.reelTrack} data-reel-track>
-                  {[0, 1, 2].map((copy) => (
-                    <Fragment key={copy}>
-                      {identityImages.map((item, index) =>
-                        renderReelItem(item, index, copy !== 1),
-                      )}
-                    </Fragment>
+              <div className={s.reelViewport}>
+                <div
+                  className={s.reelStage}
+                  data-reel
+                  role="group"
+                  aria-roledescription="carousel"
+                  aria-label="Project build reel"
+                >
+                  <div className={s.reelRig} data-reel-rig>
+                    {identityImages.map((item, index) => (
+                      <figure
+                        key={item.slug}
+                        className={s.reelItem}
+                        data-reel-item
+                        data-reel-index={index}
+                      >
+                        <div
+                          className={`${s.reelMedia} ${
+                            item.kind === "mark" ? s.reelMediaMark : ""
+                          }`}
+                        >
+                          {item.kind === "mark" ? (
+                            <div
+                              className={s.reelMark}
+                              role="img"
+                              aria-label={item.imageAlt}
+                            >
+                              <span className={s.reelMarkKicker} aria-hidden="true">
+                                Local embeddings · CPU
+                              </span>
+                              <CareerLensMark size="lg" />
+                              <span className={s.reelMarkFoot} aria-hidden="true">
+                                Semantic job matching
+                              </span>
+                            </div>
+                          ) : (
+                            <>
+                              <Image
+                                src={item.image}
+                                alt={item.imageAlt}
+                                fill
+                                sizes="(max-width: 899px) 76vw, 44vw"
+                                draggable={false}
+                              />
+                              {item.slug === "retailflow" ? (
+                                <span className={s.reelBrand}>
+                                  <RetailFlowMark />
+                                </span>
+                              ) : null}
+                            </>
+                          )}
+                          <span className={s.reelIndex} aria-hidden="true">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                          {item.caseStudy ? (
+                            <Link
+                              href={item.caseStudy}
+                              className={s.reelMediaLink}
+                              aria-label={`Open the ${item.title} case study`}
+                            />
+                          ) : null}
+                        </div>
+                        <figcaption className={s.reelCap}>
+                          <div className={s.reelCapHead}>
+                            <span className={s.reelTitle}>{item.title}</span>
+                            <span className={s.reelMeta}>
+                              {item.category} · {item.status}
+                            </span>
+                          </div>
+                          {item.caseStudy || item.repo || item.live ? (
+                            <div className={s.reelLinks}>
+                              {item.caseStudy ? (
+                                <Link href={item.caseStudy} className={s.reelLink}>
+                                  Case study <Arrow />
+                                </Link>
+                              ) : null}
+                              {item.repo ? (
+                                <a
+                                  href={item.repo.url}
+                                  className={s.reelLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  GitHub <Arrow />
+                                </a>
+                              ) : null}
+                              {item.live ? (
+                                <a
+                                  href={item.live}
+                                  className={s.reelLink}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  Live site <Arrow />
+                                </a>
+                              ) : null}
+                            </div>
+                          ) : null}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className={s.reelFoot}>
+                <p className={s.reelNow} aria-hidden="true">
+                  <span>
+                    <span data-reel-current>01</span> /{" "}
+                    {String(identityImages.length).padStart(2, "0")}
+                  </span>
+                  <span className={s.reelNowName} data-reel-name>
+                    {identityImages[0]?.title}
+                  </span>
+                </p>
+                <div className={s.reelSteps} role="group" aria-label="Choose a build">
+                  {identityImages.map((item, index) => (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      className={s.reelStep}
+                      data-reel-dot={index}
+                      aria-label={`Show ${item.title}`}
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </button>
                   ))}
                 </div>
               </div>

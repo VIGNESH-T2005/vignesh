@@ -818,13 +818,16 @@
 
 /* Reel */
 .reel {
+  --reel-face-w: clamp(340px, 44vw, 600px);
+  --reel-cap: 88px;
+  --reel-face-h: calc(var(--reel-face-w) * 0.5 + var(--reel-cap));
   margin-top: clamp(64px, 9vw, 120px);
 }
 
 .reelHead {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--home-line);
@@ -838,37 +841,148 @@
   color: var(--home-text);
 }
 
+.reelControls {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.reel[data-reel-ready="true"] .reelControls {
+  display: flex;
+}
+
 .reelHint {
+  margin: 0;
   font-family: var(--home-mono);
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--home-dim);
+  color: var(--home-muted);
 }
 
 .reelHintMobile {
   display: none;
 }
 
-.reelViewport {
-  margin-top: 24px;
-  overflow: hidden;
+.reelButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.reelTrack {
-  display: flex;
-  gap: clamp(16px, 2vw, 28px);
-  width: max-content;
+.reelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid var(--home-line-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--home-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--home-text);
+  cursor: pointer;
+  transition:
+    color 180ms var(--home-ease),
+    border-color 180ms var(--home-ease),
+    background-color 180ms var(--home-ease);
+}
+
+.reelBtn:hover {
+  color: var(--home-yellow);
+  border-color: var(--home-yellow);
+}
+
+.reelBtnWide {
+  min-width: 58px;
+  padding-inline: 10px;
+}
+
+.reelViewport {
+  margin-top: 24px;
+}
+
+/* Static fallback: server render, no-JS and reduced-motion readers get a
+   plain grid of every build instead of a horizontal scroller. */
+.reelStage {
+  position: relative;
+}
+
+.reelRig {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .reelItem {
-  flex: none;
-  width: clamp(300px, 42vw, 640px);
   margin: 0;
+  min-width: 0;
 }
 
-.reelClone {
-  display: none;
+/* Motion + JS: the rig becomes a prism of build cards. */
+.reel[data-reel-ready="true"] .reelStage {
+  height: calc(var(--reel-face-h) * 1.14 + 24px);
+  perspective: 1500px;
+  perspective-origin: 50% 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reel[data-reel-ready="true"] .reelStage[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+.reel[data-reel-ready="true"] .reelStage:focus-visible {
+  outline: 1px solid var(--home-yellow);
+  outline-offset: 2px;
+}
+
+.reel[data-reel-ready="true"] .reelRig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: var(--reel-face-w);
+  height: var(--reel-face-h);
+  margin-left: calc(var(--reel-face-w) / -2);
+  margin-top: calc(var(--reel-face-h) / -2);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.reel[data-reel-ready="true"] .reelItem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: var(--home-bg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.reel[data-reel-ready="true"] .reelItem[data-active="true"] .reelMedia {
+  border-color: rgba(227, 181, 5, 0.55);
+}
+
+.reel[data-reel-ready="true"] .reelItem[data-active="true"] .reelIndex {
+  background: var(--home-yellow);
+  border-color: var(--home-yellow);
+  color: var(--home-bg);
 }
 
 .reelMedia {
@@ -1023,6 +1137,77 @@
   text-transform: uppercase;
   color: var(--home-dim);
   text-align: right;
+}
+
+.reelFoot {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--home-line);
+}
+
+.reel[data-reel-ready="true"] .reelFoot {
+  display: flex;
+}
+
+.reelNow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  font-family: var(--home-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--home-dim);
+}
+
+.reelNow [data-reel-current] {
+  color: var(--home-yellow);
+}
+
+.reelNowName {
+  color: var(--home-text);
+}
+
+.reelSteps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reelStep {
+  min-width: 38px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--home-line-strong);
+  border-radius: 2px;
+  background: transparent;
+  font-family: var(--home-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--home-dim);
+  cursor: pointer;
+  transition:
+    color 180ms var(--home-ease),
+    border-color 180ms var(--home-ease);
+}
+
+.reelStep:hover {
+  color: var(--home-text);
+  border-color: var(--home-line-strong);
+}
+
+.reelStep[data-active="true"] {
+  color: var(--home-yellow);
+  border-color: var(--home-yellow);
 }
 
 /* ---------------- 03 Selected Projects ---------------- */
@@ -2257,6 +2442,11 @@
     margin-top: 0;
   }
 
+  .reel {
+    --reel-face-w: min(76vw, 360px);
+    --reel-cap: 108px;
+  }
+
   .reelHintDesktop {
     display: none;
   }
@@ -2268,27 +2458,30 @@
   .reelHead {
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 10px;
+  }
+
+  .reelControls {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .reelHint {
     text-align: left;
   }
 
-  .reelViewport {
-    overflow-x: auto;
-    margin-inline: calc(var(--home-pad) * -1);
-    padding-inline: var(--home-pad);
-    padding-bottom: 8px;
-    scrollbar-width: none;
+  .reelRig {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
-  .reelViewport::-webkit-scrollbar {
-    display: none;
+  .reel[data-reel-ready="true"] .reelStage {
+    perspective: 1100px;
   }
 
-  .reelItem {
-    width: min(82vw, 520px);
+  .reelStep {
+    min-width: 40px;
+    height: 38px;
   }
 
   .projectsHead,
@@ -2414,6 +2607,10 @@
 
   .reelMeta {
     text-align: left;
+  }
+
+  .reelLinks {
+    gap: 2px 16px;
   }
 
   .projectMeta {
@@ -2586,28 +2783,11 @@
   }
 }
 
-/* Desktop reel: drag/swipe a recycled track; mobile and reduced-motion
-   readers keep the native horizontal scroller. */
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
-  .reelViewport[data-reel-ready="true"] .reelClone {
-    display: block;
-  }
-
-  .reelViewport[data-reel-ready="true"] {
-    overflow: clip;
-    cursor: grab;
-    touch-action: pan-y;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-
-  .reelViewport[data-dragging="true"] {
-    cursor: grabbing;
-  }
-
-  .reelViewport:focus-visible {
-    outline: 1px solid var(--home-yellow);
-    outline-offset: 4px;
+/* Narrow phones wrap the caption meta and links; give them the height so the
+   media stays 2:1 on every face. */
+@media (max-width: 340px) {
+  .reel {
+    --reel-cap: 136px;
   }
 }
 
@@ -2617,12 +2797,6 @@
   .home *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
-  }
-
-  /* No scroll-driven track without motion: let the reel scroll natively. */
-  .reelViewport {
-    overflow-x: auto;
-    padding-bottom: 8px;
   }
 
   /* The pinned finale is a scroll payoff. Without the pin it would stay
