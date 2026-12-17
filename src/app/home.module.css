@@ -92,8 +92,8 @@
 .projectTitle .splitWord,
 .contactTitle .splitWord,
 .statNumber .splitWord {
-  padding: 0.08em 0.03em 0.14em;
-  margin: -0.08em -0.03em -0.14em;
+  padding: 0.16em 0.14em 0.14em;
+  margin: -0.16em -0.14em -0.14em;
 }
 
 /* ---------------- Navigation ---------------- */
@@ -441,8 +441,8 @@
 .heroLine {
   display: block;
   overflow: hidden;
-  padding: 0.05em 0.08em 0.14em;
-  margin: -0.05em -0.08em -0.14em;
+  padding: 0.3em 0.35em;
+  margin: -0.3em -0.35em;
 }
 
 .heroHello {
@@ -556,6 +556,12 @@
 
 .heroScroll span {
   color: var(--home-red);
+}
+
+/* Keep the scroll cue to the left of the fixed assistant launcher on the
+   first screen, where both share the bottom-right corner. */
+.heroScroll {
+  margin-right: 224px;
 }
 
 .heroFinale {
@@ -2397,6 +2403,19 @@
   gap: 12px;
 }
 
+/* Desktop contact CTAs: equal width, flush to the right page edge so the
+   pair reads as one block instead of two loose buttons. */
+@media (min-width: 900px) {
+  .contactActions {
+    align-items: flex-end;
+  }
+
+  .contactActions .btnPrimary,
+  .contactActions .btnGhost {
+    width: min(100%, 220px);
+  }
+}
+
 .footerGrid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
@@ -2451,7 +2470,9 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 16px;
-  padding-block: 20px 28px;
+  /* Extra bottom room so the fixed assistant launcher never covers the
+     footer line or the Back to top link at the end of the page. */
+  padding-block: 20px 88px;
   border-top: 1px solid var(--home-line);
   font-family: var(--home-mono);
   font-size: 10px;
@@ -2972,12 +2993,22 @@
     width: 100%;
     padding-inline: 12px;
   }
+
+  .footerBottom {
+    padding-bottom: 76px;
+  }
 }
 
 @media (max-width: 480px) {
   .facts > div {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+
+  /* Keep the finale statement inside the page margins on phones instead of
+     bleeding past the viewport edge. */
+  .finaleTitle {
+    font-size: clamp(32px, 12vw, 58px);
   }
 
   .btnPrimary,
@@ -2997,6 +3028,34 @@
 
   .footerGrid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Narrow phones: keep the reel footer counter and steps on one row, and the
+   two ghost hero actions on a single line each. */
+@media (max-width: 359px) {
+  .reelFoot {
+    gap: 8px;
+  }
+
+  .reelSteps {
+    gap: 4px;
+  }
+
+  .reelStep {
+    min-width: 32px;
+    padding-inline: 4px;
+  }
+}
+
+@media (max-width: 340px) {
+  .heroActions {
+    gap: 8px;
+  }
+
+  .heroActions .btnGhost {
+    gap: 6px;
+    padding-inline: 8px;
   }
 }
 
