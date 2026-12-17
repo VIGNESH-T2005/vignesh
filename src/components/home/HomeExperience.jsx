@@ -24,34 +24,34 @@ const WALLS = [
 
 const TUNNEL_ROWS = {
   left: [
-    ["REACT", "NODE.JS", "POSTGRESQL"],
-    ["ASP.NET CORE", "JAVA", "DSA"],
-    ["TYPESCRIPT", "EXPRESS", "PRISMA"],
-    ["FULL-STACK", "DEVELOPER", "SQL"],
+    ["REACT", "PRISMA"],
+    ["ASP.NET CORE", "C#"],
+    ["TYPESCRIPT", "STRIPE"],
+    [],
   ],
   right: [
-    ["POSTGRESQL", "REACT", "NODE.JS"],
-    ["DSA", "ASP.NET CORE", "JAVA"],
-    ["PRISMA", "TYPESCRIPT", "EXPRESS"],
-    ["NEXT.JS", "MONGODB", "TAILWIND CSS"],
+    ["NODE.JS", "JAVA"],
+    ["POSTGRESQL", "NEXT.JS"],
+    ["PRISMA", "TAILWIND CSS"],
+    [],
   ],
   top: [
     ["REACT", "NODE.JS"],
-    ["ASP.NET CORE", "JAVA"],
-    ["FULL-STACK", "DEVELOPER"],
-    ["POSTGRESQL", "SQL"],
-    ["TYPESCRIPT", "DSA"],
-    ["EXPRESS", "PRISMA"],
-    ["JAVASCRIPT", "REACT"],
+    [],
+    [],
+    ["JAVA"],
+    [],
+    [],
+    ["NEXT.JS", "STRIPE"],
   ],
   bottom: [
-    ["FULL-STACK DEVELOPER"],
-    ["REACT", "POSTGRESQL"],
-    ["ASP.NET CORE", "NODE.JS"],
-    ["JAVA", "DSA", "TYPESCRIPT"],
-    ["EXPRESS", "PRISMA", "SQL"],
-    ["MONGODB", "JAVASCRIPT"],
-    ["TAILWIND CSS", "NEXT.JS"],
+    ["ASP.NET CORE", "C#"],
+    [],
+    [],
+    ["POSTGRESQL"],
+    [],
+    [],
+    ["TYPESCRIPT", "TAILWIND CSS"],
   ],
 };
 
@@ -390,11 +390,11 @@ export default function HomeExperience({ featured, identityImages, identityNotes
               <div className={s.heroCopy}>
                 <div ref={copyInnerRef} className={s.heroCopyInner}>
                   <p className={s.heroKicker} data-hero-kicker>
-                    <span>Full Stack Developer</span>
+                    <span>Software Developer</span>
                     <span className={s.kickerMark} aria-hidden="true">
                       /
                     </span>
-                    <span>Portfolio 2026</span>
+                    <span>Full-Stack</span>
                   </p>
 
                   <h1 className={s.heroTitle}>
@@ -412,13 +412,13 @@ export default function HomeExperience({ featured, identityImages, identityNotes
 
                   <div className={s.heroLine}>
                     <p className={s.heroStatement} data-hero-line>
-                      I BUILD <span className={s.accentText}>DIGITAL</span> EXPERIENCES.
+                      I BUILD <span className={s.accentText}>SYSTEMS</span> THAT SHIP.
                     </p>
                   </div>
 
                   <p className={s.heroDesc} data-hero-desc>
-                    Full Stack Developer crafting practical digital products through code,
-                    creativity and engineering.
+                    Full-stack developer building multi-tenant web apps, payment workflows, and
+                    local ML tools with React, ASP.NET Core, Node.js, and PostgreSQL.
                   </p>
 
                   <div className={s.heroActions} data-hero-actions>
@@ -463,8 +463,8 @@ export default function HomeExperience({ featured, identityImages, identityNotes
                 <span>01 → 02</span> / My Identity
               </p>
               <p className={s.finaleTitle}>
-                <span className={s.finaleLine}>YOUR DIGITAL</span>
-                <span className={`${s.finaleLine} ${s.finaleLineAccent}`}>WORLD.</span>
+                <span className={s.finaleLine}>PRODUCTION CODE</span>{" "}
+                <span className={`${s.finaleLine} ${s.finaleLineAccent}`}>&amp; TRADE-OFFS.</span>
               </p>
               <p className={s.finaleCue}>
                 Keep scrolling <span>↓</span>
@@ -763,9 +763,9 @@ export default function HomeExperience({ featured, identityImages, identityNotes
 
             <div className={s.githubHead}>
               <h2 className={s.displayHead}>
-                <SplitText text="OPEN SOURCE," as="span" className={s.headLine} />
+                <SplitText text="COMMITS" as="span" className={s.headLine} />{" "}
                 <SplitText
-                  text="IN PUBLIC."
+                  text="& CODE."
                   as="span"
                   className={`${s.headLine} ${s.accentText}`}
                 />
@@ -883,9 +883,9 @@ export default function HomeExperience({ featured, identityImages, identityNotes
             </div>
 
             <h2 className={s.contactTitle}>
-              <SplitText text="LET'S MAKE" mode="chars" as="span" className={s.contactLine} />
+              <SplitText text="LET'S BUILD" mode="chars" as="span" className={s.contactLine} />{" "}
               <SplitText
-                text="IT REAL."
+                text="TOGETHER."
                 mode="chars"
                 as="span"
                 className={`${s.contactLine} ${s.contactLineAccent}`}

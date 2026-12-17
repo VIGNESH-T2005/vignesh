@@ -7,7 +7,7 @@ import { fmtDate } from "@/lib/cache";
 export const metadata = {
   title: { absolute: "Vignesh T — Full Stack Developer" },
   description:
-    "Full Stack Developer crafting practical digital products through code, creativity and engineering. Selected work: RetailFlow, CareerLens and HRC TECH, plus public GitHub activity for VIGNESH-T2005.",
+    "Full-stack developer building multi-tenant web apps, payment workflows, and local ML tools with React, ASP.NET Core, Node.js, and PostgreSQL. Selected work: RetailFlow, CareerLens and HRC TECH, plus public GitHub activity for VIGNESH-T2005.",
   alternates: { canonical: "/" },
 };
 
