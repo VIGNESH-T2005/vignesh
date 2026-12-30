@@ -1,14 +1,14 @@
 {
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-30",
   "username": "VIGNESH-T2005",
-  "followers": 2,
+  "followers": 3,
   "totals": {
-    "publicRepos": 21,
-    "commits": 356,
-    "activeDays": 111,
+    "publicRepos": 20,
+    "commits": 321,
+    "activeDays": 121,
     "firstCommit": "2025-06-21",
-    "lastCommit": "2026-12-16",
-    "stars": 16
+    "lastCommit": "2026-12-19",
+    "stars": 14
   },
   "daily": {
     "2025-06-21": 2,
@@ -63,24 +63,8 @@
     "2026-09-15": 1,
     "2026-09-16": 1,
     "2026-09-18": 1,
-    "2026-09-19": 1,
-    "2026-09-20": 8,
-    "2026-09-21": 1,
-    "2026-09-22": 5,
-    "2026-09-23": 5,
-    "2026-09-24": 2,
-    "2026-09-25": 12,
-    "2026-09-26": 4,
-    "2026-09-27": 2,
-    "2026-09-28": 2,
-    "2026-09-29": 1,
-    "2026-09-30": 4,
-    "2026-10-01": 3,
-    "2026-10-02": 2,
-    "2026-10-03": 2,
-    "2026-10-04": 3,
-    "2026-10-05": 1,
-    "2026-10-06": 4,
+    "2026-09-28": 1,
+    "2026-10-01": 2,
     "2026-10-07": 3,
     "2026-10-08": 1,
     "2026-10-13": 4,
@@ -88,7 +72,6 @@
     "2026-10-16": 1,
     "2026-10-20": 1,
     "2026-10-28": 2,
-    "2026-11-03": 1,
     "2026-11-12": 1,
     "2026-11-29": 1,
     "2026-12-01": 3,
@@ -100,32 +83,13 @@
     "2026-12-12": 3,
     "2026-12-13": 5,
     "2026-12-14": 7,
-    "2026-12-15": 11,
-    "2026-12-16": 1
+    "2026-12-15": 13,
+    "2026-12-16": 10,
+    "2026-12-17": 7,
+    "2026-12-18": 1,
+    "2026-12-19": 6
   },
   "repos": [
-    {
-      "name": "VIGNESH-T2005",
-      "description": "Welcome to my GitHub! I'm Vignesh T, an aspiring Java, MERN Stack, and AI-integrated applications. Here you'll find my projects, coding practice, and the technologies I'm exploring as I work toward becoming a professional full-stack developer.",
-      "summary": "Welcome to my GitHub! I'm Vignesh T, an aspiring Java, MERN Stack, and AI-integrated applications. Here you'll find my projects, coding practice, and the technologies I'm exploring as I work toward becoming a professional full-stack developer.",
-      "homepage": "",
-      "url": "https://github.com/VIGNESH-T2005/VIGNESH-T2005",
-      "language": null,
-      "topics": [
-        "about-me",
-        "github-stats",
-        "profile-readme",
-        "readme"
-      ],
-      "createdAt": "2026-05-08",
-      "pushedAt": "2026-12-16",
-      "stars": 0,
-      "commits": 41,
-      "firstCommit": "2026-05-08",
-      "lastCommit": "2026-12-16",
-      "activeDays": 13,
-      "languages": []
-    },
     {
       "name": "vignesh",
       "description": "A sleek, interactive portfolio website that goes beyond static pages — featuring an AI-powered chatbot that understands my projects, skills, and experience to answer visitor questions in real time. Built with a modern full-stack setup using Next.js App Router, animated with Framer Motion, and styled with Tailwind CSS v4.",
@@ -141,20 +105,76 @@
         "portfolio"
       ],
       "createdAt": "2026-05-13",
-      "pushedAt": "2026-12-15",
+      "pushedAt": "2026-12-30",
       "stars": 2,
-      "commits": 45,
+      "commits": 61,
       "firstCommit": "2026-06-04",
-      "lastCommit": "2026-12-15",
-      "activeDays": 10,
+      "lastCommit": "2026-12-17",
+      "activeDays": 12,
       "languages": [
         {
           "name": "JavaScript",
-          "bytes": 202308
+          "bytes": 275249
         },
         {
           "name": "CSS",
-          "bytes": 123536
+          "bytes": 149958
+        }
+      ]
+    },
+    {
+      "name": "VIGNESH-T2005",
+      "description": "Welcome to my GitHub! I'm Vignesh T, an aspiring Java, MERN Stack, and AI-integrated applications. Here you'll find my projects, coding practice, and the technologies I'm exploring as I work toward becoming a professional full-stack developer.",
+      "summary": "Welcome to my GitHub! I'm Vignesh T, an aspiring Java, MERN Stack, and AI-integrated applications. Here you'll find my projects, coding practice, and the technologies I'm exploring as I work toward becoming a professional full-stack developer.",
+      "homepage": "",
+      "url": "https://github.com/VIGNESH-T2005/VIGNESH-T2005",
+      "language": null,
+      "topics": [
+        "about-me",
+        "github-stats",
+        "profile-readme",
+        "readme"
+      ],
+      "createdAt": "2026-05-08",
+      "pushedAt": "2026-12-30",
+      "stars": 0,
+      "commits": 41,
+      "firstCommit": "2026-05-08",
+      "lastCommit": "2026-12-16",
+      "activeDays": 13,
+      "languages": []
+    },
+    {
+      "name": "shop",
+      "description": "",
+      "summary": "ShopZone is a full-stack Indian multi-category online store built with the MERN stack. It is a complete, production-style demo: an editorial storefront, a 100-product catalogue with real photography, server-side INR pricing with GST, guest ",
+      "homepage": "https://shop-dun-pi-57.vercel.app",
+      "url": "https://github.com/VIGNESH-T2005/shop",
+      "language": "TypeScript",
+      "topics": [],
+      "createdAt": "2026-10-28",
+      "pushedAt": "2026-12-19",
+      "stars": 0,
+      "commits": 9,
+      "firstCommit": "2026-10-28",
+      "lastCommit": "2026-12-19",
+      "activeDays": 3,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "bytes": 772993
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 41328
+        },
+        {
+          "name": "CSS",
+          "bytes": 5098
+        },
+        {
+          "name": "HTML",
+          "bytes": 2203
         }
       ]
     },
@@ -176,20 +196,20 @@
         "retail-management"
       ],
       "createdAt": "2026-12-01",
-      "pushedAt": "2026-12-14",
+      "pushedAt": "2026-12-16",
       "stars": 1,
-      "commits": 31,
+      "commits": 33,
       "firstCommit": "2026-12-01",
-      "lastCommit": "2026-12-14",
-      "activeDays": 8,
+      "lastCommit": "2026-12-16",
+      "activeDays": 9,
       "languages": [
         {
           "name": "TypeScript",
-          "bytes": 1998000
+          "bytes": 2118237
         },
         {
           "name": "PLpgSQL",
-          "bytes": 156602
+          "bytes": 161222
         },
         {
           "name": "CSS",
@@ -243,84 +263,6 @@
         {
           "name": "HTML",
           "bytes": 449
-        }
-      ]
-    },
-    {
-      "name": "hrc-tech",
-      "description": "HRC TECH is a secure e-learning platform that allows students to purchase and access online courses, while administrators manage courses, content, users, quizzes, and payments through a protected system",
-      "summary": "HRC TECH is a secure e-learning platform that allows students to purchase and access online courses, while administrators manage courses, content, users, quizzes, and payments through a protected system",
-      "homepage": "",
-      "url": "https://github.com/VIGNESH-T2005/hrc-tech",
-      "language": "C#",
-      "topics": [
-        "asp-net-core-web-api",
-        "csharp",
-        "dotnet",
-        "entity-framework-core",
-        "postgresql"
-      ],
-      "createdAt": "2026-09-19",
-      "pushedAt": "2026-11-03",
-      "stars": 2,
-      "commits": 60,
-      "firstCommit": "2026-09-19",
-      "lastCommit": "2026-11-03",
-      "activeDays": 19,
-      "languages": [
-        {
-          "name": "C#",
-          "bytes": 262267
-        },
-        {
-          "name": "JavaScript",
-          "bytes": 112524
-        },
-        {
-          "name": "CSS",
-          "bytes": 3770
-        },
-        {
-          "name": "Dockerfile",
-          "bytes": 1736
-        },
-        {
-          "name": "HTML",
-          "bytes": 320
-        }
-      ]
-    },
-    {
-      "name": "shop",
-      "description": "",
-      "summary": "A production-style MERN e-commerce platform: catalog, server-priced cart, Stripe Checkout with a verified webhook, orders, Google sign-in, and an admin dashboard.",
-      "homepage": "https://shop-dun-pi-57.vercel.app",
-      "url": "https://github.com/VIGNESH-T2005/shop",
-      "language": "TypeScript",
-      "topics": [],
-      "createdAt": "2026-10-28",
-      "pushedAt": "2026-10-28",
-      "stars": 0,
-      "commits": 2,
-      "firstCommit": "2026-10-28",
-      "lastCommit": "2026-10-28",
-      "activeDays": 1,
-      "languages": [
-        {
-          "name": "TypeScript",
-          "bytes": 270181
-        },
-        {
-          "name": "CSS",
-          "bytes": 2810
-        },
-        {
-          "name": "HTML",
-          "bytes": 1166
-        },
-        {
-          "name": "JavaScript",
-          "bytes": 825
         }
       ]
     },
