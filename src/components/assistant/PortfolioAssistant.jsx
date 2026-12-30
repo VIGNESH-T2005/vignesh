@@ -18,6 +18,7 @@ const GREETING = `Hi. I answer questions about ${SITE.name}'s projects, stack, e
 // Floating portfolio assistant. The API key stays on the server (/api/chat).
 export default function PortfolioAssistant() {
   const [open, setOpen] = useState(false);
+  const widgetRef = useRef(null);
   const launcherRef = useRef(null);
   const inputRef = useRef(null);
   const logRef = useRef(null);
@@ -49,8 +50,29 @@ export default function PortfolioAssistant() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, close]);
 
+  // Pause the launcher's looping animations while the page is scrolling so
+  // their per-frame style ticks do not compete with the scroll timeline.
+  useEffect(() => {
+    const widget = widgetRef.current;
+    if (!widget) return undefined;
+    let settle = 0;
+    const onScroll = () => {
+      if (widget.dataset.scrolling !== "true") widget.dataset.scrolling = "true";
+      window.clearTimeout(settle);
+      settle = window.setTimeout(() => {
+        delete widget.dataset.scrolling;
+      }, 180);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(settle);
+      delete widget.dataset.scrolling;
+    };
+  }, []);
+
   return (
-    <div className={s.widget}>
+    <div ref={widgetRef} className={s.widget}>
       {open ? (
         <section
           id="portfolio-assistant-panel"
