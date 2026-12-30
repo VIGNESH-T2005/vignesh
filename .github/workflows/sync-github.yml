@@ -24,7 +24,9 @@ jobs:
 
       - name: Refresh snapshot
         env:
-          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          # Prefer a configured PAT, but fall back to the workflow's built-in
+          # token so the daily sync works without a separate repo secret.
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
         run: node scripts/sync-github.mjs
 
       - name: Commit snapshot when it changed
