@@ -30,6 +30,10 @@
 # local agent tooling
 /.opencode/
 
+# hide markdown files except the README
+*.md
+!README.md
+
 # debug
 npm-debug.log*
 yarn-debug.log*
