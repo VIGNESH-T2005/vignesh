@@ -55,8 +55,10 @@ const TUNNEL_ROWS = {
   ],
 };
 
-const SIDE_TONES = ["yellow", "outline", "red", "outlineYellow", "white", "outlineRed"];
-const CROSS_TONES = ["outline", "yellow", "outlineRed", "outlineYellow", "red", "outline"];
+// Tones cycle through bright and dimmed solid fills. Dimmed words stay full
+// glyphs at depth instead of switching to a hollow outline font.
+const SIDE_TONES = ["yellow", "dim", "red", "dimYellow", "white", "dimRed"];
+const CROSS_TONES = ["dim", "yellow", "dimRed", "dimYellow", "red", "dim"];
 
 function tunnelTone(wall, rowIndex, wordIndex) {
   const side = wall === "left" || wall === "right";

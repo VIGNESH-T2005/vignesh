@@ -357,19 +357,16 @@
   color: rgba(237, 237, 237, 0.86);
 }
 
-.tunnelWord[data-tone="outline"] {
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(237, 237, 237, 0.42);
+.tunnelWord[data-tone="dim"] {
+  color: rgba(237, 237, 237, 0.26);
 }
 
-.tunnelWord[data-tone="outlineYellow"] {
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(227, 181, 5, 0.74);
+.tunnelWord[data-tone="dimYellow"] {
+  color: rgba(227, 181, 5, 0.44);
 }
 
-.tunnelWord[data-tone="outlineRed"] {
-  color: transparent;
-  -webkit-text-stroke: 2px rgba(232, 64, 44, 0.74);
+.tunnelWord[data-tone="dimRed"] {
+  color: rgba(232, 64, 44, 0.48);
 }
 
 .heroShade {
@@ -2601,12 +2598,6 @@
     padding-inline: 24px;
     font-size: calc(var(--tunnel-len) * 0.044);
     opacity: 0.82;
-  }
-
-  .tunnelWord[data-tone="outline"],
-  .tunnelWord[data-tone="outlineYellow"],
-  .tunnelWord[data-tone="outlineRed"] {
-    -webkit-text-stroke-width: 1.5px;
   }
 
   .heroCopy {
