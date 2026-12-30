@@ -270,6 +270,7 @@
   left: 50%;
   top: 50%;
   display: grid;
+  align-items: center;
   box-sizing: border-box;
   transform-style: preserve-3d;
   backface-visibility: hidden;
@@ -283,10 +284,20 @@
   user-select: none;
 }
 
+.wallCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Width, padding and font-size stay in CSS so the responsive rules remain
+   the single source of truth; the wall canvas reads these computed values. */
 .wallLeft,
 .wallRight {
   grid-template-rows: repeat(4, minmax(0, 1fr));
-  align-items: center;
   width: var(--tunnel-len);
   height: var(--tunnel-h);
   padding-inline: calc(var(--tunnel-len) * 0.024);
@@ -308,7 +319,6 @@
 .wallTop,
 .wallBottom {
   grid-template-rows: repeat(7, minmax(0, 1fr));
-  align-items: center;
   width: var(--tunnel-w);
   height: var(--tunnel-len);
   padding-inline: calc(var(--tunnel-w) * 0.03);
@@ -328,17 +338,11 @@
     rotateX(90deg);
 }
 
+/* Animated desktop walls are painted into the canvases above. Static walls
+   (mobile and reduced motion) fall back to the original live text, which
+   stays razor sharp at any projected scale. */
 .tunnelRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.wallTop .tunnelRow,
-.wallBottom .tunnelRow {
-  justify-content: center;
-  gap: 0.24em;
+  display: none;
 }
 
 .tunnelWord {
@@ -2586,6 +2590,23 @@
 
   /* No opacity on the rig itself: any group opacity flattens its 3D context
      and the walls drop out of the perspective. Dim the far walls instead. */
+  .wallCanvas {
+    display: none;
+  }
+
+  .tunnelRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .wallTop .tunnelRow,
+  .wallBottom .tunnelRow {
+    justify-content: center;
+    gap: 0.24em;
+  }
+
   .wallLeft,
   .wallRight {
     padding-inline: 20px;
@@ -3075,5 +3096,22 @@
     min-height: 68svh;
     opacity: 1;
     visibility: visible;
+  }
+
+  .wallCanvas {
+    display: none;
+  }
+
+  .tunnelRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .wallTop .tunnelRow,
+  .wallBottom .tunnelRow {
+    justify-content: center;
+    gap: 0.24em;
   }
 }
